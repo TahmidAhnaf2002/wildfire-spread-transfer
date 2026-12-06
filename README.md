@@ -30,6 +30,7 @@ Steps 1–6 were made by hand on Kaggle and are not in this repo yet.
 | 7 | `wildfire-step-7-match-wsts-to-ndws` | Turns WSTS into 64×64 tiles at 1 km, the same as NDWS |
 | 8 | `wildfire-step-8-ndws-models-on-wsts` | Tests our Step 5 models on WSTS |
 | 9 | `wildfire-step-9-stage1-known-models` | Stage 1: trains 4 known models (UNet, UNet++, DeepLabV3+, SegFormer), 3 seeds each |
+| 10 | `wildfire-step-10-stage2-our-models` | Stage 2: our FireUNet S/M/L with fixes for the Stage 1 problems, plus ablation (see `docs/stage2-plan.md`) |
 
 ## How to rebuild and test a notebook
 
