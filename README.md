@@ -66,4 +66,38 @@ Main problems found:
 - The models draw fire areas about 2.4× too big.
 - They beat persistence by only a small amount.
 
-Step 9 results will be added when the run ends.
+### Step 9: Stage 1, known models (mean of 3 seeds)
+
+All 12 runs finished in 1.2 hours on a T4 GPU.
+
+AP:
+
+| Model | Size (M) | NDWS test | WSTS random | WSTS centered |
+|---|---|---|---|---|
+| Res18-UNet | 14.36 | 0.260 | 0.571 | 0.572 |
+| EffB0-UNet++ | 6.57 | 0.257 | 0.552 | 0.553 |
+| Res34-DeepLabV3+ | 22.47 | 0.230 | 0.456 | 0.457 |
+| MiT-B0 SegFormer | 3.71 | 0.238 | 0.453 | 0.451 |
+| Persistence | 0 | 0.107 | 0.399 | 0.401 |
+
+WSTS random, at the threshold picked on NDWS eval:
+
+| Model | F1 | Area ratio | F1 (best WSTS threshold) |
+|---|---|---|---|
+| Res18-UNet | 0.502 | 2.29 | 0.594 |
+| EffB0-UNet++ | 0.469 | 2.53 | 0.567 |
+| Res34-DeepLabV3+ | 0.449 | 2.57 | 0.509 |
+| MiT-B0 SegFormer | 0.435 | 2.81 | 0.508 |
+| Persistence | 0.628 | 1.06 | – |
+
+What Step 9 shows:
+
+- Every model has a higher AP than persistence, but at the chosen threshold
+  persistence still has the best F1 (0.63). Even with the best possible WSTS
+  threshold, no model beats it (best 0.59).
+- All models draw fire areas 2.3–2.8× too big on WSTS.
+- Bigger is not better: the largest model (DeepLabV3+) and the transformer
+  (SegFormer) are the weakest on WSTS.
+- Random and centered tiles score the same, so the random-crop training
+  removed the "fire in the middle" shortcut.
+- 2019 is the hardest year for every model.
