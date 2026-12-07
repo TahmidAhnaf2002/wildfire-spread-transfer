@@ -270,14 +270,19 @@ def maskedLoss(logits, y, posWeight):
 
 @torch.no_grad()
 def predictArray(model, x, size=128):
+    # full float32 here (no float16): version 1 crashed when float16 scores overflowed to NaN
     model.eval()
     out = []
     for i in range(0, len(x), size):
         batch = torch.from_numpy(np.asarray(x[i:i + size], dtype=np.float32)).to(device)
-        with torch.autocast(device.type, enabled=device.type == "cuda"):
-            logits = model(batch)
-        out.append(torch.sigmoid(logits.float()).squeeze(1).cpu().numpy().astype(np.float16))
-    return np.concatenate(out)
+        probs = torch.sigmoid(model(batch).float()).squeeze(1)
+        out.append(probs.cpu().numpy().astype(np.float32))
+    probs = np.concatenate(out)
+    bad = int((~np.isfinite(probs)).sum())
+    if bad:
+        print(f"  warning: {bad} NaN scores set to 0")
+        probs = np.nan_to_num(probs, nan=0.0, posinf=1.0, neginf=0.0)
+    return probs
 
 def computeAp(probs, y):
     keep = (y != -1).ravel()
@@ -343,6 +348,17 @@ def trainOne(runName, arch, settings, seed):
 """),
 ("markdown", "## 7. Train every run with 3 seeds"),
 ("code", r"""
+# Resume: if an earlier version of this notebook is attached as input, reuse its finished runs.
+# (Version 1 trained 21 of 24 runs before it crashed.)
+import shutil
+for old in glob.glob(f"{inputRoot}/**/stage2/checkpoints/*-best.pt", recursive=True):
+    new = f"{outDir}/checkpoints/{os.path.basename(old)}"
+    if os.path.basename(old).startswith("Res18-UNet"):     # the run that crashed half-way: train it again
+        continue
+    if not os.path.exists(new):
+        shutil.copy(old, new)
+        print("reused", os.path.basename(old))
+
 histories, trained = [], []
 for runName, arch, settings in configs:
     for seed in seeds:
