@@ -31,6 +31,7 @@ Steps 1–6 were made by hand on Kaggle and are not in this repo yet.
 | 8 | `wildfire-step-8-ndws-models-on-wsts` | Tests our Step 5 models on WSTS |
 | 9 | `wildfire-step-9-stage1-known-models` | Stage 1: trains 4 known models (UNet, UNet++, DeepLabV3+, SegFormer), 3 seeds each |
 | 10 | `wildfire-step-10-stage2-our-models` | Stage 2: our FireUNet S/M/L with fixes for the Stage 1 problems, plus ablation (see `docs/stage2-plan.md`) |
+| 11 | `wildfire-step-11-why-persistence-wins` | Fire behaviour NDWS vs WSTS, stay / spread skill, hybrid rule, bootstrap over fires |
 
 ## How to rebuild and test a notebook
 
@@ -102,3 +103,33 @@ What Step 9 shows:
 - Random and centered tiles score the same, so the random-crop training
   removed the "fire in the middle" shortcut.
 - 2019 is the hardest year for every model.
+
+### Step 10: Stage 2, our models with fixes (mean of 3 seeds, WSTS random tiles)
+
+| Model | Size (M) | NDWS AP | WSTS AP | F1 (NDWS thr) | F1 (area-matched) | Area ratio (area-matched) | F1 (oracle) |
+|---|---|---|---|---|---|---|---|
+| FireUNet-M base | 1.93 | 0.259 | 0.591 | 0.510 | 0.599 | 1.39 | 0.612 |
+| FireUNet-M +plainLoss | 1.93 | 0.260 | 0.587 | 0.503 | 0.593 | 1.39 | 0.607 |
+| FireUNet-M +prior | 1.93 | 0.260 | 0.596 | 0.523 | 0.599 | 1.39 | 0.620 |
+| FireUNet-M +shiftAug | 1.93 | 0.255 | 0.589 | 0.482 | 0.593 | 1.39 | 0.604 |
+| FireUNet-M all fixes | 1.93 | 0.260 | 0.597 | 0.495 | 0.600 | 1.39 | 0.613 |
+| FireUNet-S all fixes | 0.48 | 0.263 | 0.591 | 0.466 | 0.593 | 1.39 | 0.605 |
+| FireUNet-L all fixes | 7.71 | 0.266 | 0.600 | 0.484 | 0.601 | 1.39 | 0.615 |
+| Res18-UNet all fixes | 14.36 | 0.263 | 0.576 | 0.478 | 0.584 | 1.39 | 0.594 |
+| Persistence | 0 | 0.107 | 0.399 | 0.628 | 0.628 | 1.06 | 0.628 |
+
+What Step 10 shows:
+
+- **The area-matched threshold works.** It uses no WSTS labels and lifts F1 by
+  0.09–0.13, to within 0.01–0.02 of the best possible threshold.
+- **The training fixes barely matter.** AP moves by about 0.01, and the plain loss did
+  not stop the over-prediction. The over-prediction comes from the threshold, not the loss.
+- **Our small FireUNet (0.5–2 M) matches or beats Res18-UNet (14 M)** on WSTS.
+- **Persistence still has the best F1.** Fires in WSTS keep burning much more than in
+  NDWS: r (tomorrow area ÷ today area) is 1.32 in NDWS but 0.95 in WSTS. This is a change
+  in fire behaviour between the datasets, not only a change in the inputs.
+- Inputs do differ too: WSTS is drier (pdsi −0.5 std, erc +0.7 std), higher (+0.6 std),
+  and has no population data.
+
+Step 11 (running) explains why persistence wins and tests a "keep today's fire, add new
+fire" rule, with bootstrap intervals over fires.
