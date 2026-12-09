@@ -178,5 +178,32 @@ What Step 11 shows:
 - The fixes give small but real gains (+0.005 AP, +0.010 spread AP). Our FireUNet-M beats
   Res18-UNet (+0.021 AP).
 
-Step 12 (running) re-tunes the models to the new region using only its past fire maps,
-with no labels.
+### Step 12: re-tune to the new region from its past fire maps (no labels)
+
+WSTS F1 (mean of 3 seeds):
+
+| Model | NDWS thr | Area (NDWS r) | Area (history r) | Fire-history re-tune | **Region re-tune** | True-rate re-tune* | Oracle thr* |
+|---|---|---|---|---|---|---|---|
+| FireUNet-M base | 0.510 | 0.599 | 0.603 | 0.601 | 0.616 | 0.627 | 0.612 |
+| FireUNet-M all fixes | 0.495 | 0.600 | 0.603 | 0.602 | **0.620** | 0.627 | 0.613 |
+| FireUNet-L all fixes | 0.483 | 0.601 | 0.604 | 0.604 | **0.620** | 0.627 | 0.615 |
+| Res18-UNet all fixes | 0.478 | 0.584 | 0.587 | 0.601 | 0.618 | 0.627 | 0.594 |
+| Persistence | 0.628 | | | | | | |
+
+\* uses WSTS labels, reference only.
+
+Bootstrap (FireUNet-M all fixes): region re-tune vs persistence −0.008 [−0.012, −0.004];
+history re-tune vs NDWS threshold +0.107 [+0.091, +0.121].
+
+What Step 12 shows:
+
+- **Region re-tuning works best.** It uses only fire maps up to today and no labels.
+  It lifts F1 from 0.495 to 0.620, closing about 95% of the gap to persistence. It also beats
+  the best possible single threshold (0.613).
+- **Persistence is a ceiling for pixel F1 on WSTS.** Even with the true WSTS rates, the
+  models only reach 0.627. The models' extra value is in ranking (AP, stay AP, spread AP),
+  not in a yes/no map.
+- Per-tile re-tuning lowers AP (0.60 → 0.56), because each tile gets its own shift. It
+  should be used only for the yes/no map, with the raw scores kept for ranking.
+- The fire-history estimate over-counts new fire (0.59 vs a true 0.34), because day pairs
+  where nothing was burning yet (ignition days) still add "new" pixels. This needs fixing.
