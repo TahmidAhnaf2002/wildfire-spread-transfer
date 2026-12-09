@@ -32,6 +32,7 @@ Steps 1–6 were made by hand on Kaggle and are not in this repo yet.
 | 9 | `wildfire-step-9-stage1-known-models` | Stage 1: trains 4 known models (UNet, UNet++, DeepLabV3+, SegFormer), 3 seeds each |
 | 10 | `wildfire-step-10-stage2-our-models` | Stage 2: our FireUNet S/M/L with fixes for the Stage 1 problems, plus ablation (see `docs/stage2-plan.md`) |
 | 11 | `wildfire-step-11-why-persistence-wins` | Fire behaviour NDWS vs WSTS, stay / spread skill, hybrid rule, bootstrap over fires |
+| 12 | `wildfire-step-12-adapt-from-past-fires` | Re-tune model scores to a new region using only its past fire maps (no labels) |
 
 ## How to rebuild and test a notebook
 
@@ -131,5 +132,51 @@ What Step 10 shows:
 - Inputs do differ too: WSTS is drier (pdsi −0.5 std, erc +0.7 std), higher (+0.6 std),
   and has no population data.
 
-Step 11 (running) explains why persistence wins and tests a "keep today's fire, add new
-fire" rule, with bootstrap intervals over fires.
+### Step 11: why persistence wins on WSTS (Step 10 models, no training)
+
+Fire behaviour:
+
+| Data | Stay rate | New share of tomorrow's fire | New next to fire | Tomorrow / today area |
+|---|---|---|---|---|
+| NDWS train | 0.346 | 0.737 | 0.194 | 1.318 |
+| NDWS test | 0.357 | 0.727 | 0.178 | 1.310 |
+| WSTS | **0.611** | **0.355** | 0.150 | **0.947** |
+
+Two skills (WSTS AP):
+
+| Method | AP all | Stay AP | Spread AP |
+|---|---|---|---|
+| Persistence | 0.399 | 0.611 | 0.005 |
+| Distance baseline | 0.498 | 0.611 | 0.123 |
+| FireUNet-M base | 0.591 | 0.743 | 0.163 |
+| FireUNet-M all fixes | 0.597 | 0.746 | 0.174 |
+| FireUNet-L all fixes | 0.600 | 0.750 | 0.172 |
+| Res18-UNet all fixes | 0.576 | 0.728 | 0.156 |
+
+Bootstrap over fires (FireUNet-M all fixes unless named, 95% interval):
+
+| Comparison | Difference |
+|---|---|
+| All fixes vs base: AP | +0.005 [+0.002, +0.008] |
+| All fixes vs base: spread AP | +0.010 [+0.006, +0.013] |
+| vs distance baseline: spread AP | +0.049 [+0.043, +0.055] |
+| FireUNet-L vs FireUNet-M: AP | +0.004 [+0.002, +0.005] |
+| FireUNet-M vs Res18-UNet: AP | +0.021 [+0.018, +0.024] |
+| Area-matched vs NDWS threshold: F1 | +0.104 [+0.099, +0.109] |
+| Area-matched vs persistence: F1 | −0.028 [−0.033, −0.023] |
+| Hybrid (today + new) vs persistence: F1 | −0.157 / −0.095 (both worse) |
+
+What Step 11 shows:
+
+- **The two datasets have different fire behaviour.** In WSTS a burning pixel keeps
+  burning almost twice as often (61% vs 35%), and much less of tomorrow's fire is new.
+  This is a change in P(label | input), not only in the inputs.
+- **The models do learn real skill.** They know which burning pixels keep burning
+  (0.75 vs 0.61) and where new fire starts (0.17, which beats the distance baseline by 0.05).
+- **F1 hides spread skill.** A pixel only helps F1 if its chance of fire is above about F1/2
+  ≈ 0.31. New-fire pixels almost never reach that, so adding them makes F1 worse.
+- The fixes give small but real gains (+0.005 AP, +0.010 spread AP). Our FireUNet-M beats
+  Res18-UNet (+0.021 AP).
+
+Step 12 (running) re-tunes the models to the new region using only its past fire maps,
+with no labels.
