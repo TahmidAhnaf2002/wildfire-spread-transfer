@@ -327,18 +327,19 @@ cannot fix these pixels; a richer re-tuning step could.
 \includegraphics[width=\linewidth]{fig11-heat-maps}
 \caption{Heat maps for the three tiles of \cref{fig:examples}: which inputs push up the new
 fire that FireUNet-M (trained on NDWS, seed 0) draws around today's fire ($|$gradient $\times$
-input$|$). Darker blue means a larger push; each row uses one colour scale. The number above
-a panel is that input's share of the tile's total. ``All other inputs'' adds up the
-remaining ten inputs.}
+input$|$). Darker means a larger push. Each panel has its own colour scale (square root,
+top 1\% of pixels at full colour), so the panels show \emph{where} an input pushes; the number
+above a panel shows \emph{how much}, as that input's share of the tile's total. ``All other
+inputs'' adds up the remaining ten inputs.}
 \label{fig:heatmaps}
 \end{figure}
 
 \paragraph{Heat maps.}
 On the three example tiles, gradient $\times$ input gives today's fire the largest share
 (41\% on average), followed by elevation (15\%) and drought index (9\%); every other input
-has 6\% or less (\cref{fig:heatmaps}). The push comes from today's fire pixels and a narrow
-band around them, which is where the false ring of new fire appears in \cref{fig:examples}.
-Away from the fire the maps are almost empty. In the middle tile, elevation adds a long band
+has 6\% or less (\cref{fig:heatmaps}). For every input, the push comes from today's fire pixels and an area a few
+kilometres wide around them, which is where the false ring of new fire appears in
+\cref{fig:examples}. Away from the fire the maps are almost empty. In the middle tile, elevation adds a long band
 next to the fire that follows the shape of the land.
 The heat maps agree that today's fire comes first, but they give more weight to smooth inputs
 such as elevation and drought index than permutation importance does. Gradients measure how

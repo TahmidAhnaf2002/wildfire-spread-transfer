@@ -301,14 +301,16 @@ fig.legend(h, l, loc="upper center", ncol=3, fontsize=8, bbox_to_anchor=(0.5, 0.
 save(fig, "fig10-calibration")
 
 # ---------------- Fig 11: heat maps (Step 17, |gradient x input|, NDWS-trained FireUNet-M seed 0) ----------------
-# same 3 tiles as fig8; each row uses one colour scale so the panels of a tile can be compared
+# same 3 tiles as fig8; each panel has its own colour scale (square-root, top 1% saturated) so weak inputs stay visible;
+# the % above each panel gives how much that input contributes
 atPath = os.path.join(here, "..", "..", "results", "step17", "attribution-maps.npz")   # Step 17 Kaggle output, not in git
 if os.path.exists(atPath):
     at = np.load(atPath)
     chans = list(at["channels"])
     groups = [("Today's fire", ["fireToday"]), ("Elevation", ["elevation"]), ("Drought index", ["pdsi"]),
               ("All other inputs", [c for c in chans if c not in ("fireToday", "elevation", "pdsi")])]
-    heat = ListedColormap(plt.get_cmap("Blues")(np.linspace(0, 1, 256)))
+    from matplotlib.colors import PowerNorm
+    heat = ListedColormap(plt.get_cmap("magma_r")(np.linspace(0.0, 0.92, 256)))
     heat.set_bad("#ffffff")
     bg, out = "#f3f3f3", "#ffffff"
     fireMap = ListedColormap([out, bg, orange])
@@ -325,7 +327,8 @@ if os.path.exists(atPath):
         ax.set_title("Today's fire\n(map)" if r == 0 else "", fontsize=8.5, color=ink)
         for c, ((title, _), m) in enumerate(zip(groups, parts), start=1):
             ax = axs[r, c]
-            ax.imshow(np.ma.masked_where(~keep, m), cmap=heat, vmin=0, vmax=top, interpolation="nearest")
+            vmax = max(float(np.percentile(m[keep], 99)), 1e-12) if keep.any() else 1.0
+            ax.imshow(np.ma.masked_where(~keep, m), cmap=heat, norm=PowerNorm(0.5, vmin=0, vmax=vmax), interpolation="nearest")
             share = m.sum() / max(total, 1e-12)
             ax.set_title((title + "\n" if r == 0 else "") + f"{100 * share:.0f}%", fontsize=8.5, color=ink)
         for ax in axs[r]:
