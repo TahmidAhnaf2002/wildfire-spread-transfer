@@ -200,10 +200,72 @@ What Step 12 shows:
 - **Region re-tuning works best.** It uses only fire maps up to today and no labels.
   It lifts F1 from 0.495 to 0.620, closing about 95% of the gap to persistence. It also beats
   the best possible single threshold (0.613).
-- **Persistence is a ceiling for pixel F1 on WSTS.** Even with the true WSTS rates, the
-  models only reach 0.627. The models' extra value is in ranking (AP, stay AP, spread AP),
-  not in a yes/no map.
+- **NDWS-trained models cannot beat persistence on WSTS F1.** Even with the true WSTS rates,
+  they only reach 0.627. (Step 13 shows this is a limit of NDWS training: models trained
+  on WSTS do beat persistence.)
 - Per-tile re-tuning lowers AP (0.60 → 0.56), because each tile gets its own shift. It
   should be used only for the yes/no map, with the raw scores kept for ranking.
 - The fire-history estimate over-counts new fire (0.59 vs a true 0.34), because day pairs
-  where nothing was burning yet (ignition days) still add "new" pixels. This needs fixing.
+  where nothing was burning yet (ignition days) still add "new" pixels. Fixed in Step 13.
+
+### Step 13: more transfer directions
+
+New splits (whole fires, 3 seeds each): train on WSTS 2018–2020 and test on NDWS (reverse)
+or on WSTS 2021 (new year); train on low-elevation WSTS fires and test on high-elevation ones,
+and the other way. "Home" = a model trained on the same kind of data as the test set.
+
+Fire behaviour (stay rate / new fire per burning pixel): NDWS 0.35 / 0.97; WSTS 2018–2020
+0.58 / 0.36; WSTS 2021 0.66 / 0.30; low and high elevation both about 0.60 / 0.34.
+
+FireUNet-M, mean of 3 seeds:
+
+| Test set | Trained on | AP | F1 (source thr) | F1 (area) | F1 (region re-tune) |
+|---|---|---|---|---|---|
+| NDWS test | NDWS (home) | 0.260 | 0.350 | 0.357 | — |
+| NDWS test | WSTS 2018–2020 | 0.265 | 0.329 | 0.328 | — |
+| NDWS test | Persistence | 0.107 | 0.309 | | |
+| WSTS 2021 | WSTS 2018–2020 (home) | 0.700 | 0.688 | 0.686 | 0.673 |
+| WSTS 2021 | NDWS | 0.637 | 0.526 | 0.638 | 0.675 |
+| WSTS 2021 | Persistence | 0.460 | 0.674 | | |
+| WSTS low elev. | low (home) | 0.671 | 0.654 | 0.654 | 0.620 |
+| WSTS low elev. | high | 0.646 | 0.642 | 0.641 | 0.618 |
+| WSTS low elev. | NDWS | 0.612 | 0.496 | 0.603 | 0.624 |
+| WSTS low elev. | Persistence | 0.398 | 0.626 | | |
+| WSTS high elev. | high (home) | 0.628 | 0.629 | 0.628 | 0.614 |
+| WSTS high elev. | low | 0.614 | 0.629 | 0.627 | 0.611 |
+| WSTS high elev. | NDWS | 0.561 | 0.495 | 0.591 | 0.617 |
+| WSTS high elev. | Persistence | 0.384 | 0.616 | | |
+
+Bootstrap, 95% intervals:
+
+| Test set | Comparison | F1 difference |
+|---|---|---|
+| NDWS test | home vs persistence | +0.040 [+0.032, +0.049] |
+| NDWS test | home vs WSTS-trained | +0.021 [+0.012, +0.030] |
+| WSTS 2021 | home vs persistence | +0.014 [+0.009, +0.019] |
+| WSTS 2021 | home vs NDWS-trained (source thr) | +0.162 [+0.150, +0.173] |
+| WSTS 2021 | NDWS-trained, re-tuned vs persistence | +0.001 [−0.001, +0.002] |
+| WSTS low elev. | home vs persistence | +0.028 [+0.018, +0.042] |
+| WSTS low elev. | home vs high-trained | +0.012 [+0.005, +0.024] |
+| WSTS low elev. | NDWS-trained, re-tuned vs persistence | −0.002 [−0.009, +0.007] |
+| WSTS high elev. | home vs persistence | +0.014 [+0.007, +0.022] |
+| WSTS high elev. | home vs low-trained | +0.001 [−0.002, +0.003] |
+| WSTS high elev. | NDWS-trained, re-tuned vs persistence | +0.001 [−0.003, +0.006] |
+| WSTS low / high | re-tuning a WSTS-trained model vs its own threshold | −0.024 / −0.017 (worse) |
+
+What Step 13 shows:
+
+- **Models trained on WSTS beat persistence on WSTS**, on every test set (+0.014 to
+  +0.028 F1, all solid). So persistence wins only when the model was trained on data
+  whose fires behave differently.
+- **The size of the drop follows the change in fire behaviour.** Low ↔ high elevation has
+  almost the same behaviour and loses little (AP −0.01 to −0.03, F1 ≤ 0.012). NDWS → WSTS
+  changes the stay rate by about 0.3 and loses AP 0.06 and F1 0.14–0.17.
+- **The drop is not symmetric.** WSTS → NDWS keeps the same AP (0.265 vs 0.260) and loses
+  only 0.02 F1. A model that learned "fire stays" still ranks NDWS pixels well; a model
+  that learned "fire moves" under-rates staying fire on WSTS.
+- **Region re-tuning brings NDWS-trained models up to persistence** on all three WSTS test
+  sets (difference within ±0.002, not solid), with no labels. It does not reach the home model.
+- **Re-tuning hurts when there is no behaviour change.** It lowers F1 for WSTS-trained models
+  on WSTS by 0.015–0.035. So re-tune only when the region's past fire maps show rates far
+  from the training rates. This check needs no labels.
