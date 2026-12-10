@@ -191,5 +191,6 @@ print("Done. Files:", sorted(os.listdir(outDir)))
 """),
 ]
 
-makeNotebook(step14, f"{outFolder}/wildfire-step-14-check-then-retune.ipynb")
-print("written")
+if __name__ == "__main__":
+    makeNotebook(step14, f"{outFolder}/wildfire-step-14-check-then-retune.ipynb")
+    print("written")
