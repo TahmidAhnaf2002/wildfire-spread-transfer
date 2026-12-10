@@ -2,7 +2,7 @@
 import json
 import sys
 
-outFolder = sys.argv[1]
+outFolder = sys.argv[1] if len(sys.argv) > 1 else "."
 
 
 def makeNotebook(cells, path):
@@ -585,5 +585,6 @@ print("Done. Files:", sorted(os.listdir(outDir)))
 """),
 ]
 
-makeNotebook(step13, f"{outFolder}/wildfire-step-13-more-transfer-directions.ipynb")
-print("written")
+if __name__ == "__main__":
+    makeNotebook(step13, f"{outFolder}/wildfire-step-13-more-transfer-directions.ipynb")
+    print("written")
