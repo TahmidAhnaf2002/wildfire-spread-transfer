@@ -1,0 +1,85 @@
+\section{Data and evaluation setup}\label{sec:data}
+
+\subsection{Datasets}
+
+\paragraph{Next Day Wildfire Spread (NDWS).}
+NDWS \citep{huot2022ndws} contains $64\times64$ tiles at 1\,km resolution over the
+contiguous United States. Each tile has 12 input channels describing weather, drought,
+vegetation, terrain and population, plus the fire mask of the current day. The target is the
+fire mask of the next day. Fire masks come from the MODIS active-fire product at 1\,km. We use
+the published split: 14{,}979 training, 1{,}877 evaluation and 1{,}689 test tiles
+(18{,}545 in total).
+
+\paragraph{WildfireSpreadTS (WSTS) at 1\,km.}
+WSTS \citep{gerard2023wsts} provides daily image stacks for 607 US fires from
+2018 to 2021 at 375\,m, with fire masks from VIIRS. We convert WSTS to the NDWS format so that
+any NDWS model can be applied without change:
+\begin{itemize}
+  \item every input channel is area-averaged from 375\,m to 1\,km and scaled with the NDWS
+        training statistics;
+  \item a 1\,km cell is marked as burning if any of its 375\,m VIIRS pixels burns, and we
+        keep the burning fraction of each cell for the robustness check in \cref{sec:sensor};
+  \item population is not available in WSTS and is set to 0, the NDWS training mean after scaling;
+  \item for each pair of consecutive days with fire on the first day, we cut one $64\times64$
+        tile. Its position is random relative to a randomly chosen burning pixel
+        (\emph{random} tiles). A second set places the fire centre in the middle
+        (\emph{centred} tiles). Areas outside the fire's image are marked as no-data.
+\end{itemize}
+This gives 7{,}947 tiles in each set. Our WSTS numbers are therefore \emph{not}
+comparable to those reported for the original WSTS benchmark, which uses 375\,m inputs,
+several input days and its own fire rule. Our version is built for a like-for-like transfer
+test with NDWS.
+
+\paragraph{Labels.}
+Each pixel is 1 (fire), 0 (no fire) or $-1$ (no data). Pixels marked $-1$ are excluded from
+every loss and every score.
+
+\subsection{Transfer settings}
+
+\Cref{tab:splits} lists the four transfer directions. All splits inside WSTS are made by
+whole fires, so no fire appears in both training and test data. For the environment split,
+each fire is assigned its mean elevation (computed from inputs only) and cut at the median.
+Each half is then divided 70/10/20 into train, check (model selection) and test fires.
+
+\begin{table}[t]
+\centering
+\caption{Transfer settings. ``Home'' is a model trained on the same kind of data as the
+test set; every transferred model is compared with it on the same test tiles.}
+\label{tab:splits}
+\small
+\begin{tabular}{llll}
+\toprule
+Setting & Train on & Test on & What changes \\
+\midrule
+Dataset & NDWS train & WSTS (all years) & dataset, sensor \\
+Reverse & WSTS 2018--2020 & NDWS test & dataset, sensor \\
+New year & WSTS 2018--2020 & WSTS 2021 & time only \\
+New environment & WSTS low (high) elev. & WSTS high (low) elev. & landscape, climate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scores}
+
+Fire pixels are rare, so we never report accuracy. We report:
+\begin{itemize}
+  \item \textbf{AP} (area under the precision--recall curve) for ranking quality;
+  \item \textbf{stay AP}: AP over pixels burning today, which asks which burning pixels keep burning;
+  \item \textbf{spread AP}: AP over pixels not burning today, which asks where new fire appears;
+  \item \textbf{F1}, precision, recall and the area ratio (predicted fire area over true fire
+        area) of a yes/no map at a threshold chosen \emph{without test labels}. An ``oracle''
+        threshold chosen on test labels is shown for reference only.
+\end{itemize}
+Two baselines are always included. \textbf{Persistence} predicts that tomorrow's fire equals
+today's fire. Its AP is $P\cdot R + \pi(1-R)$, where $P$ and $R$ are its precision and recall
+and $\pi$ is the fire rate. The \textbf{distance baseline} scores each pixel by its distance
+to today's fire.
+
+Every model is trained with three seeds, and we report the mean. Differences are tested with
+a bootstrap over fires: 1{,}000 resamples of whole fires, or of tiles for NDWS, which has no
+fire identifiers. We call a difference \emph{solid} when its 95\% interval excludes zero.
+
+\paragraph{Compute.}
+All experiments run on a single free-tier NVIDIA T4 GPU. Training one model takes minutes,
+because of the 1\,km resolution, the single input day, $32\times32$ training crops, data held
+in GPU memory and early stopping.

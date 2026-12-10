@@ -1,0 +1,59 @@
+\section{How well do known models transfer?}\label{sec:stage1}
+
+We first train four widely used segmentation networks on NDWS and apply them to WSTS without
+change. The networks are Res18-UNet, EffB0-UNet++, Res34-DeepLabV3+ and MiT-B0 SegFormer,
+all from \texttt{segmentation\_models\_pytorch} \citep{iakubovskii2019smp}. Training uses random
+$32\times32$ crops, flips and $90^\circ$ rotations (with the wind channels corrected to
+match), and a weighted cross-entropy loss (positive weight 3) with no-data pixels masked. The
+yes/no threshold is the one that maximises F1 on the NDWS evaluation set.
+
+\begin{table}[t]
+\centering
+\caption{Known models trained on NDWS (mean of 3 seeds). AP on the NDWS test set and on WSTS
+random tiles; F1 and area ratio on WSTS. The last column uses WSTS labels and is shown for
+reference only.}
+\label{tab:stage1}
+\begin{tabular}{lrrrrrr}
+\toprule
+& & \multicolumn{2}{c}{AP} & \multicolumn{3}{c}{WSTS, yes/no map} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+Model & Params (M) & NDWS & WSTS & F1 & Area ratio & F1 (best thr.) \\
+\midrule
+Res18-UNet        & 14.36 & 0.260 & 0.571 & 0.502 & 2.29 & 0.594 \\
+EffB0-UNet++      &  6.57 & 0.257 & 0.552 & 0.469 & 2.53 & 0.567 \\
+Res34-DeepLabV3+  & 22.47 & 0.230 & 0.456 & 0.449 & 2.57 & 0.509 \\
+MiT-B0 SegFormer  &  3.71 & 0.238 & 0.453 & 0.435 & 2.81 & 0.508 \\
+\midrule
+Persistence       &  0    & 0.107 & 0.399 & \textbf{0.628} & 1.06 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2-stage1-ap-vs-f1}
+\caption{Known models on WSTS. (a) Every model ranks pixels better than persistence (higher
+AP). (b) As a yes/no map, no model beats persistence, even with the best threshold chosen on
+WSTS labels.}
+\label{fig:stage1}
+\end{figure}
+
+\Cref{tab:stage1} and \cref{fig:stage1} show a contradiction. Judged by AP, every model is
+clearly better than persistence on WSTS (0.45--0.57 against 0.40). Judged by F1 at the
+transferred threshold, every model is clearly worse (0.44--0.50 against 0.63). Even a
+threshold tuned on WSTS labels, which a real system would not have, brings the best model
+only to 0.59. The models also draw fire areas 2.3--2.8 times too large, while persistence is
+close to the true area (1.06).
+
+Three further observations shaped the rest of the study:
+\begin{itemize}
+  \item \textbf{Larger is not better.} The largest network (DeepLabV3+) and the transformer
+        (SegFormer) transfer worst. Both produce their output at a quarter of the input
+        resolution and upsample it, which blurs thin fire fronts.
+  \item \textbf{No centring shortcut.} Random and centred WSTS tiles score the same
+        (e.g.\ 0.571 vs 0.572 for Res18-UNet). Random-crop training removes the bias towards
+        fire in the middle of the tile that is present in NDWS.
+  \item \textbf{2019 is the hardest year} for every model, and for persistence too
+        (\cref{sec:years}).
+\end{itemize}
+The next section explains the contradiction between AP and F1.

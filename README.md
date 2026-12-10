@@ -19,6 +19,8 @@ another source (WSTS, 2018–2021). We check how well they still work.
 | `notebooks/` | Kaggle notebooks, ready to import (File → Import Notebook) |
 | `builders/` | Python scripts that write the notebooks |
 | `tests/` | Scripts that run a notebook on tiny fake data on a laptop |
+| `paper/` | Paper draft (LaTeX), figures and the script that draws them, outline |
+| `results/` | Small result files (data files such as `.npz` stay out of git) |
 
 Steps 1–6 were made by hand on Kaggle and are not in this repo yet.
 
@@ -33,6 +35,10 @@ Steps 1–6 were made by hand on Kaggle and are not in this repo yet.
 | 10 | `wildfire-step-10-stage2-our-models` | Stage 2: our FireUNet S/M/L with fixes for the Stage 1 problems, plus ablation (see `docs/stage2-plan.md`) |
 | 11 | `wildfire-step-11-why-persistence-wins` | Fire behaviour NDWS vs WSTS, stay / spread skill, hybrid rule, bootstrap over fires |
 | 12 | `wildfire-step-12-adapt-from-past-fires` | Re-tune model scores to a new region using only its past fire maps (no labels) |
+| 13 | `wildfire-step-13-more-transfer-directions` | Reverse, new year and new environment (elevation) transfer |
+| 14 | `wildfire-step-14-check-then-retune` | Re-tune only when the past fire maps show a change |
+| 15 | `wildfire-step-15-sensor-check` | Rebuild WSTS fire maps with stricter fire rules: how much of the gap is the satellite? |
+| 16 | `wildfire-step-16-years-and-examples` | Results per year, example tiles for the paper, NDWS split sizes |
 
 ## How to rebuild and test a notebook
 
@@ -314,3 +320,70 @@ What Step 14 shows:
 
 **Main method:** a model trained on any source, plus the region check. Re-tune from past
 fire maps only when the check fires. No labels from the new region are needed.
+
+### Step 15: is the gap partly the satellite?
+
+NDWS fire comes from MODIS (1 km), WSTS fire from VIIRS (375 m). We rebuilt the WSTS fire
+maps so a 1 km cell is on fire only if more than 25% or 50% of its VIIRS pixels burn.
+Rebuilding with the old rule gives back exactly the old tiles (agreement 1.00000).
+
+| WSTS fire rule | Stay | New per burning pixel | Growth | Persistence F1 | M: NDWS thr | M: area | M: check, then re-tune | M: oracle |
+|---|---|---|---|---|---|---|---|---|
+| Any VIIRS pixel (as before) | 0.611 | 0.336 | 0.947 | 0.628 | 0.495 | 0.600 | 0.625 | 0.613 |
+| More than 25% | 0.537 | 0.410 | 0.947 | 0.551 | 0.416 | 0.538 | 0.549 | 0.546 |
+| More than 50% | 0.463 | 0.481 | 0.944 | 0.476 | 0.361 | 0.476 | 0.475 | 0.479 |
+| NDWS train (MODIS) | 0.346 | 0.972 | 1.318 | | | | | |
+
+Check, then re-tune vs persistence: −0.003 [−0.006, −0.000], −0.002 [−0.006, +0.002],
+−0.001 [−0.006, +0.004].
+
+What Step 15 shows:
+
+- About half of the stay gap and a quarter of the new-fire gap come from the fire rule;
+  none of the growth gap does. So the change in recorded fire behaviour is **partly the
+  sensor and partly real**.
+- Under every rule, the NDWS threshold is far worse than persistence, and check-then-re-tune
+  brings the model level with persistence.
+
+Note: the notebook in `notebooks/` has one later display fix (the "check fired" column is
+averaged as a number). The results above come from the run before it and are not affected.
+
+### Step 16: results per year and example tiles
+
+NDWS split sizes from the data: 14,979 train, 1,877 eval, 1,689 test (18,545 in total).
+
+FireUNet-M trained on NDWS, WSTS random tiles of each year (mean of 3 seeds). Each year is
+its own region for the check and the re-tuning.
+
+| Year | Fires | Stay rate | Persistence AP | Persistence F1 | M: NDWS thr | M: check, then re-tune | M: oracle | Check − persistence |
+|---|---|---|---|---|---|---|---|---|
+| 2018 | 176 | 0.586 | 0.370 | 0.604 | 0.469 | 0.608 | 0.604 | +0.004 [+0.000, +0.007] |
+| 2019 | 74 | 0.449 | 0.240 | 0.486 | 0.355 | 0.490 | 0.505 | +0.004 [−0.001, +0.011] |
+| 2020 | 201 | 0.581 | 0.365 | 0.599 | 0.490 | 0.587 | 0.586 | −0.012 [−0.018, −0.005] |
+| 2021 | 156 | 0.662 | 0.460 | 0.674 | 0.526 | 0.675 | 0.648 | +0.001 [−0.001, +0.002] |
+| All years | 607 | 0.611 | 0.399 | 0.628 | 0.495 | 0.625 | 0.613 | −0.003 [−0.006, −0.000] |
+
+What Step 16 shows:
+
+- The main result holds every year: the NDWS threshold loses 0.11–0.15 F1 to persistence,
+  and the check fires every year.
+- With check-then-re-tune the model ties persistence in 2018, 2019 and 2021. In 2020 it is
+  0.012 behind; that is the year where the label-free stay estimate is furthest off
+  (0.51 vs a true 0.58).
+- 2019 is the hardest year for the model (AP 0.457) and for persistence (F1 0.486).
+- Example tiles (Figure 8 in the paper): with the NDWS threshold the model draws a ring of
+  new fire around every burning area; re-tuning removes it. The tiles were picked at random
+  (seed 0) before looking at any result. The maps are in `results/step16/examples.npz`
+  (not in git; download it from the Step 16 Kaggle output).
+
+## Paper
+
+The draft is in `paper/`. Build it with any LaTeX tool (we use Tectonic):
+
+```
+cd paper
+tectonic main.tex
+```
+
+Redraw the figures with `python paper/figures/makeFigures.py`. Figure 8 needs
+`results/step16/examples.npz`.

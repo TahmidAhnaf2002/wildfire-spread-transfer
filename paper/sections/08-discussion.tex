@@ -1,0 +1,60 @@
+\section{Discussion and limitations}\label{sec:discussion}
+
+\paragraph{What transfers and what does not.}
+Networks trained on one dataset keep most of their ranking skill on another: AP drops by
+about 0.06 from NDWS to WSTS and hardly at all in the other direction. What fails is the
+yes/no map, because the threshold carries the training data's idea of how fire behaves. This
+has two practical results. First, transfer studies that report only F1 at a fixed threshold
+mix up two different problems: a model that ranks badly, and a model whose threshold is
+wrong. Reporting AP, stay AP and spread AP next to F1 separates them. Second, much of the
+loss can be fixed without new labels, as long as the new region's recent fire maps are
+available. This is usually true in operational use, because spread prediction starts only
+once a fire is burning and being mapped.
+
+\paragraph{Why persistence is hard to beat.}
+On WSTS, persistence is strong because most burning pixels keep burning and fires do not
+grow on average. A pixel adds to F1 only if its fire probability is above F1/2, which is
+about 0.3 here, and almost no new-fire pixel is that certain. This is not a weakness of
+any one network: it follows from the task. Models trained in the target region still beat
+persistence (by 0.014--0.040 F1), mainly by dropping burning pixels that are likely to go
+out. Transferred models reach persistence after re-tuning but do not pass it. Closing this
+last gap needs better ranking of staying fire in the new region, not a better threshold.
+
+\paragraph{Sensor or real change?}
+Rebuilding WSTS with stricter fire rules moves its stay and new-fire rates towards NDWS,
+but only part of the way, and it does not change growth at all (\cref{sec:sensor}). So the
+change in recorded fire behaviour is partly the sensor and partly real (different years,
+fires and environments). For users, the cause matters less than the size: the check reacts
+to the recorded behaviour, whatever its source.
+
+\paragraph{Limitations.}
+\begin{itemize}
+  \item \textbf{All data are from the United States.} Our ``regions'' are a new dataset and
+        sensor, a new year, and a new environment, all inside one country. Transfer to
+        other countries, fuels and fire regimes may show larger input shifts, which our
+        method does not address. Newer datasets for Canada and other continents
+        \citep{dailywildfirecan2026, afseq2026} make this test possible.
+  \item \textbf{WSTS was converted to the NDWS format.} We averaged inputs to 1\,km and set
+        population to zero. Our WSTS scores therefore cannot be compared with the original
+        WSTS results.
+  \item \textbf{The method needs recent fire maps of the region.} It uses past day pairs of
+        fires in the same year. For the first days of a new fire season, or in a region with
+        no mapped fires yet, the estimates fall back to the training rates.
+  \item \textbf{Only next-day, single-day inputs.} Multi-day inputs help within a dataset
+        \citep{lahrichi2026wstsplus}; whether they also transfer better is open.
+  \item \textbf{The check uses fixed limits.} The limits (0.10 and 1.5$\times$) were set
+        before the runs, and any limits in a wide range give the same decisions here, but
+        other regions may need other limits.
+\end{itemize}
+
+\section{Conclusion}\label{sec:conclusion}
+
+We studied how deep networks for next-day wildfire spread transfer between datasets, years
+and environments. Known networks and our own keep their ranking skill when moved, but their
+yes/no maps become worse than simply copying today's fire. The cause is a change in the
+recorded fire behaviour: how often fire stays and how much new fire appears. The loss grows
+with this change, runs mainly in one direction, and comes partly from the fire sensor. A
+label-free check-then-re-tune step, which reads the new region's behaviour from its past fire
+maps, recovers the lost F1 when the behaviour has changed and leaves models alone when it has
+not. We recommend that future work on wildfire spread report ranking and yes/no skill
+separately, always include persistence, and state how the yes/no threshold was chosen.

@@ -1,0 +1,162 @@
+\section{Why the models fail to transfer}\label{sec:why}
+
+In this section we use our own FireUNet models (\cref{sec:models}) alongside Res18-UNet.
+Their behaviour matches that of the known models, and they let us run all four transfer
+settings cheaply.
+
+\subsection{The recorded fire behaviour differs}\label{sec:behaviour}
+
+We measure three simple rates on each dataset, using labels only (no model):
+\begin{itemize}
+  \item the \textbf{stay rate}: the share of today's burning pixels that still burn tomorrow;
+  \item \textbf{new fire per burning pixel}: tomorrow's newly burning pixels divided by
+        today's burning pixels;
+  \item the \textbf{growth}: tomorrow's fire area divided by today's.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\linewidth]{fig1-fire-behaviour}
+\caption{Fire behaviour of every data group. NDWS fires move: few burning pixels keep
+burning, and much new fire appears. WSTS fires stay: most burning pixels keep burning, and
+little new fire appears. Inside WSTS, years and environments are close together.}
+\label{fig:behaviour}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Fire behaviour from labels only.}
+\label{tab:behaviour}
+\begin{tabular}{lrrr}
+\toprule
+Data & Stay rate & New per burning pixel & Growth \\
+\midrule
+NDWS train & 0.346 & 0.972 & 1.318 \\
+NDWS test & 0.357 & 0.952 & 1.310 \\
+WSTS 2018--2020 & 0.577 & 0.357 & 0.934 \\
+WSTS 2021 & 0.662 & 0.301 & 0.964 \\
+WSTS low-elevation test fires & 0.606 & 0.330 & 0.936 \\
+WSTS high-elevation test fires & 0.602 & 0.352 & 0.954 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:behaviour} and \cref{fig:behaviour} show a large difference. In NDWS, about one in
+three burning pixels still burns the next day, and about one new burning pixel appears per
+burning pixel; fires grow by about 30\% a day. In WSTS, about 60\% of burning pixels keep
+burning, only about a third as much new fire appears, and fire area slightly shrinks. Inside
+WSTS, the differences between years and between environments are small.
+
+This is a change in $P(y\mid x)$, the chance of fire given the inputs, and in particular
+given today's fire. It is not only a change in the inputs. A model trained on NDWS learns
+that fire moves, and on WSTS it under-rates fire that stays.
+
+\subsection{Inputs differ too, but this is not the main cause}\label{sec:inputs}
+
+The inputs also shift. Relative to NDWS training data, WSTS is drier (Palmer drought index
+$-0.5$ standard deviations, energy release component $+0.7$), higher ($+0.6$), and has no
+population data. However, training changes aimed at input shift give small gains
+(\cref{sec:ablation}): random shifts and scaling of the input channels, a plain loss, and
+weight averaging together add only $+0.005$ AP. The ranking skill is largely intact; the
+yes/no maps are not.
+
+\subsection{F1 hides real skill}\label{sec:skills}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig3-stay-and-spread}
+\caption{The two skills on WSTS, for models trained on NDWS. (a) Which burning pixels keep
+burning. (b) Where new fire appears. The models beat both baselines on both skills.}
+\label{fig:skills}
+\end{figure}
+
+We split AP into its two parts (\cref{fig:skills}). On \textbf{staying fire}, the models
+rank burning pixels well: stay AP is 0.73--0.75, against 0.61 for persistence (which cannot
+rank burning pixels). On \textbf{new fire}, spread AP is 0.16--0.17, against 0.12 for the
+distance baseline and 0.005 for persistence. For FireUNet-M, the gain over the distance
+baseline is $+0.049$ [$+0.043$, $+0.055$].
+
+So the models have real skill, yet they lose on F1. The reason is a simple property of F1.
+Let $D = |\text{predicted}| + |\text{true}|$, so that $\mathrm{F1} = 2\,\mathrm{TP}/D$. Adding
+one pixel with fire probability $p$ to the predicted set changes the expected F1 to
+$2(\mathrm{TP}+p)/(D+1)$. This is larger than before only if
+\begin{equation}
+  p > \frac{\mathrm{TP}}{D} = \frac{\mathrm{F1}}{2}.
+  \label{eq:f1half}
+\end{equation}
+At F1 $\approx 0.63$, a pixel must have more than a 31\% chance of fire to help. New-fire
+pixels almost never reach this, so the best yes/no map is close to today's fire, and
+persistence is hard to beat. A model with a threshold tuned for NDWS, where fire moves,
+predicts far too much new fire on WSTS (area ratio about 2.4).
+
+\subsection{The drop follows the change in behaviour, in one direction}\label{sec:drop}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig4-behaviour-change-vs-drop}
+\caption{Loss from transfer, compared with a home model on the same test tiles, against the
+change in stay rate between training and test data (FireUNet-M, 3 seeds).
+(a) AP. (b) F1 at the transferred threshold.}
+\label{fig:drop}
+\end{figure}
+
+\Cref{fig:drop} plots, for every transfer setting, the loss against a home model on the same
+test tiles. Three patterns stand out.
+\begin{itemize}
+  \item \textbf{No behaviour change, little loss.} Between low- and high-elevation fires,
+        the stay rate changes by less than 0.01. AP drops by 0.01--0.03, and F1 by at most
+        0.012.
+  \item \textbf{Large change, large loss.} From NDWS to the three WSTS test sets, the stay rate rises by
+        0.26--0.32. AP drops by about 0.06 and F1 by 0.14--0.17 (all solid).
+  \item \textbf{The loss is one-sided.} From WSTS to NDWS the stay rate falls by
+        0.22--0.26, yet AP does not drop (0.265 vs 0.260 for the home model), and F1 drops by
+        only 0.02--0.03. A model that learned ``fire stays'' still ranks NDWS pixels well,
+        because the pixels that keep burning are still the most likely to burn. A model that
+        learned ``fire moves'' gives too little weight to the large share of WSTS fire that
+        stays.
+\end{itemize}
+
+\subsection{Persistence can be beaten at home}\label{sec:home}
+
+Models trained on WSTS beat persistence on all three WSTS test sets: by $+0.014$
+[$+0.009$, $+0.019$] F1 on 2021, $+0.028$ [$+0.018$, $+0.042$] on low-elevation fires and
+$+0.014$ [$+0.007$, $+0.022$] on high-elevation fires. On NDWS, the NDWS model beats
+persistence by $+0.040$ [$+0.032$, $+0.049$]. So ``persistence wins'' is a transfer problem,
+not a limit of deep models.
+
+\subsection{How much of the difference is the sensor?}\label{sec:sensor}
+
+NDWS fire comes from MODIS (1\,km pixels) and WSTS fire from VIIRS (375\,m pixels). Our rule
+marks a 1\,km cell as burning if any VIIRS pixel in it burns, and VIIRS sees much smaller
+fires than MODIS. To test how much of the difference this explains, we rebuild the WSTS fire
+maps (inputs and labels) with stricter rules: a cell burns only if more than 25\% or more than
+50\% of it burns. Rebuilding with the original rule reproduces the stored tiles exactly.
+
+\begin{table}[t]
+\centering
+\caption{WSTS fire behaviour under stricter fire rules, and FireUNet-M trained on NDWS
+(mean of 3 seeds). The F1 differences against persistence are given with 95\% bootstrap
+intervals.}
+\label{tab:sensor}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Fire behaviour} & \multicolumn{3}{c}{F1} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+WSTS fire rule & Stay & New & Growth & Persist. & NDWS thr. & Check, then re-tune \\
+\midrule
+Any VIIRS pixel & 0.611 & 0.336 & 0.947 & 0.628 & 0.495 & 0.625 \\
+More than 25\%  & 0.537 & 0.410 & 0.947 & 0.551 & 0.416 & 0.549 \\
+More than 50\%  & 0.463 & 0.481 & 0.944 & 0.476 & 0.361 & 0.475 \\
+\midrule
+NDWS (MODIS)    & 0.346 & 0.972 & 1.318 & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:sensor} shows that the stricter rules close about half of the stay-rate gap and
+about a quarter of the new-fire gap. They close none of the growth gap: NDWS fires grow by
+about 30\% a day and WSTS fires do not, under every rule. The difference in \emph{recorded}
+fire behaviour is therefore partly due to the sensor and fire rule, and partly real. The
+transferred threshold fails under every rule, and the fix of \cref{sec:method} works under
+every rule. A share threshold is only a rough stand-in for MODIS, whose detection also
+depends on fire intensity, overpass time and clouds.

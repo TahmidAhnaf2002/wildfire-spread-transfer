@@ -1,0 +1,45 @@
+\section{Related work}\label{sec:related}
+
+\paragraph{Learning wildfire spread.}
+Early deep-learning studies trained convolutional networks on simulated fire spread
+\citep{hodges2019cnn} or on historical fire perimeters \citep{radke2019firecast}; see
+\citet{jain2020review} for a broad review of machine learning in wildfire science. Public
+remote-sensing benchmarks have since made next-day spread a standard task. NDWS
+\citep{huot2022ndws} provides 1\,km tiles over the United States with MODIS fire masks.
+WSTS \citep{gerard2023wsts} provides daily multi-modal time series for 607 US fires at
+375\,m with VIIRS fire masks, and WSTS+ \citep{lahrichi2026wstsplus} extends it and shows
+gains from multi-day inputs. Newer datasets cover Canada \citep{dailywildfirecan2026} and
+several continents \citep{afseq2026}. Most work trains and tests within one dataset and
+reports persistence as a baseline, which is often hard to beat on F1. We instead study what
+happens when a trained model is moved to new data, and we explain when and why persistence
+wins.
+
+\paragraph{Dataset shift.}
+A change between training and test data can affect the inputs (covariate shift) or the
+chance of each label (label or prior shift) \citep{quinonero2009shift}. For label shift,
+classifier outputs can be corrected with the new class priors \citep{saerens2002adjusting},
+which can themselves be estimated from model predictions on unlabelled test data
+\citep{lipton2018bbse}. Test-time adaptation updates a model on unlabelled test data, for
+example by minimising prediction entropy \citep{wang2021tent}. Calibration methods adjust
+predicted probabilities, usually on labelled data from the same distribution
+\citep{guo2017calibration}. Our re-tuning is closest to prior adjustment, with three
+differences:
+\begin{itemize}
+  \item we adjust separately for staying and for new fire, which shift in opposite
+        directions;
+  \item we take the priors from the region's own past fire maps rather than from the model,
+        which is biased by the shift;
+  \item we add a check so that models without shift are left alone.
+\end{itemize}
+
+\paragraph{Fire sensors.}
+MODIS active-fire products have a nominal 1\,km resolution \citep{giglio2016modis}, while
+the VIIRS 375\,m product detects smaller and cooler fires \citep{schroeder2014viirs}.
+Datasets built on different sensors therefore record the same fire differently. We measure
+how much of the cross-dataset change this explains (\cref{sec:sensor}).
+
+\paragraph{Segmentation networks.}
+We evaluate U-Net \citep{ronneberger2015unet} and UNet++ \citep{zhou2018unetpp} decoders
+with ResNet \citep{he2016resnet} and EfficientNet \citep{tan2019efficientnet} encoders,
+DeepLabV3+ \citep{chen2018deeplabv3plus} and SegFormer \citep{xie2021segformer}, as
+implemented in \texttt{segmentation\_models\_pytorch} \citep{iakubovskii2019smp}.

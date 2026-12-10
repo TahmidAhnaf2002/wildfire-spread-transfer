@@ -1,0 +1,99 @@
+\section{Method: check, then re-tune}\label{sec:method}
+
+\Cref{sec:why} suggests a fix that needs no labels from the new region. The model's ranking
+is mostly fine, but its yes/no map assumes the training fire behaviour. The new region's
+\emph{past} fire maps, which are available in practice, tell us its current behaviour. We
+use them to (i) decide whether the behaviour differs from training and, if it does, (ii)
+shift the model's scores to match it. \Cref{fig:method} gives an overview.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig7-method}
+\caption{Check, then re-tune. Rates estimated from the new region's past fire maps are
+compared with the training rates. Only when they differ clearly are the scores re-tuned.}
+\label{fig:method}
+\end{figure}
+
+\subsection{Estimating the region's fire behaviour}\label{sec:estimate}
+
+For a test tile from day $t$, we take all pairs of consecutive days $(d-1, d)$ with
+$d \le t$ from the fires of the test region in the same year. Pairs with no burning pixel on
+day $d-1$ (ignition days) are skipped, because they would add new fire without any burning
+pixel. Over these pairs we sum the burning pixels $B$, the pixels that stayed burning $S$,
+and the newly burning pixels $N$. The estimates are pulled towards the training rates
+$s_0$ and $n_0$ when little history exists:
+\begin{equation}
+  \hat s = \frac{S + \kappa s_0}{B + \kappa}, \qquad
+  \hat n = \frac{N + \kappa n_0}{B + \kappa},
+  \label{eq:estimate}
+\end{equation}
+with $\kappa = 100$ pixels. Only fire maps up to the current day are used, so no future
+information and no labels of the test tiles enter the estimate.
+
+\subsection{The check}\label{sec:check}
+
+Let $\tilde s$ and $\tilde n$ be the medians of $\hat s$ and $\hat n$ over the region's
+tiles. We re-tune only if
+\begin{equation}
+  |\tilde s - s_0| > 0.10
+  \quad\text{or}\quad
+  \max\!\left(\tilde n / n_0,\; n_0 / \tilde n\right) > 1.5 .
+  \label{eq:gate}
+\end{equation}
+Both limits were fixed before the experiment, and \cref{sec:gate-results} shows that a wide
+range of limits gives the same decisions. The check is made once per region, not per tile:
+a single tile has too little history (\cref{sec:gate-results}).
+
+\subsection{Re-tuning}\label{sec:retune}
+
+If the check fires, each tile's logits $z_j$ are shifted by two constants: $\delta_B$ for
+pixels burning today (set $\mathcal{B}$) and $\delta_O$ for all other valid pixels (set
+$\mathcal{O}$). They are found by bisection so that the expected numbers of staying and new
+burning pixels match the estimates:
+\begin{equation}
+  \sum_{j\in\mathcal{B}} \sigma(z_j + \delta_B) = \hat s\,|\mathcal{B}|, \qquad
+  \sum_{j\in\mathcal{O}} \sigma(z_j + \delta_O) = \hat n\,|\mathcal{B}| .
+  \label{eq:retune}
+\end{equation}
+Within each set, the order of pixels is unchanged. This is a form of prior (label-shift)
+adjustment \citep{saerens2002adjusting, lipton2018bbse}, applied separately to staying and
+new fire, with the priors taken from the region's own fire history instead of from the
+model's outputs.
+
+\paragraph{Threshold.}
+With re-tuned probabilities $q_j$, we choose the threshold that maximises the expected F1,
+again without labels:
+\begin{equation}
+  t^\star = \arg\max_t \frac{2\sum_{j:\,q_j\ge t} q_j}{|\{j: q_j \ge t\}| + \sum_j q_j } .
+  \label{eq:expf1}
+\end{equation}
+If the check does not fire, the model keeps its own threshold from the training data.
+
+Re-tuning is meant for the yes/no map. Because each tile receives its own shift, it changes
+the ranking across tiles and lowers AP (0.60 to 0.56 on WSTS), so ranking-based outputs such
+as risk maps should use the raw scores.
+
+\subsection{Models}\label{sec:models}
+
+We also introduce \textbf{FireUNet}, a small U-Net designed for 1\,km fire maps, in three
+widths $w \in \{16, 32, 64\}$ (S, M, L; 0.48, 1.93 and 7.71\,M parameters). It has three
+down-sampling levels, with two $3\times3$ convolutions, batch normalisation and ReLU per level
+and $w, 2w, 4w$ channels, a bottleneck of $8w$ channels, and a matching up-sampling path with
+skip connections. Unlike DeepLabV3+ and SegFormer, it produces its output at full resolution.
+
+\paragraph{Persistence prior.} The network output is added to a learned persistence score,
+\begin{equation}
+  z = f_\theta(x) + a\,T + b\,\mathrm{maxpool}_{3\times3}(T) + c ,
+  \label{eq:prior}
+\end{equation}
+where $T$ is today's fire mask and $a, b, c$ are learned (initialised to $3.5, 0.5, -4$).
+The network therefore only has to learn the change from today. After training,
+$a \approx 3.1$--$3.2$.
+
+\paragraph{Training.} Random $32\times32$ crops; flips and $90^\circ$ rotations with the
+wind channels corrected; random shift ($\mathcal{N}(0, 0.2)$), scaling ($[0.9, 1.1]$) or
+blanking (10\%) of each weather and land channel; plain binary cross-entropy with no-data
+pixels masked; AdamW (learning rate $10^{-3}$, weight decay $10^{-4}$) with a plateau
+schedule; an exponential moving average of the weights (decay 0.998); mixed precision; and
+early stopping after 8 epochs without gain in check-set AP (at most 50 epochs). We call this
+recipe \emph{all fixes}. The same recipe is applied to Res18-UNet for a fair comparison.

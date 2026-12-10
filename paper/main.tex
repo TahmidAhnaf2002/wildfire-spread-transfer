@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise]{cleveref}
+\usepackage{natbib}
+\graphicspath{{figures/}}
+
+% Draft helpers: everything marked here must be resolved before submission.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\cites}[1]{\textcolor{blue}{[cite: #1]}}
+
+\title{Evaluating and Improving the Cross-Region Transferability of \\ Deep Neural Networks for Next-Day Wildfire Spread Prediction}
+\author{\todo{authors}}
+\date{Draft, \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Deep networks for next-day wildfire spread are usually trained and tested on the same
+dataset. We study what happens when they are moved to a new region: a new dataset with its
+own fire sensor, a new year, or a new environment. We train four known segmentation networks
+and our own small FireUNet models on Next Day Wildfire Spread (NDWS) and test them on
+WildfireSpreadTS (WSTS), and we also test the reverse direction, a new year and new
+elevations. Moved models still rank pixels well (AP 0.60 against 0.40 for persistence), but
+their yes/no fire maps are worse than simply copying today's fire (F1 0.44--0.50 against
+0.63). We show that the cause is a change in recorded fire behaviour: in NDWS, fire moves
+and grows; in WSTS, most fire stays and does not grow. The loss grows with this change, is
+mainly one-way, and comes partly from the sensor. We propose a label-free
+\emph{check-then-re-tune} step. It estimates how often fire stays and how much new fire
+appears from the region's past fire maps, and it re-tunes the model only when these rates
+differ clearly from training. It raises F1 from 0.495 to 0.625, beats the best threshold
+chosen with test labels, and makes the right decision in all 12 test cases.
+\end{abstract}
+
+\input{sections/01-intro}
+\input{sections/02-related}
+\input{sections/03-data}
+\input{sections/04-stage1}
+\input{sections/05-why}
+\input{sections/06-method}
+\input{sections/07-results}
+\input{sections/08-discussion}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

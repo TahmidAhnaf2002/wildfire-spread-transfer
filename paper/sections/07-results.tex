@@ -1,0 +1,260 @@
+\section{Results}\label{sec:results}
+
+\subsection{Threshold rules from NDWS to WSTS}\label{sec:rules}
+
+\begin{table}[t]
+\centering
+\caption{F1 on WSTS random tiles for models trained on NDWS (mean of 3 seeds). Rules marked
+* use WSTS labels and are shown for reference only.}
+\label{tab:rules}
+\begin{tabular}{lrr}
+\toprule
+Rule & FireUNet-M & FireUNet-L \\
+\midrule
+NDWS threshold & 0.495 & 0.484 \\
+Area-matched (NDWS growth $r=1.32$) & 0.600 & 0.601 \\
+\textbf{Check, then re-tune (ours)} & \textbf{0.625} & \textbf{0.625} \\
+\midrule
+Best single threshold* & 0.613 & 0.615 \\
+Re-tuning with the true WSTS rates* & 0.627 & 0.627 \\
+\midrule
+Persistence & \multicolumn{2}{c}{0.628} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\linewidth]{fig5-threshold-rules}
+\caption{F1 of each threshold rule for FireUNet-M trained on NDWS and applied to WSTS.}
+\label{fig:rules}
+\end{figure}
+
+\Cref{tab:rules} and \cref{fig:rules} compare ways of turning scores into a yes/no map on
+WSTS. Keeping the NDWS threshold gives F1 0.495. Matching the predicted area to today's fire
+area times the NDWS growth rate, which needs no WSTS labels, raises F1 to 0.600 ($+0.104$
+[$+0.099$, $+0.109$]). Check-then-re-tune raises it to 0.625 ($+0.129$ [$+0.120$, $+0.139$]
+over the NDWS threshold). This is higher than the best single threshold chosen \emph{with}
+WSTS labels (0.613), because re-tuning treats staying and new fire separately. It is within
+0.003 of persistence ($-0.003$ [$-0.006$, $-0.000$]). Even with the true WSTS rates, the NDWS
+models only tie persistence (0.627). On a yes/no map, a model trained on NDWS cannot do better
+than copying today's fire on WSTS; its advantage is in ranking (\cref{sec:skills}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig8-example-tiles}
+\caption{Three WSTS tiles with FireUNet-M (seed 0) trained on NDWS. The tiles were picked at
+random (fixed seed) among tiles with at least 40 burning pixels, before looking at any
+result. With the NDWS threshold, the model draws a wide ring of new fire around every
+burning area (orange, false alarms). After check-then-re-tune, the ring is gone and the map
+is close to today's fire, with some burning pixels dropped. The middle tile shows a case
+where re-tuning drops too much.}
+\label{fig:examples}
+\end{figure}
+
+\Cref{fig:examples} shows what the threshold rules do on single tiles. With the NDWS
+threshold, the model expects NDWS-like spread and surrounds every burning area with a ring of
+new fire, most of which does not appear. Re-tuning removes this ring and keeps mostly the
+burning pixels that are likely to stay. It can also drop too many of them, as in the middle
+tile.
+
+\subsection{Four transfer settings}\label{sec:directions}
+
+\begin{table}[t]
+\centering
+\small
+\caption{FireUNet-M in all transfer settings (mean of 3 seeds). ``Thr.'' is the threshold
+from the training data's check set; ``area'' is area-matched with the training growth rate;
+``oracle'' uses test labels. Home models are in bold.}
+\label{tab:directions}
+\begin{tabular}{llrrrrrr}
+\toprule
+Test set & Trained on & AP & Stay AP & Spread AP & F1 thr. & F1 area & F1 oracle \\
+\midrule
+\multirow{5}{*}{NDWS test}
+ & \textbf{NDWS} & 0.260 & 0.461 & 0.145 & 0.350 & 0.357 & 0.361 \\
+ & WSTS 2018--2020 & 0.265 & 0.507 & 0.138 & 0.329 & 0.328 & 0.352 \\
+ & WSTS low elev. & 0.261 & 0.503 & 0.135 & 0.324 & 0.328 & 0.350 \\
+ & WSTS high elev. & 0.258 & 0.487 & 0.136 & 0.322 & 0.321 & 0.348 \\
+ & Persistence & 0.107 & & & 0.309 & & \\
+\midrule
+\multirow{3}{*}{WSTS 2021}
+ & \textbf{WSTS 2018--2020} & 0.700 & 0.817 & 0.223 & 0.688 & 0.686 & 0.688 \\
+ & NDWS & 0.637 & 0.757 & 0.188 & 0.526 & 0.638 & 0.648 \\
+ & Persistence & 0.460 & & & 0.674 & & \\
+\midrule
+\multirow{4}{*}{WSTS low elev.}
+ & \textbf{Low elev.} & 0.671 & 0.819 & 0.222 & 0.654 & 0.654 & 0.654 \\
+ & High elev. & 0.646 & 0.794 & 0.197 & 0.642 & 0.641 & 0.642 \\
+ & NDWS & 0.612 & 0.764 & 0.180 & 0.496 & 0.603 & 0.623 \\
+ & Persistence & 0.398 & & & 0.626 & & \\
+\midrule
+\multirow{4}{*}{WSTS high elev.}
+ & \textbf{High elev.} & 0.628 & 0.772 & 0.207 & 0.629 & 0.628 & 0.631 \\
+ & Low elev. & 0.614 & 0.758 & 0.194 & 0.629 & 0.627 & 0.629 \\
+ & NDWS & 0.561 & 0.694 & 0.178 & 0.495 & 0.591 & 0.597 \\
+ & Persistence & 0.384 & & & 0.616 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:directions} gives the full results behind \cref{fig:drop}. Three points stand out
+beyond \cref{sec:drop}.
+\begin{itemize}
+  \item Home models on WSTS have their threshold already in the right place: their F1 equals
+        the oracle F1 to within 0.002.
+  \item WSTS-trained models are better than the NDWS model at ranking \emph{staying} fire
+        on NDWS (stay AP 0.49--0.51 vs 0.46). They are worse at \emph{new} fire
+        (0.135--0.138 vs 0.145). Their overall AP is the same.
+  \item Area matching helps when the transfer crosses datasets in the NDWS to WSTS direction
+        ($+0.09$ to $+0.11$ F1) and does nothing elsewhere.
+\end{itemize}
+
+\subsection{Check, then re-tune}\label{sec:gate-results}
+
+\begin{table}[t]
+\centering
+\caption{F1 on the three WSTS test sets with and without re-tuning (FireUNet-M, mean of 3
+seeds). The check decides once per test set. FireUNet-L gives the same picture.}
+\label{tab:gate}
+\begin{tabular}{llrrrr}
+\toprule
+Test set & Trained on & Never & Always & \textbf{Check} & Persistence \\
+\midrule
+WSTS 2021 & WSTS 2018--2020 & 0.688 & 0.673 & \textbf{0.688} & 0.674 \\
+WSTS 2021 & NDWS & 0.526 & 0.675 & \textbf{0.675} & 0.674 \\
+WSTS low elev. & Low elev. & 0.654 & 0.620 & \textbf{0.654} & 0.626 \\
+WSTS low elev. & High elev. & 0.642 & 0.618 & \textbf{0.642} & 0.626 \\
+WSTS low elev. & NDWS & 0.496 & 0.624 & \textbf{0.624} & 0.626 \\
+WSTS high elev. & High elev. & 0.629 & 0.614 & \textbf{0.629} & 0.616 \\
+WSTS high elev. & Low elev. & 0.629 & 0.611 & \textbf{0.629} & 0.616 \\
+WSTS high elev. & NDWS & 0.495 & 0.617 & \textbf{0.617} & 0.616 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig6-check-then-retune}
+\caption{Never re-tuning fails for models trained on NDWS; always re-tuning hurts models that
+need no fix. The check picks the better option in every case.}
+\label{fig:gate}
+\end{figure}
+
+Re-tuning is not free: for models trained on WSTS, it lowers F1 by 0.015--0.035
+(\cref{tab:gate}, ``Always''), because there is nothing to correct and the label-free
+threshold of \cref{eq:expf1} is less precise than the model's own. The check of \cref{eq:gate}
+avoids this. Across both model sizes and all three WSTS test sets (12 cases), it turns
+re-tuning on for every NDWS-trained model and off for every WSTS-trained model. It is
+therefore never worse than the better of the two fixed choices (\cref{fig:gate}). With the
+check, NDWS-trained models reach persistence on all three test sets: differences of
+$+0.001$ [$-0.001$, $+0.002$], $-0.002$ [$-0.009$, $+0.007$] and $+0.001$ [$-0.003$, $+0.006$].
+WSTS-trained models keep their lead over persistence (\cref{sec:home}).
+
+\paragraph{How close is the decision?}
+For WSTS-trained models, the estimated rates differ from the training rates by at most 0.03
+(stay rate) and a factor of 1.17 (new fire). For NDWS-trained models the differences are at
+least 0.21 and a factor of 2.3. Any stay limit between 0.03 and 0.21, combined with any ratio
+limit between 1.17 and 2.3, gives the same 12 decisions.
+
+\paragraph{Per region, not per tile.}
+Making the decision separately for each tile is worse. Single tiles have little history, so
+20--40\% of tiles of WSTS-trained models are re-tuned by mistake, lowering F1 by 0.004--0.017.
+A sweep over 20 pairs of limits shows that the per-tile check is also sensitive to the limits.
+
+\subsection{Results per year}\label{sec:years}
+
+\begin{table}[t]
+\centering
+\small
+\caption{FireUNet-M trained on NDWS, tested on the WSTS random tiles of each year (mean of 3
+seeds). Each year is its own region: the check and the re-tuning use only that year's fires.
+The last column is check-then-re-tune minus persistence, with a 95\% bootstrap interval over
+fires. * uses test labels. FireUNet-L gives the same picture.}
+\label{tab:years}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+& & & \multicolumn{2}{c}{Persistence} & \multicolumn{3}{c}{FireUNet-M F1} & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-8}
+Year & Fires & Stay rate & AP & F1 & NDWS thr. & Check & Oracle* & Check $-$ pers. \\
+\midrule
+2018 & 176 & 0.586 & 0.370 & 0.604 & 0.469 & 0.608 & 0.604 & $+0.004$ [$+0.000$, $+0.007$] \\
+2019 & 74 & 0.449 & 0.240 & 0.486 & 0.355 & 0.490 & 0.505 & $+0.004$ [$-0.001$, $+0.011$] \\
+2020 & 201 & 0.581 & 0.365 & 0.599 & 0.490 & 0.587 & 0.586 & $-0.012$ [$-0.018$, $-0.005$] \\
+2021 & 156 & 0.662 & 0.460 & 0.674 & 0.526 & 0.675 & 0.648 & $+0.001$ [$-0.001$, $+0.002$] \\
+\midrule
+All & 607 & 0.611 & 0.399 & 0.628 & 0.495 & 0.625 & 0.613 & $-0.003$ [$-0.006$, $-0.000$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:years} repeats the main comparison for each year. The NDWS threshold loses
+0.11--0.15 F1 to persistence in every year, and the check fires in every year. With
+check-then-re-tune the model ties persistence in 2018, 2019 and 2021 and is 0.012 behind in
+2020. 2019 is the hardest year for both the model (AP 0.457, against 0.57--0.64 in other
+years) and persistence (F1 0.486): it has the fewest fires and the lowest stay rate (0.45),
+so copying today's fire works less well. The per-year estimates of the stay rate are close
+to the truth in 2019 and 2021 (0.44 vs 0.45; 0.61 vs 0.66) and further off in 2018 and
+2020 (0.54 vs 0.59; 0.51 vs 0.58). 2020, where the estimate is furthest off, is the only year in
+which re-tuning stays clearly behind persistence.
+
+\subsection{Quality of the label-free estimates}\label{sec:estimates}
+
+\begin{table}[t]
+\centering
+\caption{Label-free estimates of the region's rates (median over tiles) against the true
+rates of the test tiles.}
+\label{tab:estimates}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Stay rate} & \multicolumn{2}{c}{New per burning pixel} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Test set & Estimate & True & Estimate & True \\
+\midrule
+WSTS 2021 & 0.610 & 0.662 & 0.356 & 0.301 \\
+WSTS low elev. & 0.553--0.591 & 0.606 & 0.388--0.397 & 0.330 \\
+WSTS high elev. & 0.575--0.584 & 0.602 & 0.389--0.423 & 0.352 \\
+\midrule
+Training rates: NDWS & 0.346 & & 0.972 & \\
+Training rates: WSTS & 0.577--0.615 & & 0.332--0.357 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The estimates (\cref{tab:estimates}) are not exact: the stay rate is 0.02--0.05 too low and
+new fire 0.04--0.07 too high. The ranges come from the different training rates that the
+estimates are pulled towards (\cref{eq:estimate}). The estimates are, however, far closer to
+the truth than the NDWS rates, which is what the check and the re-tuning need. Skipping
+ignition days is important: without it, the new-fire estimate was 0.59 instead of about 0.36.
+
+\subsection{Model size and training changes}\label{sec:ablation}
+
+\begin{table}[t]
+\centering
+\caption{Models trained on NDWS, tested on WSTS random tiles (mean of 3 seeds). The FireUNet-M
+rows add one change at a time to the row above. The F1 column uses the area-matched rule.}
+\label{tab:ablation}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Params (M) & NDWS AP & WSTS AP & WSTS F1 (area) \\
+\midrule
+FireUNet-M, base recipe & 1.93 & 0.259 & 0.591 & 0.599 \\
+\quad + plain loss & 1.93 & 0.260 & 0.587 & 0.593 \\
+\quad + persistence prior & 1.93 & 0.260 & 0.596 & 0.599 \\
+\quad + shift augmentation & 1.93 & 0.255 & 0.589 & 0.593 \\
+\quad all fixes (+ EMA) & 1.93 & 0.260 & 0.597 & 0.600 \\
+FireUNet-S, all fixes & 0.48 & 0.263 & 0.591 & 0.593 \\
+FireUNet-L, all fixes & 7.71 & 0.266 & 0.600 & 0.601 \\
+Res18-UNet, all fixes & 14.36 & 0.263 & 0.576 & 0.584 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:ablation} shows that training changes matter much less than the threshold rule.
+All fixes together add $+0.005$ [$+0.002$, $+0.008$] AP and $+0.010$ [$+0.006$, $+0.013$]
+spread AP over the base recipe. The gains are small but solid. The persistence prior is the
+largest single step ($+0.009$ AP); shift augmentation alone costs a little AP, which weight
+averaging then recovers. The small FireUNet-M ranks WSTS pixels better than Res18-UNet
+with the same recipe ($+0.021$ [$+0.018$, $+0.024$] AP), with 7 times fewer parameters.
+FireUNet-L adds only $+0.004$ [$+0.002$, $+0.005$] over FireUNet-M. The plain loss did not
+fix the over-sized fire areas: the area ratio is set by the threshold, not by the loss weight.
