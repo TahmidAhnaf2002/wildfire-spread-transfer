@@ -391,6 +391,29 @@ FireUNet-M (all fixes), 3 seeds, trained on NDWS or on WSTS 2018-2020. Numbers i
   0.218. About 12,000 of 32 million other pixels stay over-confident (above 0.4 predicted, about 0.28 real).
 - **Heat maps** (gradient x input, 3 example tiles): today's fire 41%, elevation 15%, drought index 9%.
   The push sits on and just around today's fire. `attribution-maps.npz` (not in git) is needed for fig11.
+
+### Steps 18-21: four further tests
+
+Numbers in `results/step18/` ... `results/step21/`. F1, mean of 3 seeds:
+
+| | WSTS 2021 | Low elevation | High elevation |
+|---|---|---|---|
+| Persistence | 0.674 | 0.626 | 0.616 |
+| NDWS model, check-then-re-tune (2 groups) | 0.675 | 0.614 | 0.612 |
+| Step 18: re-tune by distance (3 groups) | 0.675 | 0.615 | 0.610 |
+| Step 19: learn from past days | 0.659 | 0.617 | 0.546 |
+| In region, one day | 0.688 | 0.654 | 0.629 |
+| Step 21: in region, multi-day | 0.691 | 0.664 | 0.638 |
+
+- **Step 18** (burning / near 2 km / far): almost the same as 2 groups. Two groups are enough.
+- **Step 19** (fine-tune the NDWS model month by month on past tiles): AP goes up (0.637 -> 0.675 on
+  WSTS 2021) but F1 goes down against the simple re-tune. Too few past tiles to change a network safely.
+- **Step 20** ("how sure are we?" maps, conformal, 90% target): coverage 0.90-0.91 at home and 0.87-0.93
+  in new regions. 30-47% of burning pixels become "sure fire" (72-74% right); the naive 0.9/0.1 rule
+  marks almost none. Picture: `results/step20/confidence-maps.png` (Figure 12).
+- **Step 21** (add fire maps of 1 and 2 days ago): AP +0.019 to +0.033, F1 +0.003 to +0.010, beats
+  persistence in all 5 cases. WSTS only: NDWS has no past days.
+
 ## Paper
 
 The draft is in `paper/`. Build it with any LaTeX tool (we use Tectonic):

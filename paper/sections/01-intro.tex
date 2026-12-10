@@ -61,6 +61,10 @@ Our contributions are:
         and models trained in the target region beat persistence on F1.
   \item A label-free check-then-re-tune method that recovers the lost F1 when the fire
         behaviour has changed and leaves the model alone when it has not.
+  \item Four further tests of what closes the last gap to persistence: re-tuning by distance
+        and fine-tuning on past days do not; conformal ``how sure'' maps keep close to their
+        90\% promise in new regions; and adding the fire maps of the last two days helps every
+        model trained in WSTS, also when moved between elevations.
   \item FireUNet, a small full-resolution U-Net with a learned persistence prior. With
         1.9\,M parameters it ranks transferred fire better than a 14\,M-parameter Res18-UNet.
 \end{enumerate}

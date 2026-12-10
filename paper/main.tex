@@ -46,7 +46,9 @@ is the calibration of their fire chances. We propose a label-free
 \emph{check-then-re-tune} step. It estimates how often fire stays and how much new fire
 appears from the region's past fire maps, and it re-tunes the model only when these rates
 differ clearly from training. It raises F1 from 0.495 to 0.625, beats the best threshold
-chosen with test labels, and makes the right decision in all 12 test cases.
+chosen with test labels, and makes the right decision in all 12 test cases. Further tests show
+that conformal ``how sure'' maps stay close to their 90\% promise in new regions, and that the
+fire maps of the last two days improve every model trained in WSTS.
 \end{abstract}
 
 \input{sections/01-intro}

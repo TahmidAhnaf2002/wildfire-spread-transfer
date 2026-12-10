@@ -21,7 +21,10 @@ about 0.3 here, and almost no new-fire pixel is that certain. This is not a weak
 any one network: it follows from the task. Models trained in the target region still beat
 persistence (by 0.014--0.040 F1), mainly by dropping burning pixels that are likely to go
 out. Transferred models reach persistence after re-tuning but do not pass it. Closing this
-last gap needs better ranking of staying fire in the new region, not a better threshold.
+last gap needs better ranking of staying fire in the new region, not a better threshold. Our further
+tests agree (\cref{sec:further}): a finer re-tune by distance and fine-tuning on a few hundred
+past tiles do not close the gap, while extra inputs that carry more fire history (the fire maps
+of the last two days) do, for models trained in the region.
 
 \paragraph{Sensor or real change?}
 Rebuilding WSTS with stricter fire rules moves its stay and new-fire rates towards NDWS,
@@ -43,8 +46,13 @@ to the recorded behaviour, whatever its source.
   \item \textbf{The method needs recent fire maps of the region.} It uses past day pairs of
         fires in the same year. For the first days of a new fire season, or in a region with
         no mapped fires yet, the estimates fall back to the training rates.
-  \item \textbf{Only next-day, single-day inputs.} Multi-day inputs help within a dataset
-        \citep{lahrichi2026wstsplus}; whether they also transfer better is open.
+  \item \textbf{Past fire maps only inside WSTS.} Fire maps of the last two days help within
+        WSTS and between its elevation groups (\cref{sec:further}), as found before within one
+        dataset \citep{lahrichi2026wstsplus}. NDWS has no past days, so we could not test them
+        between datasets.
+  \item \textbf{Coverage in new regions is close to, not exactly, 90\%.} The ``how sure'' sets
+        fall up to 3 points short for burning pixels, because past days of a new region are not
+        an exact copy of the test days.
   \item \textbf{The check uses fixed limits.} The limits (0.10 and 1.5$\times$) were set
         before the runs, and any limits in a wide range give the same decisions here, but
         other regions may need other limits.

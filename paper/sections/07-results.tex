@@ -347,3 +347,119 @@ The heat maps agree that today's fire comes first, but they give more weight to 
 such as elevation and drought index than permutation importance does. Gradients measure how
 sensitive the output is to an input, not how much skill is lost without it, so we rely on
 permutation importance for the ranking of inputs.
+
+\subsection{Four further tests}\label{sec:further}
+
+We ran four more tests to see whether the remaining gap to persistence can be closed. All use
+the same models, splits, seeds and bootstrap as before. Labels of the test day are never used
+to choose anything; only past day pairs of the same region and year are used.
+
+\begin{enumerate}
+  \item \textbf{Re-tuning by distance.} Step 14 re-tunes two groups of pixels: burning today
+        and not burning. We split the second group into pixels \emph{near} the fire (within
+        2\,km) and \emph{far} from it, and re-tune all three groups.
+  \item \textbf{Learning from past days.} Instead of only re-tuning, we fine-tune the NDWS
+        FireUNet-M on the region's past tiles, month by month (200 short steps with a small
+        learning rate). Each month uses only tiles whose labels are known before the month
+        starts. Months with fewer than 40 past tiles fall back to check-then-re-tune.
+  \item \textbf{``How sure are we?'' maps.} With conformal prediction \citep{angelopoulos2023conformal},
+        each pixel gets a set of answers: \emph{sure fire}, \emph{sure no fire}, or
+        \emph{unsure} (both). The sets are built from past day pairs so that the true answer
+        is inside the set for at least 90\% of pixels, separately for burning, near and far
+        pixels. We compare with a naive rule that calls a pixel sure when the model's own
+        chance is above 0.9 or below 0.1.
+  \item \textbf{Multi-day inputs.} We add the fire maps of 1 and 2 days ago as two extra input
+        channels (zero when that day is missing; 81\% of tiles have yesterday's map) and train
+        FireUNet-M again on the three WSTS sources. NDWS has no past days, so this test is for
+        WSTS only.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{F1 of the further tests (mean of 3 seeds). Low and high: test fires of the low- and
+high-elevation groups. ``NDWS model'' is FireUNet-M trained on NDWS; ``in region'' is
+FireUNet-M trained on WSTS 2018--2020 (for WSTS 2021) or on the same elevation group. Bold: best
+of the moved NDWS model.}
+\label{tab:further}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & WSTS 2021 & Low & High \\
+\midrule
+Persistence & 0.674 & 0.626 & 0.616 \\
+NDWS model, as trained & 0.526 & 0.496 & 0.495 \\
+NDWS model, check-then-re-tune (2 groups) & \textbf{0.675} & 0.614 & \textbf{0.612} \\
+NDWS model, re-tune by distance (3 groups) & \textbf{0.675} & \textbf{0.615} & 0.610 \\
+NDWS model, learn from past days & 0.659 & \textbf{0.617} & 0.546 \\
+\midrule
+In region, one day & 0.688 & 0.654 & 0.629 \\
+In region, multi-day & 0.691 & 0.664 & 0.638 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Re-tuning by distance gives almost nothing.}
+Three groups give the same F1 as two (\cref{tab:further}); the change is at most 0.005.
+For models trained in WSTS the small gain is solid (for example $+0.0005$ [$+0.0002$,
+$+0.0008$] on WSTS 2021), but for the NDWS models it is not. Calibration near the fire edge
+gets a little better (expected calibration error in the 2\,km ring 0.013 $\to$ 0.010 for the
+NDWS model on WSTS 2021). So two groups are already enough: the false new fire around today's
+fire is not removed by giving the ring its own rate.
+
+\paragraph{Fine-tuning on past days ranks better but maps worse.}
+Learning from past days raises AP on WSTS 2021 from 0.637 to 0.675, mostly for staying fire
+(stay AP 0.757 $\to$ 0.798); spread AP does not improve. Its F1, however, is below the
+simple re-tune on WSTS 2021 ($-0.016$ [$-0.034$, $-0.004$]) and on the high-elevation fires
+($-0.066$ [$-0.166$, $-0.009$]), and equal on the low-elevation fires. It stays below
+persistence and below the in-region model. Most months have only a few hundred past tiles,
+which is too few to change a network safely. When a new region has little past data, the
+cheap re-tune is the better choice.
+
+\begin{table}[!htbp]
+\centering
+\caption{Coverage of the ``how sure are we?'' sets: share of pixels whose true answer is inside
+the set (target 0.90). In brackets: share of burning pixels marked \emph{sure fire}.
+Home: NDWS test with sets from NDWS evaluation tiles. WSTS: sets from past day pairs, month
+by month, after check-then-re-tune of the NDWS model.}
+\label{tab:conformal}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Burning today & Near (2\,km) & Far \\
+\midrule
+NDWS test (home) & 0.912 (0.002) & 0.906 & 0.901 \\
+WSTS 2021 & 0.874 (0.465) & 0.887 & 0.873 \\
+WSTS low elevation & 0.871 (0.414) & 0.905 & 0.925 \\
+WSTS high elevation & 0.909 (0.297) & 0.900 & 0.904 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{fig12-confidence-maps}
+\caption{``How sure are we?'' maps for three WSTS 2021 tiles, as produced in the notebook.
+Left: tomorrow's true fire. Middle: the naive rule (sure if the model's chance is above 0.9 or
+below 0.1). Right: conformal sets from past day pairs. Red: fire / sure fire; yellow: unsure;
+light gray: no fire / sure no fire; darker gray: an empty set, where neither answer passed
+the test (counted as a miss).}
+\label{fig:conformal}
+\end{figure}
+
+\paragraph{Honest ``how sure'' maps in a new region.}
+At home the conformal sets keep their promise exactly: coverage 0.90--0.91 in every group
+(\cref{tab:conformal}). In new regions coverage stays close to the target (0.87--0.93), even
+though the model was trained elsewhere; it falls a little short for burning pixels on WSTS 2021
+and the low-elevation fires. The sets are also useful: they mark 30--47\% of burning pixels as
+\emph{sure fire}, and 72--74\% of these really burn. The naive rule marks almost no pixel as
+sure fire and leaves every burning pixel unsure (\cref{fig:conformal}). Near and far pixels
+are almost all \emph{sure no fire}. The darker gray areas in \cref{fig:conformal} are empty
+sets around the fire, where the model's chance is between the two group limits; they are the
+main reason coverage falls a little below 0.90.
+
+\paragraph{Fire maps of past days help, also when moved.}
+Adding the fire maps of 1 and 2 days ago improves every case. AP rises by 0.019--0.033 and
+spread AP the most (0.223 $\to$ 0.249 on WSTS 2021). F1 rises by 0.003--0.010; four of five
+gains are solid (for example $+0.010$ [$+0.005$, $+0.018$] on low-elevation fires), and the
+fifth (low-elevation model on high-elevation fires) is not. All five multi-day models beat
+persistence solidly, also when moved between elevations ($+0.018$ to $+0.038$ F1). So past
+fire maps help within a dataset and when moving between environments of the same dataset.
+They cannot help a model trained on NDWS, which has no past days.
