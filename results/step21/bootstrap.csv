@@ -1,0 +1,11 @@
+test set,trained on,comparison,F1 difference,95% low,95% high,solid?
+WSTS 2021,WSTS 2018-2020,multi-day vs one day,0.0031,0.0002,0.0066,yes
+WSTS 2021,WSTS 2018-2020,multi-day vs persistence,0.0167,0.0124,0.0216,yes
+WSTS high elevation (test fires),WSTS low elevation,multi-day vs one day,0.0051,-0.0005,0.0112,no
+WSTS high elevation (test fires),WSTS low elevation,multi-day vs persistence,0.0182,0.0112,0.0262,yes
+WSTS high elevation (test fires),WSTS high elevation,multi-day vs one day,0.0091,0.0045,0.0151,yes
+WSTS high elevation (test fires),WSTS high elevation,multi-day vs persistence,0.0227,0.0138,0.0327,yes
+WSTS low elevation (test fires),WSTS low elevation,multi-day vs one day,0.0098,0.0046,0.018,yes
+WSTS low elevation (test fires),WSTS low elevation,multi-day vs persistence,0.0379,0.0262,0.0555,yes
+WSTS low elevation (test fires),WSTS high elevation,multi-day vs one day,0.0078,0.0026,0.0188,yes
+WSTS low elevation (test fires),WSTS high elevation,multi-day vs persistence,0.0235,0.0163,0.0366,yes
