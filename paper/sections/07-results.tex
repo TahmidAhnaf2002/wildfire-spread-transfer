@@ -45,10 +45,11 @@ than copying today's fire on WSTS; its advantage is in ranking (\cref{sec:skills
 \includegraphics[width=\linewidth]{fig8-example-tiles}
 \caption{Three WSTS tiles with FireUNet-M (seed 0) trained on NDWS. The tiles were picked at
 random (fixed seed) among tiles with at least 40 burning pixels, before looking at any
-result. With the NDWS threshold, the model draws a wide ring of new fire around every
-burning area (orange, false alarms). After check-then-re-tune, the ring is gone and the map
-is close to today's fire, with some burning pixels dropped. The middle tile shows a case
-where re-tuning drops too much.}
+result. Dark orange pixels are fire (left two columns) or predicted fire (right two
+columns); the number above a map is the F1 of that tile. With the NDWS threshold, the model
+draws a wide ring of new fire around every burning area, most of which does not appear. After
+check-then-re-tune, the ring is gone and the map is close to today's fire, with some burning
+pixels dropped. The middle tile shows a case where re-tuning drops too much.}
 \label{fig:examples}
 \end{figure}
 
@@ -302,7 +303,8 @@ not in the simple prior, and a model cannot be moved by changing $a$, $b$ and $c
 \includegraphics[width=\linewidth]{fig10-calibration}
 \caption{Predicted chance of fire against the real fire rate, for FireUNet-M trained on NDWS
 (mean of 3 seeds; bins with at least 50 pixels). WSTS: all random tiles, 2018--2021. A
-well-calibrated model lies on the gray diagonal. On WSTS the model gives too low a chance to
+well-calibrated model lies on the gray diagonal. Dotted: NDWS test (home); circles: WSTS as
+trained; squares: WSTS after check-then-re-tune. On WSTS the model gives too low a chance to
 fire staying (left) and too high a chance to new fire (right). Check-then-re-tune moves both
 curves close to the diagonal.}
 \label{fig:calibration}

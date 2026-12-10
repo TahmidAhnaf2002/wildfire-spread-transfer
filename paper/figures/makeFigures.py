@@ -202,51 +202,7 @@ print("figures written to", here)
 
 
 
-# ---- fig8: example tiles (Step 16; first 3 of 12 tiles picked at random, seed 0) ----
-import numpy as np
-from matplotlib.colors import ListedColormap
-from matplotlib.patches import Patch
-
-exPath = os.path.join(here, "..", "..", "results", "step16", "examples.npz")   # Step 16 Kaggle output, not in git
-if os.path.exists(exPath):
-    ex = np.load(exPath)
-    bg, out = "#f3f3f3", "#ffffff"
-    fireMap = ListedColormap([out, bg, orange])                 # outside, no fire, fire
-    predMap = ListedColormap([out, bg, blue, orange, gray])     # outside, no, hit, false alarm, missed
-
-    def tileF1(pred, fire):
-        tp = (pred & fire).sum(); fp = (pred & ~fire).sum(); fn = (~pred & fire).sum()
-        return 2 * tp / max(2 * tp + fp + fn, 1)
-
-    fig, axs = plt.subplots(3, 4, figsize=(7.2, 5.6))
-    for r in range(3):
-        keep = ex["label"][r] != -1
-        fire = (ex["label"][r] == 1) & keep
-        today = ex["today"][r] & keep
-        predA = (ex["prob"][r].astype(np.float32) >= float(ex["ndwsThreshold"])) & keep
-        predB = (ex["probRetuned"][r].astype(np.float32) >= float(ex["retuneThreshold"])) & keep
-        panels = [("Today's fire", np.where(keep, 1 + today, 0), fireMap, None),
-                  ("Tomorrow (true)", np.where(keep, 1 + fire, 0), fireMap, None)]
-        for title, pred in [("NDWS threshold", predA), ("Check, then re-tune", predB)]:
-            img = np.where(~keep, 0, np.where(pred & fire, 2, np.where(pred, 3, np.where(fire, 4, 1))))
-            panels.append((title, img, predMap, tileF1(predA if title.startswith("NDWS") else predB, fire)))
-        for c, (title, img, cmap, f1) in enumerate(panels):
-            ax = axs[r, c]
-            ax.imshow(img, cmap=cmap, vmin=0, vmax=cmap.N - 1, interpolation="nearest")
-            ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
-            for s in ax.spines.values():
-                s.set_visible(True); s.set_color("#d0d0d0")
-            head = title if r == 0 else ""
-            sub = f"F1 {f1:.2f}" if f1 is not None else ""
-            ax.set_title("\n".join(t for t in [head, sub] if t), fontsize=8.5, color=ink)
-        year = str(ex["date"][r])[:4]
-        axs[r, 0].set_ylabel(f"{year}\n{int(today.sum())} px burning", fontsize=8, color=ink2)
-    fig.legend(handles=[Patch(color=orange, label="fire (left) / false alarm (right)"),
-                        Patch(color=blue, label="correct fire"), Patch(color=gray, label="missed fire"),
-                        Patch(color=bg, label="no fire")],
-               loc="lower center", ncol=4, fontsize=8, bbox_to_anchor=(0.5, -0.01))
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
-    save(fig, "fig8-example-tiles")
+# Fig 8 (example tiles) is the Step 16 Kaggle picture examples-preview.png, copied as fig8-example-tiles.png
 
 # ---------------- Fig 9: which inputs matter (Step 17, permutation importance) ----------------
 # AP drop when one input is scrambled between tiles; today's fire is left out (drop 0.22-0.68, see text)
@@ -273,31 +229,5 @@ axs[0].legend(loc="lower right", fontsize=8)
 fig.tight_layout()
 save(fig, "fig9-input-importance")
 
-# ---------------- Fig 10: predicted chance vs real fire rate (Step 17, NDWS-trained FireUNet-M) ----------------
-# bins with at least 50 pixels (mean of 3 seeds); WSTS = all random tiles 2018-2021
-calib = {
-    ("burning", "home"): [(0.090, 0.045), (0.162, 0.096), (0.253, 0.217), (0.355, 0.350), (0.448, 0.421), (0.535, 0.503), (0.621, 0.535)],
-    ("burning", "asIs"): [(0.086, 0.154), (0.159, 0.216), (0.257, 0.385), (0.356, 0.546), (0.451, 0.664), (0.537, 0.783), (0.623, 0.850), (0.718, 0.855)],
-    ("burning", "retuned"): [(0.175, 0.228), (0.259, 0.314), (0.360, 0.406), (0.455, 0.513), (0.554, 0.611), (0.646, 0.704), (0.731, 0.765), (0.822, 0.713)],
-    ("other", "home"): [(0.009, 0.005), (0.141, 0.110), (0.244, 0.200), (0.337, 0.307), (0.426, 0.357), (0.521, 0.473)],
-    ("other", "asIs"): [(0.011, 0.001), (0.142, 0.050), (0.244, 0.137), (0.337, 0.253), (0.428, 0.387), (0.521, 0.504)],
-    ("other", "retuned"): [(0.004, 0.003), (0.139, 0.132), (0.238, 0.218), (0.340, 0.261), (0.443, 0.279), (0.545, 0.280), (0.645, 0.282), (0.743, 0.324), (0.831, 0.389)],
-}
-fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.3))
-for ax, part, title in zip(axs, ["burning", "other"], ["Pixels burning today (does fire stay?)", "Other pixels (does new fire appear?)"]):
-    ax.plot([0, 1], [0, 1], color="#cfcfcf", lw=1, zorder=0)
-    for case, col, mk, ls, lab in [("home", darkGray, "", ":", "NDWS test (home)"), ("asIs", orange, "o", "-", "WSTS, as trained"),
-                                   ("retuned", blue, "s", "-", "WSTS, after check-then-re-tune")]:
-        xs, ys = zip(*calib[(part, case)])
-        ax.plot(xs, ys, color=col, marker=mk, ms=3.5, ls=ls, lw=1.4, label=lab)
-    ax.set_xlim(0, 0.9); ax.set_ylim(0, 0.9)
-    ax.set_aspect("equal")
-    ax.set_title(title, fontsize=9, color=ink)
-    ax.set_xlabel("predicted chance of fire")
-axs[0].set_ylabel("real fire rate")
-fig.tight_layout()
-h, l = axs[0].get_legend_handles_labels()
-fig.legend(h, l, loc="upper center", ncol=3, fontsize=8, bbox_to_anchor=(0.5, 0.0))
-save(fig, "fig10-calibration")
-
+# Fig 10 (calibration) is the Step 17 Kaggle picture reliability.png, copied as fig10-calibration.png
 # Fig 11 (heat maps) is the Step 17 Kaggle picture attribution-preview.png, copied as fig11-heat-maps.png
