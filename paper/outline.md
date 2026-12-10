@@ -1,7 +1,7 @@
-# Paper outline (draft, not in the repo)
+# Paper outline
 
-All numbers are means of 3 seeds, from Kaggle Steps 9–14. Figures are in `figures/`
-(re-make them with `python figures/makeFigures.py`).
+All numbers are means of 3 seeds, from Kaggle Steps 9–16. Figures are in `paper/figures/`
+(re-make them with `python paper/figures/makeFigures.py`).
 
 ---
 
