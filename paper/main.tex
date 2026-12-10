@@ -10,7 +10,13 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage[capitalise]{cleveref}
 \usepackage{natbib}
-\graphicspath{{figures/}}
+% The paper compiles from inside paper/ (Tectonic, TeXcraft, an Overleaf project made from
+% this folder) and also from the repo top (an editor that opens the whole repo).
+\graphicspath{{figures/}{paper/figures/}}
+\IfFileExists{refs.bib}{\def\refsfile{refs}}{\def\refsfile{paper/refs}}
+\makeatletter
+\def\input@path{{./}{paper/}}
+\makeatother
 
 % Draft helpers: everything marked here must be resolved before submission.
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
@@ -50,6 +56,6 @@ chosen with test labels, and makes the right decision in all 12 test cases.
 \input{sections/08-discussion}
 
 \bibliographystyle{plainnat}
-\bibliography{refs}
+\bibliography{\refsfile}
 
 \end{document}
