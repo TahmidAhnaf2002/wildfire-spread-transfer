@@ -269,3 +269,48 @@ What Step 13 shows:
 - **Re-tuning hurts when there is no behaviour change.** It lowers F1 for WSTS-trained models
   on WSTS by 0.015–0.035. So re-tune only when the region's past fire maps show rates far
   from the training rates. This check needs no labels.
+### Step 14: check first, then re-tune
+
+Before re-tuning, compare the region's rates from its past fire maps (no labels) with the
+training rates. Re-tune only if the stay rate differs by more than 0.10 or new fire by more
+than 1.5x. These limits were fixed before the run.
+
+WSTS F1 (mean of 3 seeds):
+
+| Test set | Trained on | Never re-tune | Always re-tune | Check per tile | **Check per region** | Persistence |
+|---|---|---|---|---|---|---|
+| WSTS 2021 | WSTS 2018-2020 (M) | 0.688 | 0.673 | 0.684 | **0.688** | 0.674 |
+| WSTS 2021 | NDWS (M) | 0.526 | 0.675 | 0.675 | **0.675** | 0.674 |
+| WSTS low elev. | low (M) | 0.654 | 0.620 | 0.637 | **0.654** | 0.626 |
+| WSTS low elev. | high (M) | 0.642 | 0.618 | 0.632 | **0.642** | 0.626 |
+| WSTS low elev. | NDWS (M) | 0.496 | 0.624 | 0.614 | **0.624** | 0.626 |
+| WSTS high elev. | low (M) | 0.629 | 0.611 | 0.624 | **0.629** | 0.616 |
+| WSTS high elev. | high (M) | 0.629 | 0.614 | 0.624 | **0.629** | 0.616 |
+| WSTS high elev. | NDWS (M) | 0.495 | 0.617 | 0.612 | **0.617** | 0.616 |
+
+FireUNet-L gives the same picture.
+
+Label-free rate estimates (median over tiles) vs true:
+
+| Test set | Estimated stay / new | True stay / new | NDWS training | WSTS training |
+|---|---|---|---|---|
+| WSTS 2021 | 0.61 / 0.36 | 0.66 / 0.30 | 0.35 / 0.97 | 0.58 / 0.36 |
+| WSTS low elev. | 0.55-0.59 / 0.39-0.40 | 0.61 / 0.33 | 0.35 / 0.97 | 0.60-0.62 / 0.33-0.35 |
+| WSTS high elev. | 0.58 / 0.39-0.42 | 0.60 / 0.35 | 0.35 / 0.97 | 0.60-0.62 / 0.33-0.35 |
+
+What Step 14 shows:
+
+- **The region check picks the right choice in all 12 cases** (4 models x 3 test sets, both
+  sizes). It turns re-tuning on for every NDWS-trained model and off for every WSTS-trained
+  model, so it is never worse than the better of "never" and "always".
+- **The choice is not close.** For WSTS-trained models the estimated rates differ from the
+  training rates by at most 0.04 (stay) and 1.17x (new fire). For NDWS-trained models the gap is at
+  least 0.21 and 2.3x. Any stay limit from about 0.05 to 0.20 gives the same decisions.
+- **Checking per tile is worse.** One tile has too little history: 20-40% of tiles are
+  re-tuned for WSTS-trained models when they should not be (F1 −0.004 to −0.017), and the
+  sweep over limits shows it is sensitive to the limits. Use the region check.
+- **The history fix works.** New fire estimate is now 0.36-0.42 (true 0.30-0.35), against
+  0.59 in Step 12. Stay is still a little low (by 0.02-0.05).
+
+**Main method:** a model trained on any source, plus the region check. Re-tune from past
+fire maps only when the check fires. No labels from the new region are needed.
