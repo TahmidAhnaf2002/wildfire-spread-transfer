@@ -325,12 +325,12 @@ cannot fix these pixels; a richer re-tuning step could.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{fig11-heat-maps}
-\caption{Heat maps for the three tiles of \cref{fig:examples}: which inputs push up the new
-fire that FireUNet-M (trained on NDWS, seed 0) draws around today's fire ($|$gradient $\times$
-input$|$). Darker means a larger push. Each panel has its own colour scale (square root,
-top 1\% of pixels at full colour), so the panels show \emph{where} an input pushes; the number
-above a panel shows \emph{how much}, as that input's share of the tile's total. ``All other
-inputs'' adds up the remaining ten inputs.}
+\caption{Heat maps for the three tiles of \cref{fig:examples}, as produced in the notebook:
+which inputs push up the new fire that FireUNet-M (trained on NDWS, seed 0) draws around today's
+fire ($|$gradient $\times$ input$|$). Left: fire maps; dark brown pixels burn on both days,
+light orange pixels burn on only one of the two days. The other columns show the three inputs
+with the largest average share: today's fire (41\%), elevation (15\%) and drought index (9\%).
+Brighter means a larger push; each panel has its own colour scale.}
 \label{fig:heatmaps}
 \end{figure}
 

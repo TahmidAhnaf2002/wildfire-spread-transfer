@@ -300,41 +300,4 @@ h, l = axs[0].get_legend_handles_labels()
 fig.legend(h, l, loc="upper center", ncol=3, fontsize=8, bbox_to_anchor=(0.5, 0.0))
 save(fig, "fig10-calibration")
 
-# ---------------- Fig 11: heat maps (Step 17, |gradient x input|, NDWS-trained FireUNet-M seed 0) ----------------
-# same 3 tiles as fig8; each panel has its own colour scale (square-root, top 1% saturated) so weak inputs stay visible;
-# the % above each panel gives how much that input contributes
-atPath = os.path.join(here, "..", "..", "results", "step17", "attribution-maps.npz")   # Step 17 Kaggle output, not in git
-if os.path.exists(atPath):
-    at = np.load(atPath)
-    chans = list(at["channels"])
-    groups = [("Today's fire", ["fireToday"]), ("Elevation", ["elevation"]), ("Drought index", ["pdsi"]),
-              ("All other inputs", [c for c in chans if c not in ("fireToday", "elevation", "pdsi")])]
-    from matplotlib.colors import PowerNorm
-    heat = ListedColormap(plt.get_cmap("magma_r")(np.linspace(0.0, 0.92, 256)))
-    heat.set_bad("#ffffff")
-    bg, out = "#f3f3f3", "#ffffff"
-    fireMap = ListedColormap([out, bg, orange])
-    fig, axs = plt.subplots(3, 5, figsize=(7.2, 4.6))
-    for r in range(3):
-        keep = at["label"][r] != -1
-        today = at["today"][r] & keep
-        maps = at["maps"][r].astype(np.float32)
-        total = maps.sum()
-        parts = [maps[[chans.index(c) for c in cs]].sum(0) for _, cs in groups]
-        top = max(float(np.percentile(m[keep], 99)) for m in parts) if keep.any() else 1.0
-        ax = axs[r, 0]
-        ax.imshow(np.where(keep, 1 + today, 0), cmap=fireMap, vmin=0, vmax=2, interpolation="nearest")
-        ax.set_title("Today's fire\n(map)" if r == 0 else "", fontsize=8.5, color=ink)
-        for c, ((title, _), m) in enumerate(zip(groups, parts), start=1):
-            ax = axs[r, c]
-            vmax = max(float(np.percentile(m[keep], 99)), 1e-12) if keep.any() else 1.0
-            ax.imshow(np.ma.masked_where(~keep, m), cmap=heat, norm=PowerNorm(0.5, vmin=0, vmax=vmax), interpolation="nearest")
-            share = m.sum() / max(total, 1e-12)
-            ax.set_title((title + "\n" if r == 0 else "") + f"{100 * share:.0f}%", fontsize=8.5, color=ink)
-        for ax in axs[r]:
-            ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
-            for s in ax.spines.values():
-                s.set_visible(True); s.set_color("#d0d0d0")
-        axs[r, 0].set_ylabel(f"{int(today.sum())} px burning", fontsize=8, color=ink2)
-    fig.tight_layout()
-    save(fig, "fig11-heat-maps")
+# Fig 11 (heat maps) is the Step 17 Kaggle picture attribution-preview.png, copied as fig11-heat-maps.png
