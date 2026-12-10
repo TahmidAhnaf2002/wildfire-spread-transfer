@@ -390,6 +390,7 @@ FireUNet-M (all fixes), 3 seeds, trained on NDWS or on WSTS 2018-2020. Numbers i
   other pixels too high (says 0.24, real 0.14). After check-then-re-tune: 0.455 vs 0.513 and 0.238 vs
   0.218. About 12,000 of 32 million other pixels stay over-confident (above 0.4 predicted, about 0.28 real).
 - **Heat maps** (gradient x input, 3 example tiles): today's fire 41%, elevation 15%, drought index 9%.
+  The push sits on and just around today's fire. `attribution-maps.npz` (not in git) is needed for fig11.
 ## Paper
 
 The draft is in `paper/`. Build it with any LaTeX tool (we use Tectonic):
