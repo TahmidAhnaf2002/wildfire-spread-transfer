@@ -14,7 +14,7 @@ We measure three simple rates on each dataset, using labels only (no model):
   \item the \textbf{growth}: tomorrow's fire area divided by today's.
 \end{itemize}
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.55\linewidth]{fig1-fire-behaviour}
 \caption{Fire behaviour of every data group. NDWS fires move: few burning pixels keep
@@ -23,7 +23,7 @@ little new fire appears. Inside WSTS, years and environments are close together.
 \label{fig:behaviour}
 \end{figure}
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Fire behaviour from labels only.}
 \label{tab:behaviour}
@@ -62,7 +62,7 @@ yes/no maps are not.
 
 \subsection{F1 hides real skill}\label{sec:skills}
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{fig3-stay-and-spread}
 \caption{The two skills on WSTS, for models trained on NDWS. (a) Which burning pixels keep
@@ -91,7 +91,7 @@ predicts far too much new fire on WSTS (area ratio about 2.4).
 
 \subsection{The drop follows the change in behaviour, in one direction}\label{sec:drop}
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{fig4-behaviour-change-vs-drop}
 \caption{Loss from transfer, compared with a home model on the same test tiles, against the
@@ -132,7 +132,7 @@ fires than MODIS. To test how much of the difference this explains, we rebuild t
 maps (inputs and labels) with stricter rules: a cell burns only if more than 25\% or more than
 50\% of it burns. Rebuilding with the original rule reproduces the stored tiles exactly.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{WSTS fire behaviour under stricter fire rules, and FireUNet-M trained on NDWS
 (mean of 3 seeds). The F1 differences against persistence are given with 95\% bootstrap

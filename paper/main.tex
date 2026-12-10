@@ -10,6 +10,7 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage[capitalise]{cleveref}
 \usepackage{natbib}
+\usepackage[section]{placeins}   % a table or figure never moves past the end of its section
 % The paper compiles from inside paper/ (Tectonic, TeXcraft, an Overleaf project made from
 % this folder) and also from the repo top (an editor that opens the whole repo).
 \graphicspath{{figures/}{paper/figures/}}
@@ -55,6 +56,7 @@ chosen with test labels, and makes the right decision in all 12 test cases.
 \input{sections/07-results}
 \input{sections/08-discussion}
 
+\FloatBarrier
 \bibliographystyle{plainnat}
 \bibliography{\refsfile}
 

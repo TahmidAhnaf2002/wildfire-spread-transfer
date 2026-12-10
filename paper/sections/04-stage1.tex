@@ -7,7 +7,7 @@ $32\times32$ crops, flips and $90^\circ$ rotations (with the wind channels corre
 match), and a weighted cross-entropy loss (positive weight 3) with no-data pixels masked. The
 yes/no threshold is the one that maximises F1 on the NDWS evaluation set.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Known models trained on NDWS (mean of 3 seeds). AP on the NDWS test set and on WSTS
 random tiles; F1 and area ratio on WSTS. The last column uses WSTS labels and is shown for
@@ -29,7 +29,7 @@ Persistence       &  0    & 0.107 & 0.399 & \textbf{0.628} & 1.06 & -- \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{fig2-stage1-ap-vs-f1}
 \caption{Known models on WSTS. (a) Every model ranks pixels better than persistence (higher

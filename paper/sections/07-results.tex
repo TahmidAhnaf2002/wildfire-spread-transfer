@@ -2,7 +2,7 @@
 
 \subsection{Threshold rules from NDWS to WSTS}\label{sec:rules}
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{F1 on WSTS random tiles for models trained on NDWS (mean of 3 seeds). Rules marked
 * use WSTS labels and are shown for reference only.}
@@ -23,7 +23,7 @@ Persistence & \multicolumn{2}{c}{0.628} \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.7\linewidth]{fig5-threshold-rules}
 \caption{F1 of each threshold rule for FireUNet-M trained on NDWS and applied to WSTS.}
@@ -40,7 +40,7 @@ WSTS labels (0.613), because re-tuning treats staying and new fire separately. I
 models only tie persistence (0.627). On a yes/no map, a model trained on NDWS cannot do better
 than copying today's fire on WSTS; its advantage is in ranking (\cref{sec:skills}).
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{fig8-example-tiles}
 \caption{Three WSTS tiles with FireUNet-M (seed 0) trained on NDWS. The tiles were picked at
@@ -60,7 +60,7 @@ tile.
 
 \subsection{Four transfer settings}\label{sec:directions}
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \small
 \caption{FireUNet-M in all transfer settings (mean of 3 seeds). ``Thr.'' is the threshold
@@ -112,7 +112,7 @@ beyond \cref{sec:drop}.
 
 \subsection{Check, then re-tune}\label{sec:gate-results}
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{F1 on the three WSTS test sets with and without re-tuning (FireUNet-M, mean of 3
 seeds). The check decides once per test set. FireUNet-L gives the same picture.}
@@ -133,7 +133,7 @@ WSTS high elev. & NDWS & 0.495 & 0.617 & \textbf{0.617} & 0.616 \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{fig6-check-then-retune}
 \caption{Never re-tuning fails for models trained on NDWS; always re-tuning hurts models that
@@ -164,7 +164,7 @@ A sweep over 20 pairs of limits shows that the per-tile check is also sensitive 
 
 \subsection{Results per year}\label{sec:years}
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \small
 \caption{FireUNet-M trained on NDWS, tested on the WSTS random tiles of each year (mean of 3
@@ -200,7 +200,7 @@ which re-tuning stays clearly behind persistence.
 
 \subsection{Quality of the label-free estimates}\label{sec:estimates}
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Label-free estimates of the region's rates (median over tiles) against the true
 rates of the test tiles.}
@@ -229,7 +229,7 @@ ignition days is important: without it, the new-fire estimate was 0.59 instead o
 
 \subsection{Model size and training changes}\label{sec:ablation}
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Models trained on NDWS, tested on WSTS random tiles (mean of 3 seeds). The FireUNet-M
 rows add one change at a time to the row above. The F1 column uses the area-matched rule.}

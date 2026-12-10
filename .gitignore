@@ -18,3 +18,11 @@ venv/
 # secrets
 kaggle.json
 .env
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
