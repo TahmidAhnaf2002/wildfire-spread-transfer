@@ -1,0 +1,16 @@
+target,method,F1,tiles fine-tuned
+WSTS 2021,Persistence,0.674,
+WSTS 2021,Trained in the region (reference),0.688,
+WSTS 2021,NDWS model as trained,0.526,0.982
+WSTS 2021,Check-then-re-tune (Step 14),0.675,0.982
+WSTS 2021,Learn from past days,0.659,0.982
+WSTS low elevation (test fires),Persistence,0.626,
+WSTS low elevation (test fires),Trained in the region (reference),0.654,
+WSTS low elevation (test fires),NDWS model as trained,0.496,0.717
+WSTS low elevation (test fires),Check-then-re-tune (Step 14),0.614,0.717
+WSTS low elevation (test fires),Learn from past days,0.617,0.717
+WSTS high elevation (test fires),Persistence,0.616,
+WSTS high elevation (test fires),Trained in the region (reference),0.629,
+WSTS high elevation (test fires),NDWS model as trained,0.495,0.87
+WSTS high elevation (test fires),Check-then-re-tune (Step 14),0.612,0.87
+WSTS high elevation (test fires),Learn from past days,0.546,0.87

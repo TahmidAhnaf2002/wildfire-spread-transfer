@@ -1,0 +1,10 @@
+target,comparison,F1 difference,95% low,95% high,solid?
+WSTS 2021,past days vs persistence,-0.0155,-0.033,-0.0039,yes
+WSTS 2021,past days vs check-then-re-tune,-0.016,-0.034,-0.0037,yes
+WSTS 2021,past days vs trained in the region,-0.0291,-0.0479,-0.0173,yes
+WSTS low elevation (test fires),past days vs persistence,-0.0087,-0.0204,0.0025,no
+WSTS low elevation (test fires),past days vs check-then-re-tune,0.0035,-0.0042,0.011,no
+WSTS low elevation (test fires),past days vs trained in the region,-0.0368,-0.0478,-0.0277,yes
+WSTS high elevation (test fires),past days vs persistence,-0.0693,-0.1644,-0.016,yes
+WSTS high elevation (test fires),past days vs check-then-re-tune,-0.0656,-0.1659,-0.0091,yes
+WSTS high elevation (test fires),past days vs trained in the region,-0.083,-0.1768,-0.0303,yes
