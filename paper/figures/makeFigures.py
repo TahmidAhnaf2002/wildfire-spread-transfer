@@ -1,4 +1,4 @@
-"""Paper figures. All numbers are copied from the Kaggle results (Steps 9-16, mean of 3 seeds).
+"""Paper figures. All numbers are copied from the Kaggle results (Steps 9-17, mean of 3 seeds).
 Run: python makeFigures.py  -> writes figN-*.pdf and .png next to this file."""
 import os
 import matplotlib
@@ -247,3 +247,55 @@ if os.path.exists(exPath):
                loc="lower center", ncol=4, fontsize=8, bbox_to_anchor=(0.5, -0.01))
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     save(fig, "fig8-example-tiles")
+
+# ---------------- Fig 9: which inputs matter (Step 17, permutation importance) ----------------
+# AP drop when one input is scrambled between tiles; today's fire is left out (drop 0.22-0.68, see text)
+inputs = ["vegetation", "elevation", "fire danger (ERC)", "rain", "wind speed", "humidity", "max temperature", "wind direction"]
+drops = {  # (trained on, tested on): AP drop per input, same order as `inputs`
+    ("NDWS", "NDWS test"): [0.0247, 0.0093, 0.0117, 0.0012, 0.0025, 0.0031, 0.0010, 0.0001],
+    ("NDWS", "WSTS 2021"): [0.0320, 0.0090, 0.0057, 0.0085, 0.0050, 0.0015, 0.0007, -0.0004],
+    ("WSTS 2018-2020", "NDWS test"): [0.0257, 0.0131, 0.0073, 0.0037, 0.0045, 0.0040, 0.0034, 0.0008],
+    ("WSTS 2018-2020", "WSTS 2021"): [0.0303, 0.0063, 0.0056, 0.0202, 0.0026, 0.0041, 0.0029, 0.0021],
+}
+fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.0), sharey=True)
+yy = list(range(len(inputs)))[::-1]
+for ax, src in zip(axs, ["NDWS", "WSTS 2018-2020"]):
+    for k, (tgt, col) in enumerate([("NDWS test", blue), ("WSTS 2021", orange)]):
+        bars = ax.barh([v + (0.2 if k == 0 else -0.2) for v in yy], drops[(src, tgt)], height=0.38, color=col, label=f"tested on {tgt}")
+        barEnds(ax, bars)
+    ax.set_title(f"Trained on {src}", fontsize=9, color=ink)
+    ax.set_xlabel("AP drop when the input is scrambled")
+    ax.axvline(0, color="#bdbdbd", lw=0.8)
+    ax.set_xlim(-0.004, 0.036)
+axs[0].set_yticks(yy)
+axs[0].set_yticklabels(inputs)
+axs[0].legend(loc="lower right", fontsize=8)
+fig.tight_layout()
+save(fig, "fig9-input-importance")
+
+# ---------------- Fig 10: predicted chance vs real fire rate (Step 17, NDWS-trained FireUNet-M) ----------------
+# bins with at least 50 pixels (mean of 3 seeds); WSTS = all random tiles 2018-2021
+calib = {
+    ("burning", "home"): [(0.090, 0.045), (0.162, 0.096), (0.253, 0.217), (0.355, 0.350), (0.448, 0.421), (0.535, 0.503), (0.621, 0.535)],
+    ("burning", "asIs"): [(0.086, 0.154), (0.159, 0.216), (0.257, 0.385), (0.356, 0.546), (0.451, 0.664), (0.537, 0.783), (0.623, 0.850), (0.718, 0.855)],
+    ("burning", "retuned"): [(0.175, 0.228), (0.259, 0.314), (0.360, 0.406), (0.455, 0.513), (0.554, 0.611), (0.646, 0.704), (0.731, 0.765), (0.822, 0.713)],
+    ("other", "home"): [(0.009, 0.005), (0.141, 0.110), (0.244, 0.200), (0.337, 0.307), (0.426, 0.357), (0.521, 0.473)],
+    ("other", "asIs"): [(0.011, 0.001), (0.142, 0.050), (0.244, 0.137), (0.337, 0.253), (0.428, 0.387), (0.521, 0.504)],
+    ("other", "retuned"): [(0.004, 0.003), (0.139, 0.132), (0.238, 0.218), (0.340, 0.261), (0.443, 0.279), (0.545, 0.280), (0.645, 0.282), (0.743, 0.324), (0.831, 0.389)],
+}
+fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.3))
+for ax, part, title in zip(axs, ["burning", "other"], ["Pixels burning today (does fire stay?)", "Other pixels (does new fire appear?)"]):
+    ax.plot([0, 1], [0, 1], color="#cfcfcf", lw=1, zorder=0)
+    for case, col, mk, ls, lab in [("home", darkGray, "", ":", "NDWS test (home)"), ("asIs", orange, "o", "-", "WSTS, as trained"),
+                                   ("retuned", blue, "s", "-", "WSTS, after check-then-re-tune")]:
+        xs, ys = zip(*calib[(part, case)])
+        ax.plot(xs, ys, color=col, marker=mk, ms=3.5, ls=ls, lw=1.4, label=lab)
+    ax.set_xlim(0, 0.9); ax.set_ylim(0, 0.9)
+    ax.set_aspect("equal")
+    ax.set_title(title, fontsize=9, color=ink)
+    ax.set_xlabel("predicted chance of fire")
+axs[0].set_ylabel("real fire rate")
+fig.tight_layout()
+h, l = axs[0].get_legend_handles_labels()
+fig.legend(h, l, loc="upper center", ncol=3, fontsize=8, bbox_to_anchor=(0.5, 0.0))
+save(fig, "fig10-calibration")

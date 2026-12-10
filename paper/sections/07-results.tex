@@ -258,3 +258,74 @@ averaging then recovers. The small FireUNet-M ranks WSTS pixels better than Res1
 with the same recipe ($+0.021$ [$+0.018$, $+0.024$] AP), with 7 times fewer parameters.
 FireUNet-L adds only $+0.004$ [$+0.002$, $+0.005$] over FireUNet-M. The plain loss did not
 fix the over-sized fire areas: the area ratio is set by the threshold, not by the loss weight.
+
+\subsection{What the models look at}\label{sec:explain}
+
+To see why moved models fail, we looked inside FireUNet-M trained on NDWS and FireUNet-M
+trained on WSTS 2018--2020 (3 seeds each, no new training). We used three tools.
+\emph{Permutation importance}: we scramble one input between tiles, for example giving every
+tile the vegetation map of another tile, and measure how much AP drops. Wind direction (sine
+and cosine) is scrambled as one input, and each input is scrambled 3 times. \emph{Calibration}:
+for pixels with a predicted fire chance in a bin, such as 0.3--0.4, we count how often there
+really is fire the next day. \emph{Gradient $\times$ input}: for the three example tiles of
+\cref{fig:examples}, we measure which inputs push up the predicted new fire around today's fire.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig9-input-importance}
+\caption{Drop in AP when one input is scrambled between tiles (FireUNet-M, mean of 3 seeds).
+Today's fire is left out because its bar is much longer: 0.22--0.24 on NDWS test and
+0.62--0.68 on WSTS 2021. Both models use the same inputs in the same order, in both regions.}
+\label{fig:importance}
+\end{figure}
+
+\paragraph{Both models use the same inputs.}
+Today's fire is by far the most important input. Scrambling it lowers AP by 0.22 (NDWS model)
+and 0.24 (WSTS model) on NDWS test, and by 0.62 and 0.68 on WSTS 2021. It also carries most of
+the stay and spread skill. Of the other inputs, vegetation matters most for both models and in
+both regions (AP drop 0.025--0.032), followed by elevation and fire danger (ERC)
+(\cref{fig:importance}). Weather on the day (wind, humidity, temperature) adds very little,
+under 0.006 AP, and drought index and population add nothing. The one clear difference is rain,
+which matters more on WSTS 2021 (0.009 and 0.020 against 0.001 and 0.004 on NDWS test). So the
+model trained on NDWS does not fail on WSTS because it learned to look at the wrong inputs: a
+model trained in the target region relies on the same inputs, in almost the same order.
+
+\paragraph{The built-in prior does not learn the rates.}
+The learned prior weights are almost the same for both models: $a = 3.16$ and $3.29$,
+$b = 0.59$ and $0.65$, $c = -4.03$ and $-4.11$ (NDWS and WSTS model, standard deviation over
+seeds 0.07 or less). They also stay close to their starting values (3.5, 0.5, $-4.0$). The
+difference in fire behaviour between the two datasets is therefore stored in the network part,
+not in the simple prior, and a model cannot be moved by changing $a$, $b$ and $c$ alone.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig10-calibration}
+\caption{Predicted chance of fire against the real fire rate, for FireUNet-M trained on NDWS
+(mean of 3 seeds; bins with at least 50 pixels). WSTS: all random tiles, 2018--2021. A
+well-calibrated model lies on the gray diagonal. On WSTS the model gives too low a chance to
+fire staying (left) and too high a chance to new fire (right). Check-then-re-tune moves both
+curves close to the diagonal.}
+\label{fig:calibration}
+\end{figure}
+
+\paragraph{Why the yes/no map fails.}
+\Cref{fig:calibration} shows the cause directly. At home, on NDWS test, the predicted
+chances are close to the real rates. On WSTS, the same model is wrong in two opposite ways.
+For burning pixels it is too unsure: where it predicts a chance of 0.45, fire really stays in
+66\% of cases. For other pixels it is too sure: where it predicts 0.24, new fire appears in only
+14\% of cases. These are exactly the two rates that change between the datasets
+(\cref{tab:behaviour}): fire stays more often in WSTS and less new fire appears. A threshold
+picked on NDWS then cuts away staying fire and keeps false new fire. After check-then-re-tune,
+both curves lie close to the diagonal for almost all pixels (for example 0.455 predicted against
+0.513 real for burning pixels, and 0.238 against 0.218 for other pixels). The re-tuned model
+is still too sure for a small group of other pixels with a predicted chance above 0.4
+(about 12\,000 of 32 million pixels), where the real rate stays near 0.28. One shift per tile
+cannot fix these pixels; a richer re-tuning step could.
+
+\paragraph{Heat maps.}
+On the three example tiles, gradient $\times$ input gives today's fire the largest share
+(41\%), followed by elevation (15\%) and drought index (9\%); every other input has 6\% or less.
+The heat maps agree that today's fire comes first, but they give more weight to smooth inputs
+such as elevation and drought index than permutation importance does. Gradients measure how
+sensitive the output is to an input, not how much skill is lost without it, so we rely on
+permutation importance for the ranking of inputs.

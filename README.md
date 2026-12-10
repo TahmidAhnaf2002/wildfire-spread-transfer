@@ -376,6 +376,20 @@ What Step 16 shows:
   (seed 0) before looking at any result. The maps are in `results/step16/examples.npz`
   (not in git; download it from the Step 16 Kaggle output).
 
+### Step 17: what do the models look at? (no training)
+
+FireUNet-M (all fixes), 3 seeds, trained on NDWS or on WSTS 2018-2020. Numbers in `results/step17/`.
+
+- **Which inputs matter** (AP drop when one input is scrambled between tiles): today's fire is far ahead
+  (0.22-0.24 on NDWS test, 0.62-0.68 on WSTS 2021). Then vegetation (0.025-0.032), elevation and fire
+  danger (ERC). Weather on the day adds under 0.006; drought index and population add nothing.
+  Both models use the same inputs in almost the same order; only rain matters more on WSTS 2021.
+- **Persistence prior**: a = 3.16 / 3.29, b = 0.59 / 0.65, c = -4.03 / -4.11 (NDWS / WSTS model),
+  close to the start values. The region difference is stored in the network, not in the prior.
+- **Calibration** (NDWS model on WSTS): burning pixels get too low a chance (says 0.45, real 0.66) and
+  other pixels too high (says 0.24, real 0.14). After check-then-re-tune: 0.455 vs 0.513 and 0.238 vs
+  0.218. About 12,000 of 32 million other pixels stay over-confident (above 0.4 predicted, about 0.28 real).
+- **Heat maps** (gradient x input, 3 example tiles): today's fire 41%, elevation 15%, drought index 9%.
 ## Paper
 
 The draft is in `paper/`. Build it with any LaTeX tool (we use Tectonic):

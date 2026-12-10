@@ -40,7 +40,9 @@ elevations. Moved models still rank pixels well (AP 0.60 against 0.40 for persis
 their yes/no fire maps are worse than simply copying today's fire (F1 0.44--0.50 against
 0.63). We show that the cause is a change in recorded fire behaviour: in NDWS, fire moves
 and grows; in WSTS, most fire stays and does not grow. The loss grows with this change, is
-mainly one-way, and comes partly from the sensor. We propose a label-free
+mainly one-way, and comes partly from the sensor. An explainability study shows that models
+trained in either dataset use the same inputs, led by today's fire and vegetation; what breaks
+is the calibration of their fire chances. We propose a label-free
 \emph{check-then-re-tune} step. It estimates how often fire stays and how much new fire
 appears from the region's past fire maps, and it re-tunes the model only when these rates
 differ clearly from training. It raises F1 from 0.495 to 0.625, beats the best threshold

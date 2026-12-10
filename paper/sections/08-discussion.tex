@@ -6,7 +6,10 @@ about 0.06 from NDWS to WSTS and hardly at all in the other direction. What fail
 yes/no map, because the threshold carries the training data's idea of how fire behaves. This
 has two practical results. First, transfer studies that report only F1 at a fixed threshold
 mix up two different problems: a model that ranks badly, and a model whose threshold is
-wrong. Reporting AP, stay AP and spread AP next to F1 separates them. Second, much of the
+wrong. Reporting AP, stay AP and spread AP next to F1 separates them. The explainability
+study supports this view: models trained in either region rely on the same inputs
+(\cref{sec:explain}), and the moved model's fire chances are off in exactly the two directions
+in which the fire behaviour changed. Second, much of the
 loss can be fixed without new labels, as long as the new region's recent fire maps are
 available. This is usually true in operational use, because spread prediction starts only
 once a fire is burning and being mapped.

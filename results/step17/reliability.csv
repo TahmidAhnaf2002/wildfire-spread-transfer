@@ -1,0 +1,52 @@
+case,pixels,bin,meanPixels,meanPredicted,realFireRate
+home NDWS test,burning,0.0-0.1,174,0.090,0.045
+home NDWS test,burning,0.1-0.2,5603,0.162,0.096
+home NDWS test,burning,0.2-0.3,9332.7,0.253,0.217
+home NDWS test,burning,0.3-0.4,16527,0.355,0.350
+home NDWS test,burning,0.4-0.5,23641.7,0.448,0.421
+home NDWS test,burning,0.5-0.6,8572.3,0.535,0.503
+home NDWS test,burning,0.6-0.7,544.3,0.621,0.535
+home NDWS test,burning,0.7-0.8,4,0.718,0.750
+WSTS as trained,burning,0.0-0.1,2606.7,0.086,0.154
+WSTS as trained,burning,0.1-0.2,21702.7,0.159,0.216
+WSTS as trained,burning,0.2-0.3,49167,0.257,0.385
+WSTS as trained,burning,0.3-0.4,108482,0.356,0.546
+WSTS as trained,burning,0.4-0.5,186145.3,0.451,0.664
+WSTS as trained,burning,0.5-0.6,89561,0.537,0.783
+WSTS as trained,burning,0.6-0.7,8456.7,0.623,0.850
+WSTS as trained,burning,0.7-0.8,135,0.718,0.855
+WSTS as trained,burning,0.8-0.9,1.7,0.816,0.800
+WSTS re-tuned,burning,0.0-0.1,31,0.088,0.005
+WSTS re-tuned,burning,0.1-0.2,1857.7,0.175,0.228
+WSTS re-tuned,burning,0.2-0.3,10790,0.259,0.314
+WSTS re-tuned,burning,0.3-0.4,37230.3,0.360,0.406
+WSTS re-tuned,burning,0.4-0.5,84821,0.455,0.513
+WSTS re-tuned,burning,0.5-0.6,145301.7,0.554,0.611
+WSTS re-tuned,burning,0.6-0.7,144395.3,0.646,0.704
+WSTS re-tuned,burning,0.7-0.8,39868.3,0.731,0.765
+WSTS re-tuned,burning,0.8-0.9,1938,0.822,0.713
+WSTS re-tuned,burning,0.9-1.0,24.7,0.911,0.900
+home NDWS test,not burning,0.0-0.1,6491607,0.009,0.005
+home NDWS test,not burning,0.1-0.2,105399.7,0.141,0.110
+home NDWS test,not burning,0.2-0.3,48149.7,0.244,0.200
+home NDWS test,not burning,0.3-0.4,16016.7,0.337,0.307
+home NDWS test,not burning,0.4-0.5,2072.3,0.426,0.357
+home NDWS test,not burning,0.5-0.6,54.7,0.521,0.473
+home NDWS test,not burning,0.6-0.7,0.3,0.605,0.000
+WSTS as trained,not burning,0.0-0.1,30943560,0.011,0.001
+WSTS as trained,not burning,0.1-0.2,694965,0.142,0.050
+WSTS as trained,not burning,0.2-0.3,314734.3,0.244,0.137
+WSTS as trained,not burning,0.3-0.4,116083.7,0.337,0.253
+WSTS as trained,not burning,0.4-0.5,14423,0.428,0.387
+WSTS as trained,not burning,0.5-0.6,843.3,0.521,0.504
+WSTS as trained,not burning,0.6-0.7,45,0.624,0.511
+WSTS re-tuned,not burning,0.0-0.1,31680140,0.004,0.003
+WSTS re-tuned,not burning,0.1-0.2,298717.7,0.139,0.132
+WSTS re-tuned,not burning,0.2-0.3,75058.7,0.238,0.218
+WSTS re-tuned,not burning,0.3-0.4,19097,0.340,0.261
+WSTS re-tuned,not burning,0.4-0.5,6305.3,0.443,0.279
+WSTS re-tuned,not burning,0.5-0.6,2879.7,0.545,0.280
+WSTS re-tuned,not burning,0.6-0.7,1530.3,0.645,0.282
+WSTS re-tuned,not burning,0.7-0.8,692.7,0.743,0.324
+WSTS re-tuned,not burning,0.8-0.9,222.7,0.831,0.389
+WSTS re-tuned,not burning,0.9-1.0,5.3,0.912,0.375

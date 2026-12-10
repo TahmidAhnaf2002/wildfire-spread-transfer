@@ -54,6 +54,8 @@ Our contributions are:
         and a bootstrap over fires.
   \item A diagnosis of why transfer fails. The recorded fire behaviour changes; the loss grows
         with this change and is one-sided; and part of the change is due to the fire sensor.
+        An explainability study shows that models trained in either region use the same inputs;
+        what breaks is the calibration of their fire chances for staying and new fire.
   \item Evidence that F1 hides real skill. Transferred models beat persistence on staying
         fire (stay AP 0.75 vs 0.61) and the distance baseline on new fire (spread AP 0.17 vs 0.12),
         and models trained in the target region beat persistence on F1.
