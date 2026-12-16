@@ -1,0 +1,74 @@
+\section{Transfer of established networks}\label{sec:stage1}
+
+We first train four widely used segmentation networks on NDWS and apply them to WSTS without
+change: Res18-UNet, EffB0-UNet++, Res34-DeepLabV3+ and MiT-B0 SegFormer
+\citep{iakubovskii2019smp}. Training uses random $32\times32$ crops, flips and $90^\circ$ rotations
+with the wind channels corrected accordingly, and a weighted cross-entropy loss (positive weight
+3) with no-data pixels masked. The binary threshold is the one that maximises F1 on the NDWS
+evaluation set.
+
+\begin{table}[!htbp]
+\centering
+\caption{Established networks trained on NDWS (mean of three seeds). AP on the NDWS test set and
+on WSTS random tiles; F1 and area ratio on WSTS. The last column uses WSTS labels and is shown for
+reference only. The two pixel models are described at the end of this section.}
+\label{tab:stage1}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+& & \multicolumn{2}{c}{AP} & \multicolumn{3}{c}{WSTS, binary map} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+Model & Params (M) & NDWS & WSTS & F1 & Area ratio & F1 (best thr.) \\
+\midrule
+Res18-UNet        & 14.36 & 0.260 & 0.571 & 0.502 & 2.29 & 0.594 \\
+EffB0-UNet++      &  6.57 & 0.257 & 0.552 & 0.469 & 2.53 & 0.567 \\
+Res34-DeepLabV3+  & 22.47 & 0.230 & 0.456 & 0.449 & 2.57 & 0.509 \\
+MiT-B0 SegFormer  &  3.71 & 0.238 & 0.453 & 0.435 & 2.81 & 0.508 \\
+\midrule
+Logistic regression    & $<$0.001 & 0.216 & 0.508 & 0.526 & -- & 0.593 \\
+Gradient-boosted trees & --       & 0.234 & 0.523 & 0.527 & -- & 0.586 \\
+\midrule
+Persistence       &  0    & 0.107 & 0.399 & \textbf{0.628} & 1.06 & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig2-stage1-ap-vs-f1}
+\caption{Established networks on WSTS. (a) Every model ranks pixels better than persistence
+(higher AP). (b) As a binary map no model beats persistence, even with the best threshold chosen
+on WSTS labels.}
+\label{fig:stage1}
+\end{figure}
+
+\Cref{tab:stage1} and \cref{fig:stage1} show the contradiction that motivates the study. Judged
+by AP, every model is clearly better than persistence on WSTS (0.45--0.57 against 0.40); judged by
+F1 at the transferred threshold, every model is clearly worse (0.44--0.50 against 0.63). Even a
+threshold tuned on WSTS labels, which a deployed system would not have, brings the best model only
+to 0.59. The models also draw fire areas 2.3--2.8 times too large, whereas persistence is close to
+the true area (1.06).
+
+Three further observations shaped the rest of the study. Larger is not better: the largest
+network (DeepLabV3+) and the transformer (SegFormer) transfer worst, and both produce their output
+at a quarter of the input resolution, which blurs thin fire fronts. There is no centring shortcut:
+random and centred WSTS tiles score the same (0.571 against 0.572 for Res18-UNet), because
+random-crop training removes the bias towards fire in the middle of the tile that is present in
+NDWS. Finally, 2019 is the hardest year for every model and for persistence (\cref{sec:years}).
+
+A reader from environmental modelling may ask whether deep networks are needed at all. We
+therefore also trained two pixel models on NDWS: logistic regression and gradient-boosted trees
+\citep{pedregosa2011sklearn}. Their inputs are the 14 NDWS channels of the pixel, its distance to
+today's fire (capped at 10\,km) and the number of burning pixels in the surrounding $3\times3$ and
+$5\times5$ windows. They are trained on all burning pixels and 5\% of the others, with the
+probabilities corrected for this sampling, and their threshold is chosen on the NDWS evaluation
+set, as for the networks. Both rank pixels worse than the best networks on NDWS (AP 0.22--0.23)
+but transfer about as well (WSTS AP 0.51--0.52, between the weakest and the strongest network), and
+their binary maps on WSTS are also below persistence (F1 0.53; \cref{tab:stage1}). They therefore
+show the same problem. The networks keep an advantage where it matters for fire behaviour: our
+FireUNet-M (\cref{sec:models}) reaches a WSTS AP of 0.60, a stay AP of 0.75 against 0.62--0.71, and
+a spread AP of 0.17 against 0.14 for the pixel models. With the check of \cref{sec:method}, all three
+end close to persistence on WSTS (F1 0.61--0.62 against 0.63).
+
+The next section explains the contradiction between AP and F1.

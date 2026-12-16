@@ -1,0 +1,93 @@
+%% Version for Environmental Modelling & Software (Elsevier), built on the elsarticle class
+%% (Harvard / author-year citations, as the journal uses). The older draft in ../paper is kept.
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{adjustbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise]{cleveref}
+\usepackage[section]{placeins}
+\usepackage{lineno}
+% The figures live in ../paper/figures in the repository and in figures/ inside the ZIP.
+\graphicspath{{figures/}{../paper/figures/}}
+
+% Draft helper: everything marked here must be resolved before submission.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\journal{Environmental Modelling \& Software}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Evaluating and improving the transferability of deep neural networks
+for next-day wildfire spread prediction}
+
+\author[bracu]{Ahnaf Tahmid Tausif\corref{cor1}}
+\ead{ahnaftahmidtausif@gmail.com}
+\author[bracu]{Md. Rafi Uddin Auntik}
+\ead{auntikrafi@gmail.com}
+\cortext[cor1]{Corresponding author.}
+\affiliation[bracu]{organization={Department of Computer Science and Engineering, BRAC University},
+            city={Dhaka},
+            country={Bangladesh}}
+
+\begin{abstract}
+Deep networks for next-day wildfire spread are usually trained and tested on one dataset, so
+it is not known whether their reported gains survive a move to new data. We train four
+widely used segmentation networks and a compact model family of our own, FireUNet, on Next Day
+Wildfire Spread (NDWS) and test them on WildfireSpreadTS (WSTS), converted to the NDWS format,
+together with the reverse direction, a new year and new elevations. Transferred models still
+rank pixels well (average precision 0.60 against 0.40 for persistence), but their binary fire
+maps are worse than copying today's fire (F1 0.44--0.50 against 0.63). We trace the failure to
+a change in recorded fire behaviour: in NDWS about one third of burning pixels keep burning and
+fires grow by 30\% a day, while in WSTS about 60\% keep burning and fires do not grow. The loss
+grows with this change, is largely one-directional, and is partly caused by the fire sensor.
+Models trained in either dataset rely on the same inputs; what breaks is the calibration of
+staying and new fire. We propose a label-free
+\emph{check-then-re-tune} procedure that estimates these two rates from the target domain's past fire
+maps and adjusts the model only when they differ clearly from training. Using only fire maps up
+to the current day, it raises the F1 of NDWS-trained models from 0.48--0.53 to 0.61--0.67, within
+0.006 of persistence, outperforms prior adjustment (EM, BBSE), test-time entropy minimisation
+(TENT) and a single-shift variant, and stays within 0.007 F1 of the better of always or never
+adjusting in all 12 test cases. Conformal confidence maps stay close to their 90\% target in new domains.
+\end{abstract}
+
+\begin{highlights}
+\item Spread models moved to a new dataset rank fire well but map it worse than persistence.
+\item The failure follows a change in how often fire stays and how much new fire appears.
+\item The loss is largely one-way and is partly caused by the MODIS-to-VIIRS sensor change.
+\item A label-free check-then-re-tune step lifts F1 from 0.48--0.53 to 0.61--0.67.
+\item Using only past fire maps, it stays within 0.007 F1 of the best fixed choice.
+\end{highlights}
+
+\begin{keyword}
+wildfire spread \sep deep learning \sep transfer learning \sep dataset shift \sep
+remote sensing \sep model calibration
+\end{keyword}
+
+\end{frontmatter}
+
+\linenumbers
+
+\input{sections/01-intro}
+\input{sections/02-related}
+\input{sections/03-data}
+\input{sections/04-stage1}
+\input{sections/05-why}
+\input{sections/06-method}
+\input{sections/07-results}
+\input{sections/08-discussion}
+\input{sections/09-availability}
+\input{sections/10-appendix}
+
+\FloatBarrier
+\bibliographystyle{elsarticle-harv}
+\bibliography{refs}
+
+\end{document}

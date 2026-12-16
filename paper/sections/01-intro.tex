@@ -12,10 +12,10 @@ In practice, a model is trained once and then used where training data is scarce
 region, another year, or with fire maps from another satellite. Whether the reported gains
 survive such a move is largely unknown, and recent benchmarks list geographic
 generalisation as an open problem \citep{dailywildfirecan2026, afseq2026}. In this paper we
-study \emph{cross-region transfer} of next-day spread models. We use ``region'' in a broad,
-practical sense: a new dataset with its own fires and its own fire sensor (MODIS in NDWS,
+study the transfer of next-day spread models to a new \emph{target domain}: a new dataset with its own fires and its own fire sensor (MODIS in NDWS,
 VIIRS in WSTS), a new year, or a new environment (low- vs high-elevation fires). All data in
-this study come from the United States; we return to this limitation in
+this study come from the United States, so we do not test transfer between geographic regions;
+we return to this limitation in
 \cref{sec:discussion}.
 
 We first train four widely used segmentation networks on NDWS and apply them to WSTS, which
@@ -36,7 +36,7 @@ models trained where fire stays transfer well to data where fire moves, but not 
 Rebuilding WSTS with stricter, MODIS-like fire rules shows that this change is partly due to
 the sensor and partly real.
 
-This diagnosis suggests a fix that needs no labels from the new region. The region's
+This diagnosis suggests a fix that needs no labels from the new domain. Its
 \emph{past} fire maps, available in practice, reveal how its fires currently behave. Our
 \emph{check-then-re-tune} method estimates two rates from them: how often fire stays, and
 how much new fire appears. It compares these with the training rates and, only if they differ
@@ -54,16 +54,16 @@ Our contributions are:
         and a bootstrap over fires.
   \item A diagnosis of why transfer fails. The recorded fire behaviour changes; the loss grows
         with this change and is one-sided; and part of the change is due to the fire sensor.
-        An explainability study shows that models trained in either region use the same inputs;
+        An explainability study shows that models trained in either dataset use the same inputs;
         what breaks is the calibration of their fire chances for staying and new fire.
   \item Evidence that F1 hides real skill. Transferred models beat persistence on staying
         fire (stay AP 0.75 vs 0.61) and the distance baseline on new fire (spread AP 0.17 vs 0.12),
-        and models trained in the target region beat persistence on F1.
+        and models trained in the target domain beat persistence on F1.
   \item A label-free check-then-re-tune method that recovers the lost F1 when the fire
         behaviour has changed and leaves the model alone when it has not.
   \item Four further tests of what closes the last gap to persistence: re-tuning by distance
         and fine-tuning on past days do not; conformal ``how sure'' maps keep close to their
-        90\% promise in new regions; and adding the fire maps of the last two days helps every
+        90\% promise in new domains; and adding the fire maps of the last two days helps every
         model trained in WSTS, also when moved between elevations.
   \item FireUNet, a small full-resolution U-Net with a learned persistence prior. With
         1.9\,M parameters it ranks transferred fire better than a 14\,M-parameter Res18-UNet.

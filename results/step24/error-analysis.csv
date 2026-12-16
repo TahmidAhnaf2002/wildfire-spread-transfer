@@ -1,0 +1,45 @@
+grouping,group,tiles,model,F1,area error km2 (signed),area error km2 (absolute),true area km2
+fire size,small,889,Persistence,0.404,-4.132,9.576,12.732
+fire size,small,889,Home model (WSTS 2018-2020),0.411,-5.52,9.237,12.732
+fire size,small,889,"NDWS model, own threshold",0.312,22.882,25.787,12.732
+fire size,small,889,"NDWS model, check then re-tune",0.401,-3.988,9.727,12.732
+fire size,medium,849,Persistence,0.6,-0.092,19.364,41.144
+fire size,medium,849,Home model (WSTS 2018-2020),0.615,-0.331,17.978,41.144
+fire size,medium,849,"NDWS model, own threshold",0.452,71.62,72.428,41.144
+fire size,medium,849,"NDWS model, check then re-tune",0.601,0.265,19.483,41.144
+fire size,large,860,Persistence,0.711,12.336,41.394,157.701
+fire size,large,860,Home model (WSTS 2018-2020),0.723,17.371,41.377,157.701
+fire size,large,860,"NDWS model, own threshold",0.569,194.593,195.513,157.701
+fire size,large,860,"NDWS model, check then re-tune",0.708,23.462,49.184,157.701
+days since start,1-2 days,397,Persistence,0.469,-3.383,20.199,34.33
+days since start,1-2 days,397,Home model (WSTS 2018-2020),0.497,-3.984,20.147,34.33
+days since start,1-2 days,397,"NDWS model, own threshold",0.415,51.114,56.234,34.33
+days since start,1-2 days,397,"NDWS model, check then re-tune",0.48,-0.626,21.762,34.33
+days since start,3-5 days,329,Persistence,0.606,2.994,19.851,44.742
+days since start,3-5 days,329,Home model (WSTS 2018-2020),0.626,3.091,18.7,44.742
+days since start,3-5 days,329,"NDWS model, own threshold",0.476,72.773,73.839,44.742
+days since start,3-5 days,329,"NDWS model, check then re-tune",0.607,9.836,24.948,44.742
+days since start,6-10 days,502,Persistence,0.69,-0.701,19.494,65.737
+days since start,6-10 days,502,Home model (WSTS 2018-2020),0.697,1.923,21.13,65.737
+days since start,6-10 days,502,"NDWS model, own threshold",0.536,87.727,89.33,65.737
+days since start,6-10 days,502,"NDWS model, check then re-tune",0.687,6.752,24.521,65.737
+days since start,over 10 days,1370,Persistence,0.7,5.524,26.435,87.974
+days since start,over 10 days,1370,Home model (WSTS 2018-2020),0.713,6.825,25.037,87.974
+days since start,over 10 days,1370,"NDWS model, own threshold",0.543,116.952,117.588,87.974
+days since start,over 10 days,1370,"NDWS model, check then re-tune",0.698,7.649,27.978,87.974
+growing or dying,dying,1328,Persistence,0.646,25.38,25.38,54.465
+growing or dying,dying,1328,Home model (WSTS 2018-2020),0.666,23.843,25.426,54.465
+growing or dying,dying,1328,"NDWS model, own threshold",0.45,120.518,120.596,54.465
+growing or dying,dying,1328,"NDWS model, check then re-tune",0.641,30.042,30.06,54.465
+growing or dying,same size,91,Persistence,0.732,0.0,0.0,22.802
+growing or dying,same size,91,Home model (WSTS 2018-2020),0.723,1.326,2.168,22.802
+growing or dying,same size,91,"NDWS model, own threshold",0.482,43.799,43.857,22.802
+growing or dying,same size,91,"NDWS model, check then re-tune",0.729,1.436,1.443,22.802
+growing or dying,growing,1179,Persistence,0.7,-22.771,22.771,91.152
+growing or dying,growing,1179,Home model (WSTS 2018-2020),0.708,-18.688,21.285,91.152
+growing or dying,growing,1179,"NDWS model, own threshold",0.605,71.642,74.991,91.152
+growing or dying,growing,1179,"NDWS model, check then re-tune",0.703,-19.652,23.271,91.152
+all,all,2598,Persistence,0.674,2.64,23.307,70.005
+all,all,2598,Home model (WSTS 2018-2020),0.688,3.753,22.732,70.005
+all,all,2598,"NDWS model, own threshold",0.526,95.65,97.212,70.005
+all,all,2598,"NDWS model, check then re-tune",0.673,6.488,25.977,70.005

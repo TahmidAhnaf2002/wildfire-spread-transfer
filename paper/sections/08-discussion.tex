@@ -7,10 +7,10 @@ yes/no map, because the threshold carries the training data's idea of how fire b
 has two practical results. First, transfer studies that report only F1 at a fixed threshold
 mix up two different problems: a model that ranks badly, and a model whose threshold is
 wrong. Reporting AP, stay AP and spread AP next to F1 separates them. The explainability
-study supports this view: models trained in either region rely on the same inputs
+study supports this view: models trained in either dataset rely on the same inputs
 (\cref{sec:explain}), and the moved model's fire chances are off in exactly the two directions
 in which the fire behaviour changed. Second, much of the
-loss can be fixed without new labels, as long as the new region's recent fire maps are
+loss can be fixed without new labels, as long as the new domain's recent fire maps are
 available. This is usually true in operational use, because spread prediction starts only
 once a fire is burning and being mapped.
 
@@ -18,13 +18,13 @@ once a fire is burning and being mapped.
 On WSTS, persistence is strong because most burning pixels keep burning and fires do not
 grow on average. A pixel adds to F1 only if its fire probability is above F1/2, which is
 about 0.3 here, and almost no new-fire pixel is that certain. This is not a weakness of
-any one network: it follows from the task. Models trained in the target region still beat
+any one network: it follows from the task. Models trained in the target domain still beat
 persistence (by 0.014--0.040 F1), mainly by dropping burning pixels that are likely to go
 out. Transferred models reach persistence after re-tuning but do not pass it. Closing this
-last gap needs better ranking of staying fire in the new region, not a better threshold. Our further
+last gap needs better ranking of staying fire in the new domain, not a better threshold. Our further
 tests agree (\cref{sec:further}): a finer re-tune by distance and fine-tuning on a few hundred
 past tiles do not close the gap, while extra inputs that carry more fire history (the fire maps
-of the last two days) do, for models trained in the region.
+of the last two days) do, for models trained in the target domain.
 
 \paragraph{Sensor or real change?}
 Rebuilding WSTS with stricter fire rules moves its stay and new-fire rates towards NDWS,
@@ -35,7 +35,7 @@ to the recorded behaviour, whatever its source.
 
 \paragraph{Limitations.}
 \begin{itemize}
-  \item \textbf{All data are from the United States.} Our ``regions'' are a new dataset and
+  \item \textbf{All data are from the United States.} Our target domains are a new dataset and
         sensor, a new year, and a new environment, all inside one country. Transfer to
         other countries, fuels and fire regimes may show larger input shifts, which our
         method does not address. Newer datasets for Canada and other continents
@@ -43,19 +43,19 @@ to the recorded behaviour, whatever its source.
   \item \textbf{WSTS was converted to the NDWS format.} We averaged inputs to 1\,km and set
         population to zero. Our WSTS scores therefore cannot be compared with the original
         WSTS results.
-  \item \textbf{The method needs recent fire maps of the region.} It uses past day pairs of
-        fires in the same year. For the first days of a new fire season, or in a region with
+  \item \textbf{The method needs recent fire maps of the target domain.} It uses past day pairs of
+        fires in the same year. For the first days of a new fire season, or in a domain with
         no mapped fires yet, the estimates fall back to the training rates.
   \item \textbf{Past fire maps only inside WSTS.} Fire maps of the last two days help within
         WSTS and between its elevation groups (\cref{sec:further}), as found before within one
         dataset \citep{lahrichi2026wstsplus}. NDWS has no past days, so we could not test them
         between datasets.
-  \item \textbf{Coverage in new regions is close to, not exactly, 90\%.} The ``how sure'' sets
-        fall up to 3 points short for burning pixels, because past days of a new region are not
+  \item \textbf{Coverage in new domains is close to, not exactly, 90\%.} The ``how sure'' sets
+        fall up to 3 points short for burning pixels, because past days of a new domain are not
         an exact copy of the test days.
   \item \textbf{The check uses fixed limits.} The limits (0.10 and 1.5$\times$) were set
         before the runs, and any limits in a wide range give the same decisions here, but
-        other regions may need other limits.
+        other domains may need other limits.
 \end{itemize}
 
 \section{Conclusion}\label{sec:conclusion}
@@ -65,7 +65,7 @@ and environments. Known networks and our own keep their ranking skill when moved
 yes/no maps become worse than simply copying today's fire. The cause is a change in the
 recorded fire behaviour: how often fire stays and how much new fire appears. The loss grows
 with this change, runs mainly in one direction, and comes partly from the fire sensor. A
-label-free check-then-re-tune step, which reads the new region's behaviour from its past fire
+label-free check-then-re-tune step, which reads the new domain's behaviour from its past fire
 maps, recovers the lost F1 when the behaviour has changed and leaves models alone when it has
 not. We recommend that future work on wildfire spread report ranking and yes/no skill
 separately, always include persistence, and state how the yes/no threshold was chosen.

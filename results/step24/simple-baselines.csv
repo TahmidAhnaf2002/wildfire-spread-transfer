@@ -1,0 +1,5 @@
+model,NDWS F1,NDWS F1 sd,WSTS F1 (own threshold),sd,"WSTS F1 (check, running)",sd,NDWS AP,sd,WSTS AP,sd,WSTS stay AP,sd,WSTS spread AP,sd,"WSTS F1 (oracle, uses labels)",sd,tiles re-tuned,sd
+Persistence,0.309,,0.628,,0.628,,,,,,,,,,,,,
+Logistic regression,0.336,0.0,0.526,0.0,0.618,0.0,0.216,0.0,0.508,0.001,0.621,0.001,0.144,0.0,0.593,0.001,0.998,0.0
+Gradient-boosted trees,0.319,0.001,0.527,0.003,0.609,0.001,0.234,0.005,0.523,0.014,0.708,0.003,0.136,0.005,0.586,0.007,0.998,0.0
+FireUNet-M,0.35,0.005,0.495,0.022,0.623,0.001,0.26,0.002,0.597,0.01,0.746,0.003,0.174,0.004,0.613,0.014,0.998,0.0

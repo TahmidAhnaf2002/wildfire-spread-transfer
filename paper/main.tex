@@ -23,8 +23,16 @@
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\cites}[1]{\textcolor{blue}{[cite: #1]}}
 
-\title{Evaluating and Improving the Cross-Region Transferability of \\ Deep Neural Networks for Next-Day Wildfire Spread Prediction}
-\author{\todo{authors}}
+\title{Evaluating and Improving the Transferability of \\ Deep Neural Networks for Next-Day Wildfire Spread Prediction}
+\author{Ahnaf Tahmid Tausif\\
+  Department of Computer Science and Engineering\\
+  BRAC University, Dhaka, Bangladesh\\
+  \texttt{ahnaftahmidtausif@gmail.com}
+  \and
+  Md. Rafi Uddin Auntik\\
+  Department of Computer Science and Engineering\\
+  BRAC University, Dhaka, Bangladesh\\
+  \texttt{auntikrafi@gmail.com}}
 \date{Draft, \today}
 
 \begin{document}
@@ -32,7 +40,7 @@
 
 \begin{abstract}
 Deep networks for next-day wildfire spread are usually trained and tested on the same
-dataset. We study what happens when they are moved to a new region: a new dataset with its
+dataset. We study what happens when they are moved to a new domain: a new dataset with its
 own fire sensor, a new year, or a new environment. We train four known segmentation networks
 and our own small FireUNet models on Next Day Wildfire Spread (NDWS) and test them on
 WildfireSpreadTS (WSTS), and we also test the reverse direction, a new year and new
@@ -44,10 +52,10 @@ mainly one-way, and comes partly from the sensor. An explainability study shows 
 trained in either dataset use the same inputs, led by today's fire and vegetation; what breaks
 is the calibration of their fire chances. We propose a label-free
 \emph{check-then-re-tune} step. It estimates how often fire stays and how much new fire
-appears from the region's past fire maps, and it re-tunes the model only when these rates
+appears from the target domain's past fire maps, and it re-tunes the model only when these rates
 differ clearly from training. It raises F1 from 0.495 to 0.625, beats the best threshold
 chosen with test labels, and makes the right decision in all 12 test cases. Further tests show
-that conformal ``how sure'' maps stay close to their 90\% promise in new regions, and that the
+that conformal ``how sure'' maps stay close to their 90\% promise in new domains, and that the
 fire maps of the last two days improve every model trained in WSTS.
 \end{abstract}
 

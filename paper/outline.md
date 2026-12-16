@@ -7,7 +7,7 @@ All numbers are means of 3 seeds, from Kaggle Steps 9–16. Figures are in `pape
 
 ## Title (decided)
 
-"Evaluating and Improving the Cross-Region Transferability of Deep Neural Networks for
+"Evaluating and Improving the Transferability of Deep Neural Networks for
 Next-Day Wildfire Spread Prediction"
 
 > Because both datasets are from the US, the text should define "region" clearly. It covers

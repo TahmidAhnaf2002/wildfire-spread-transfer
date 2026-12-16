@@ -1,0 +1,62 @@
+\section{Discussion}\label{sec:discussion}
+
+Networks trained on one dataset keep most of their ranking skill on another: AP drops by about
+0.06 from NDWS to WSTS and hardly at all in the reverse direction. What fails is the binary map,
+because the threshold carries the training data's assumptions about how fire behaves. This has two
+practical consequences. First, transfer studies that report only F1 at a fixed threshold conflate
+two different problems, a model that ranks badly and a model whose threshold is misplaced.
+Reporting AP, stay AP and spread AP alongside F1 separates them, and the explainability results
+support this reading: models trained in either dataset rely on the same inputs (\cref{sec:explain}),
+and the transferred model's probabilities are wrong in exactly the two directions in which the fire
+behaviour changed. Second, much of the loss can be recovered without new labels, provided the new
+domain's recent fire maps are available. In operational use this is usually the case, because
+spread prediction begins only once a fire is burning and being mapped.
+
+Persistence is hard to beat on WSTS because most burning pixels keep burning and fires do not grow
+on average. A pixel adds to F1 only if its fire probability exceeds F1/2, about 0.3 here, and almost
+no new-fire pixel is that certain. This follows from the task rather than from any one network.
+Models trained in the target domain still beat persistence by 0.014--0.040 F1, mainly by dropping
+burning pixels that are likely to go out, whereas transferred models reach persistence after
+re-tuning but do not pass it. Closing this last gap requires better ranking of staying fire in the
+new domain rather than a better threshold. The follow-up tests are consistent with this view
+(\cref{sec:further-short}): a finer re-tune by distance and fine-tuning on a few hundred past tiles do not
+close the gap, while inputs that carry more fire history, the fire maps of the two previous days,
+do so for models trained within the target domain.
+
+Rebuilding WSTS with stricter fire rules moves its stay and new-fire rates towards NDWS, but only
+part of the way, and leaves growth unchanged (\cref{sec:sensor}). The change in recorded fire
+behaviour is therefore partly the sensor and partly real, reflecting different years, fires and
+environments. For users the cause matters less than the size, since the check reacts to the
+recorded behaviour whatever its source.
+
+The limitations are concrete. All data come from the United States: our domains are a new dataset
+and sensor, a new year and a new environment within one country, and transfer to other countries,
+fuels and fire regimes may involve larger input shifts that the method does not address. Newer
+datasets for Canada and other continents \citep{dailywildfirecan2026, afseq2026} make this test
+possible, and it is the most important next step. WSTS was converted to the NDWS format, with inputs
+averaged to 1\,km and population set to zero, so our WSTS scores cannot be compared with the
+original WSTS benchmark. The NDWS split is not made by fire, so home scores on NDWS may be
+optimistic, which would make the drop on WSTS look larger than it is; the transfer settings inside
+WSTS are split by fire and do not have this problem. The method needs recent fire maps of the target domain; at the start of a fire
+season, or in a domain with no mapped fires yet, the estimates fall back to the training rates.
+Past fire maps could be tested only within WSTS and between its elevation groups, as also found
+within one dataset by \citet{lahrichi2026wstsplus}, because NDWS has no past days. The conformal
+sets fall up to three points short of 90\% coverage for burning pixels in new domains, because the
+past days of a domain are not an exact copy of its test days. Finally, the check uses fixed limits
+(0.10 and $1.5\times$), set before the runs. Decided on the whole test set, a wide range of limits
+gives the same decisions, but the running check, which sees only the past, works well only with a
+ratio limit near 1.5 (\cref{sec:sensitivity}), and other domains may need other limits. A change
+in how fire is labelled also counts as a shift for the check: under stricter WSTS labels it
+re-tunes models trained on the original labels and costs them up to 0.019 F1.
+
+\section{Conclusion}\label{sec:conclusion}
+
+We studied how deep networks for next-day wildfire spread transfer between datasets, years and
+environments. Established networks and our own keep their ranking skill when moved, but their
+binary maps become worse than copying today's fire. The cause is a change in recorded fire
+behaviour, namely how often fire stays and how much new fire appears; the loss grows with this
+change, runs mainly in one direction and is partly caused by the fire sensor. A label-free
+check-then-re-tune step that reads the new domain's behaviour from its past fire maps recovers the
+lost F1 when the behaviour has changed and leaves models untouched when it has not. We recommend
+that future work on wildfire spread report ranking and binary-map skill separately, always include
+persistence, and state how the binary threshold was chosen.

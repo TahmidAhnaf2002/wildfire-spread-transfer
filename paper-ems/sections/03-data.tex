@@ -1,0 +1,81 @@
+\section{Data and evaluation}\label{sec:data}
+
+\subsection{Datasets}
+
+\paragraph{Next Day Wildfire Spread (NDWS).}
+NDWS \citep{huot2022ndws} contains $64\times64$ tiles at 1\,km resolution over the contiguous
+United States. Each tile has 12 input channels describing weather, drought, vegetation, terrain
+and population, plus the fire mask of the current day; the target is the fire mask of the next
+day, taken from the MODIS active-fire product. We use the published split of 14{,}979 training,
+1{,}877 evaluation and 1{,}689 test tiles. This split is not made by fire (the tiles carry no
+fire identifier), so tiles of the same fire may appear in training and test data, and home scores
+on NDWS may be optimistic; all WSTS splits below are made by whole fires. NDWS labels also inherit
+the gaps of the MODIS product, which misses small and cloud-covered fires \citep{giglio2016modis}.
+
+\paragraph{WildfireSpreadTS (WSTS) at 1\,km.}
+WSTS \citep{gerard2023wsts} provides daily image stacks for 607 US fires from 2018 to 2021 at
+375\,m, with VIIRS fire masks. We convert it to the NDWS format so that any NDWS model can be
+applied unchanged. Every input channel is area-averaged to 1\,km and scaled with the NDWS
+training statistics. A 1\,km cell is marked as burning if any of its 375\,m VIIRS pixels burns,
+and the burning fraction of each cell is kept for the sensor test of \cref{sec:sensor}.
+Population is not available in WSTS and is set to 0, the NDWS training mean after scaling. For
+every pair of consecutive days with fire on the first day we cut one $64\times64$ tile, placed at
+a random offset from a randomly chosen burning pixel (\emph{random} tiles); a second set places
+the fire centre in the middle of the tile (\emph{centred} tiles). Areas outside the fire's image
+are marked as no-data. This gives 7{,}947 tiles in each set. Our WSTS scores are therefore
+\emph{not} comparable with the original WSTS benchmark, which uses 375\,m inputs, several input
+days and its own fire rule; our version is built for a like-for-like transfer test with NDWS.
+
+\paragraph{Labels.}
+Each pixel is 1 (fire), 0 (no fire) or $-1$ (no data). Pixels marked $-1$ are excluded from every
+loss and every score.
+
+\subsection{Transfer settings}
+
+\Cref{tab:splits} lists the four transfer settings. All splits inside WSTS are made by whole
+fires, so no fire appears in both training and test data. For the environment split, each fire is
+assigned its mean elevation, computed from the inputs only, and the fires are cut at the median.
+Each half is then divided 70/10/20 into training, check (model selection) and test fires.
+
+\begin{table}[!htbp]
+\centering
+\caption{Transfer settings. A ``home'' model is trained on the same kind of data as the test set;
+every transferred model is compared with it on the same test tiles.}
+\label{tab:splits}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llll}
+\toprule
+Setting & Trained on & Tested on & What changes \\
+\midrule
+Dataset & NDWS train & WSTS (all years) & dataset, sensor \\
+Reverse & WSTS 2018--2020 & NDWS test & dataset, sensor \\
+New year & WSTS 2018--2020 & WSTS 2021 & time only \\
+New environment & WSTS low (high) elev. & WSTS high (low) elev. & landscape, climate \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Evaluation}
+
+Fire pixels are rare, so accuracy is not reported. Ranking quality is measured by \textbf{AP},
+the area under the precision--recall curve, and by two parts of it: \textbf{stay AP}, computed
+over pixels burning today, which asks which burning pixels keep burning, and \textbf{spread AP},
+computed over pixels not burning today, which asks where new fire appears. Binary-map quality is
+measured by \textbf{F1}, precision, recall and the area ratio (predicted over true fire area) at a
+threshold chosen \emph{without test labels}. An oracle threshold chosen on test labels is shown
+for reference only.
+
+Two baselines are always included. \textbf{Persistence} predicts that tomorrow's fire equals
+today's fire; its AP is $P\cdot R + \pi(1-R)$, where $P$ and $R$ are its precision and recall and
+$\pi$ is the fire rate. The \textbf{distance baseline} scores each pixel by its distance to
+today's fire. Every model is trained with three seeds and the mean is reported; three seeds is what the free
+GPU budget allowed for all settings, and the spread over seeds is given in the supplementary
+tables. Differences are
+tested with a bootstrap of 1{,}000 resamples of whole fires, or of tiles for NDWS, which has no
+fire identifiers, and a difference is called \emph{solid} when its 95\% interval excludes zero.
+
+All experiments ran on a single free-tier NVIDIA T4 GPU. Training one model takes minutes,
+owing to the 1\,km resolution, the single input day, $32\times32$ training crops, data held in GPU
+memory and early stopping.

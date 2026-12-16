@@ -1,0 +1,70 @@
+\section{Introduction}\label{sec:intro}
+
+Knowing where an active wildfire will burn tomorrow helps fire managers position crews, plan
+evacuations and share resources between fires. Public datasets such as Next Day Wildfire Spread
+(NDWS) \citep{huot2022ndws} and WildfireSpreadTS (WSTS) \citep{gerard2023wsts} have turned this
+into a standard machine-learning task: given today's fire map together with weather, fuel and
+terrain, a network predicts tomorrow's fire map. Segmentation networks trained on these datasets
+report clear gains over simple baselines on held-out data from the \emph{same} dataset
+\citep{huot2022ndws, gerard2023wsts, lahrichi2026wstsplus}.
+
+Three properties of this literature motivated the present work. First, almost every result is
+obtained within one dataset, whereas a model in practice is trained once and then used where
+training data are scarce: in another region, another year, or with fire maps from another
+satellite. Recent benchmarks list geographic generalisation as an open problem
+\citep{dailywildfirecan2026, afseq2026}. Second, results are usually reported as a single score,
+most often F1 at one threshold, which mixes two different abilities: ranking pixels by their
+chance of fire, and drawing a binary fire map. Third, persistence, the baseline that predicts
+tomorrow's fire to be today's, is often hard to beat on F1, yet the reason has rarely been
+examined.
+
+We study the transfer of next-day spread models to a new \emph{target domain}, which can be a
+new dataset with its own fires and its own fire sensor (MODIS in NDWS, VIIRS in WSTS), a new year,
+or a new environment (low- against high-elevation fires). All data come from the United States,
+so the study does not test transfer between geographic regions; we return to this limitation in
+\cref{sec:discussion}.
+
+The starting point is a contradiction. We train four widely used segmentation networks on NDWS
+and apply them to WSTS, converted to the NDWS format. Judged by average precision (AP), every
+network ranks WSTS pixels much better than persistence. Judged by F1 of the binary map, every
+network is much worse (0.44--0.50 against 0.63), and its predicted fire areas are 2.3--2.8 times
+too large. We trace this to a change in the \emph{recorded fire behaviour}. In NDWS about one in
+three burning pixels keeps burning the next day and fires grow by about 30\% a day; in WSTS about
+60\% keep burning and fires do not grow. A model trained on NDWS has learned that fire moves. It
+still ranks pixels well, but its threshold expects far too much new fire. Because a pixel only
+raises F1 if its fire probability exceeds F1/2, new-fire predictions rarely pay off, and copying
+today's map wins.
+
+This diagnosis points to a correction that needs no labels from the new domain. Its
+\emph{past} fire maps, which are available in operational use, reveal how its fires currently
+behave. Our check-then-re-tune procedure estimates two rates from them, how often fire stays and
+how much new fire appears, compares them with the training rates and, only if they differ
+clearly, shifts the scores of each tile so that the expected staying and new fire match the
+estimates. Using only fire maps up to the current day, it raises the F1 of NDWS-trained models on
+WSTS from 0.48--0.53 to 0.61--0.67, within 0.006 of persistence, beats four standard label-free
+corrections, and stays within 0.007 F1 of the better fixed choice in all 12 test cases.
+
+This paper makes six contributions.
+\begin{itemize}
+  \item \textbf{A transfer evaluation.} Four known networks and our own model family are moved
+        between NDWS and WSTS in four settings (dataset, reverse, new year, new environment).
+        Ranking skill (AP, stay AP, spread AP) and binary-map skill (F1 at a threshold chosen
+        without test labels) are reported separately, always against persistence, with three
+        seeds and a bootstrap over fires.
+  \item \textbf{A diagnosis.} The loss grows with the change in fire behaviour, runs mainly in
+        one direction, and is partly caused by the sensor. Permutation importance and calibration
+        curves show that models trained in either dataset use the same inputs; what breaks is
+        the calibration of staying and new fire.
+  \item \textbf{Evidence that F1 hides skill.} Transferred models beat persistence on staying
+        fire (stay AP 0.75 against 0.61) and a distance baseline on new fire (spread AP 0.17
+        against 0.12), and models trained in the target domain beat persistence on F1.
+  \item \textbf{A label-free correction.} Check-then-re-tune, using only past fire maps,
+        recovers the lost F1 when the fire behaviour has changed, leaves the model nearly
+        untouched when it has not, and beats prior adjustment, TENT and a single shift.
+  \item \textbf{Four follow-up tests.} Re-tuning by distance from the fire and fine-tuning on past
+        days do not close the last gap to persistence; conformal confidence maps stay close to
+        their 90\% target in new domains; and the fire maps of the two previous days improve every
+        model trained within WSTS, also when moved between elevations.
+  \item \textbf{A compact model.} FireUNet, a full-resolution U-Net with a learned persistence
+        prior, ranks transferred fire better than a Res18-UNet with seven times more parameters.
+\end{itemize}

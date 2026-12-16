@@ -1,0 +1,302 @@
+\appendix
+
+\section{FireUNet in detail}\label{app:fireunet}
+
+FireUNet has three down-sampling levels, each with two $3\times3$ convolutions, batch
+normalisation and ReLU and with $w$, $2w$ and $4w$ channels, a bottleneck of $8w$ channels and a
+matching up-sampling path with skip connections, for widths $w = 16$, 32 and 64 (S, M, L). Unlike
+DeepLabV3+ and SegFormer it produces its output at full resolution. The persistence prior of
+\cref{eq:prior} starts at $a = 3.5$, $b = 0.5$ and $c = -4$; after training $a \approx 3.1$--3.2.
+
+Training uses random $32\times32$ crops; flips and $90^\circ$ rotations with the wind channels
+corrected; random shifting ($\mathcal{N}(0, 0.2)$), scaling ($[0.9, 1.1]$) or blanking (10\%) of each
+weather and land channel; plain binary cross-entropy with no-data pixels masked; AdamW (learning
+rate $10^{-3}$, weight decay $10^{-4}$) with a plateau schedule; an exponential moving average of
+the weights (decay 0.998); mixed precision; and early stopping after eight epochs without gain in
+check-set AP, with at most 50 epochs. We refer to this recipe as \emph{all fixes} and apply it to
+Res18-UNet as well for a fair comparison.
+
+\Cref{tab:ablation} shows what each part of the recipe and the model size add.
+
+\begin{table}[!htbp]
+\centering
+\caption{Models trained on NDWS and tested on WSTS random tiles (mean of three seeds). The
+FireUNet-M rows add one change at a time to the row above. The F1 column uses the area-matched
+rule.}
+\label{tab:ablation}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Params (M) & NDWS AP & WSTS AP & WSTS F1 (area) \\
+\midrule
+FireUNet-M, base recipe & 1.93 & 0.259 & 0.591 & 0.599 \\
+\quad + plain loss & 1.93 & 0.260 & 0.587 & 0.593 \\
+\quad + persistence prior & 1.93 & 0.260 & 0.596 & 0.599 \\
+\quad + shift augmentation & 1.93 & 0.255 & 0.589 & 0.593 \\
+\quad all fixes (+ EMA) & 1.93 & 0.260 & 0.597 & 0.600 \\
+FireUNet-S, all fixes & 0.48 & 0.263 & 0.591 & 0.593 \\
+FireUNet-L, all fixes & 7.71 & 0.266 & 0.600 & 0.601 \\
+Res18-UNet, all fixes & 14.36 & 0.263 & 0.576 & 0.584 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Training changes matter much less than the threshold rule (\cref{tab:ablation}). All fixes
+together add $+0.005$ [$+0.002$, $+0.008$] AP and $+0.010$ [$+0.006$, $+0.013$] spread AP over the
+base recipe, gains that are small but solid. The persistence prior is the largest single step
+($+0.009$ AP); shift augmentation alone costs a little AP, which weight averaging then recovers.
+FireUNet-M ranks WSTS pixels better than Res18-UNet trained with the same recipe ($+0.021$
+[$+0.018$, $+0.024$] AP) with seven times fewer parameters, and FireUNet-L adds only $+0.004$
+[$+0.002$, $+0.005$] over FireUNet-M. The plain loss did not shrink the oversized fire areas, which
+shows that the area ratio is set by the threshold rather than by the loss weight.
+
+\section{Further results for check-then-re-tune}\label{app:check}
+
+\subsection{Threshold rules}\label{app:rules}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{fig5-threshold-rules}
+\caption{F1 of each threshold rule for FireUNet-M trained on NDWS and applied to WSTS.}
+\label{fig:rules}
+\end{figure}
+
+\subsection{Results per year}\label{sec:years}
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{FireUNet-M trained on NDWS, tested on the WSTS random tiles of each year (mean of three
+seeds). Each year is treated as its own target domain: the check and the re-tuning use only that year's
+fires. ``Whole set'' and ``Running'' are the two versions of the check (\cref{sec:check}). The last column is the whole-set version minus persistence, with a 95\% bootstrap interval over
+fires. * uses test labels. FireUNet-L gives the same picture.}
+\label{tab:years}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+& & & \multicolumn{2}{c}{Persistence} & \multicolumn{4}{c}{FireUNet-M F1} & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-9}
+Year & Fires & Stay rate & AP & F1 & NDWS thr. & Whole set & Running & Oracle* & Whole set $-$ pers. \\
+\midrule
+2018 & 176 & 0.586 & 0.370 & 0.604 & 0.469 & 0.608 & 0.608 & 0.604 & $+0.004$ [$+0.000$, $+0.007$] \\
+2019 & 74 & 0.449 & 0.240 & 0.486 & 0.355 & 0.490 & 0.483 & 0.505 & $+0.004$ [$-0.001$, $+0.011$] \\
+2020 & 201 & 0.581 & 0.365 & 0.599 & 0.490 & 0.587 & 0.581 & 0.586 & $-0.012$ [$-0.018$, $-0.005$] \\
+2021 & 156 & 0.662 & 0.460 & 0.674 & 0.526 & 0.675 & 0.673 & 0.648 & $+0.001$ [$-0.001$, $+0.002$] \\
+\midrule
+All & 607 & 0.611 & 0.399 & 0.628 & 0.495 & 0.625 & -- & 0.613 & $-0.003$ [$-0.006$, $-0.000$] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\Cref{tab:years} repeats the main comparison for each year. The NDWS threshold loses 0.11--0.15
+F1 to persistence in every year, and the check fires in every year. With check-then-re-tune the
+model ties persistence in 2018, 2019 and 2021 and is 0.012 behind in 2020. 2019 is the hardest year
+both for the model (AP 0.457, against 0.57--0.64 in the other years) and for persistence (F1 0.486):
+it has the fewest fires and the lowest stay rate (0.45), so copying today's fire works less well.
+The per-year estimates of the stay rate are close to the truth in 2019 and 2021 (0.44 against 0.45;
+0.61 against 0.66) and further off in 2018 and 2020 (0.54 against 0.59; 0.51 against 0.58). 2020,
+where the estimate is furthest off, is the only year in which re-tuning remains clearly behind
+persistence. The running check gives nearly the same F1 in every year (0.000 to $-0.007$ against the
+whole-set version).
+
+\subsection{Quality of the label-free estimates}\label{sec:estimates}
+
+\begin{table}[!htbp]
+\centering
+\caption{Label-free estimates of the target domain's rates (median over tiles) against the true rates
+of the test tiles.}
+\label{tab:estimates}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Stay rate} & \multicolumn{2}{c}{New per burning pixel} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Test set & Estimate & True & Estimate & True \\
+\midrule
+WSTS 2021 & 0.610 & 0.662 & 0.356 & 0.301 \\
+WSTS low elev. & 0.553--0.591 & 0.606 & 0.388--0.397 & 0.330 \\
+WSTS high elev. & 0.575--0.584 & 0.602 & 0.389--0.423 & 0.352 \\
+\midrule
+Training rates: NDWS & 0.346 & & 0.972 & \\
+Training rates: WSTS & 0.577--0.615 & & 0.332--0.357 & \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+The estimates are not exact (\cref{tab:estimates}): the stay rate is 0.02--0.05 too low and new
+fire 0.04--0.07 too high. The ranges arise from the different training rates towards which the
+estimates are pulled (\cref{eq:estimate}). They are nevertheless far closer to the truth than the
+NDWS rates, which is all the check and the re-tuning require. Skipping ignition days matters:
+without it the new-fire estimate was 0.59 instead of about 0.36.
+
+\subsection{Sensitivity and borderline cases}\label{sec:sensitivity}
+
+\paragraph{Prior strength.} The pull $\kappa$ towards the training rates in \cref{eq:estimate}
+matters little between 0 and 400 pixels: the mean F1 of the running check over the six
+NDWS-trained cases moves from 0.636 to 0.633, and over the six WSTS-trained cases from 0.649 to
+0.653. At $\kappa = 1600$ the estimates stay close to the NDWS rates for longer, fewer tiles are
+re-tuned (77\% instead of 98\%) and the NDWS-trained cases fall to 0.603 (lowest 0.551).
+
+\paragraph{Check limits.} The running check is more sensitive to its limits than the whole-test-set
+version, because the early estimates rest on few tiles. With the ratio limit at 1.5, any stay limit
+from 0.10 to 0.30 keeps 9 to 12 of the 12 cases within 0.005 F1 of the better fixed choice, and
+the worst loss is 0.008. A stay limit of 0.15 would have done best (all 12 cases), but we keep the
+limit fixed beforehand. A lower ratio limit (1.25) re-tunes WSTS-trained models by mistake (worst
+loss 0.022), and higher ones (2 or 3) lose up to 0.027--0.155 F1. Requiring 5 instead of 20 past
+tiles changes nothing; requiring 50 delays the switch for NDWS-trained models and lowers the number
+of cases within 0.005 to 5.
+
+\paragraph{Stricter fire labels.} WSTS marks a 1\,km cell as burning if any VIIRS pixel in it
+burns. We rebuilt the WSTS tiles with two stricter rules, more than 25\% and more than 50\% of the
+cell burning, which lower the stay rate and bring WSTS somewhat closer to NDWS, and scored every
+year separately. For NDWS-trained models the check still fires in every year and rule (59--97\% of
+the tiles re-tuned) and raises F1 by 0.03--0.16. In seven of the eight year-and-rule cases they
+end within 0.03 F1 of persistence (from $-0.028$ to $+0.005$ for FireUNet-M). The exception is the
+strictest rule in 2019, the year with the fewest fires: there the check switches on late, only
+59\% of the tiles are re-tuned, and the model stays 0.07 behind persistence, although re-tuning
+every tile would have matched it (0.350 against 0.339). The WSTS-trained 2018--2020 models are a
+different case: under the stricter rules the check also fires for them (44\% and 99\% of the
+tiles), and re-tuning lowers their F1 by 0.009--0.019. A stricter rule changes what counts as fire,
+which the check sees as a shift, yet these models' own threshold still suits the new labels
+better.
+
+\section{Gradient maps}\label{app:heatmaps}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig11-heat-maps}
+\caption{Gradient $\times$ input maps for the three tiles of \cref{fig:examples}: which inputs push
+up the new fire that FireUNet-M (trained on NDWS, seed 0) draws around today's fire. Left: fire
+maps; dark brown pixels burn on both days, light orange pixels on only one of them. The other
+columns show the three inputs with the largest average share: today's fire (41\%), elevation (15\%)
+and drought index (9\%). Brighter means a larger push; each panel has its own colour scale.}
+\label{fig:heatmaps}
+\end{figure}
+
+On the three example tiles, gradient $\times$ input assigns today's fire the largest share (41\% on
+average), followed by elevation (15\%) and the drought index (9\%), with every other input at 6\%
+or less (\cref{fig:heatmaps}). For every input the push originates from today's fire pixels and a
+band a few kilometres wide around them, which is where the false ring of new fire appears in
+\cref{fig:examples}; away from the fire the maps are almost empty. In the middle tile, elevation
+adds a long band next to the fire that follows the terrain. The heat maps agree that today's fire
+comes first, but they give more weight to smooth inputs such as elevation and the drought index
+than permutation importance does. Gradients measure the sensitivity of the output to an input, not
+the skill lost without it, so we rely on permutation importance for the ranking of inputs.
+
+\section{Follow-up tests}\label{sec:further}
+
+Four further tests asked whether the remaining gap to persistence can be closed. All use the same
+models, splits, seeds and bootstrap as above, and no label of a test day is used to choose
+anything; only past day pairs of the same domain and year are used.
+
+\begin{enumerate}
+  \item \textbf{Re-tuning by distance.} Check-then-re-tune uses two groups of pixels, burning and
+        not burning. We split the second group into pixels \emph{near} the fire (within 2\,km) and
+        \emph{far} from it, and re-tune all three groups.
+  \item \textbf{Fine-tuning on past days.} Instead of re-tuning only, the NDWS FireUNet-M is
+        fine-tuned on the target domain's past tiles month by month (200 short steps at a small learning
+        rate). Each month uses only tiles whose labels are known before the month starts, and months
+        with fewer than 40 past tiles fall back to check-then-re-tune.
+  \item \textbf{Conformal confidence maps.} With conformal prediction
+        \citep{angelopoulos2023conformal} each pixel receives a set of answers: \emph{sure fire},
+        \emph{sure no fire}, or \emph{unsure} (both). The sets are calibrated on past day pairs so
+        that the true answer lies inside the set for at least 90\% of pixels, separately for burning,
+        near and far pixels. They are compared with a naive rule that calls a pixel certain when the
+        model's own probability is above 0.9 or below 0.1.
+  \item \textbf{Multi-day inputs.} The fire maps of one and two days earlier are added as two extra
+        input channels (zero when a day is missing; 81\% of tiles have the previous day) and
+        FireUNet-M is retrained on the three WSTS sources. NDWS has no past days, so this test is
+        limited to WSTS.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{F1 of the follow-up tests (mean of three seeds). Low and high: test fires of the low- and
+high-elevation groups. ``NDWS model'' is FireUNet-M trained on NDWS; ``in domain'' is FireUNet-M
+trained on WSTS 2018--2020 (for WSTS 2021) or on the same elevation group. Bold: best transferred
+NDWS model.}
+\label{tab:further}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & WSTS 2021 & Low & High \\
+\midrule
+Persistence & 0.674 & 0.626 & 0.616 \\
+NDWS model, as trained & 0.526 & 0.496 & 0.495 \\
+NDWS model, check-then-re-tune (2 groups) & \textbf{0.675} & 0.614 & \textbf{0.612} \\
+NDWS model, re-tune by distance (3 groups) & \textbf{0.675} & \textbf{0.615} & 0.610 \\
+NDWS model, fine-tuned on past days & 0.659 & \textbf{0.617} & 0.546 \\
+\midrule
+In domain, one day & 0.688 & 0.654 & 0.629 \\
+In domain, multi-day & 0.691 & 0.664 & 0.638 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Re-tuning by distance gives almost nothing. Three groups give the same F1 as two, with changes of
+at most 0.005 (\cref{tab:further}). The small gain is solid for models trained within WSTS ($+0.0005$
+[$+0.0002$, $+0.0008$] on WSTS 2021) but not for the NDWS models. Calibration near the fire edge
+improves slightly, with the expected calibration error in the 2\,km ring falling from 0.013 to 0.010
+for the NDWS model on WSTS 2021. Two groups are therefore sufficient: the false new fire around
+today's fire is not removed by giving the ring its own rate.
+
+Fine-tuning on past days improves ranking but worsens the map. It raises AP on WSTS 2021 from 0.637
+to 0.675, mostly on staying fire (stay AP 0.757 to 0.798), while spread AP does not improve. Its F1,
+however, falls below that of the simple re-tune on WSTS 2021 ($-0.016$ [$-0.034$, $-0.004$]) and on
+the high-elevation fires ($-0.066$ [$-0.166$, $-0.009$]), is equal on the low-elevation fires, and
+stays below both persistence and the in-domain model. Most months offer only a few hundred past
+tiles, too few to change a network safely, so when a new domain has little past data the cheap
+re-tune is the better choice.
+
+\begin{table}[!htbp]
+\centering
+\caption{Coverage of the conformal sets: share of pixels whose true answer lies inside the set
+(target 0.90). In brackets: share of burning pixels marked \emph{sure fire}. Home: NDWS test with
+sets calibrated on NDWS evaluation tiles. WSTS: sets calibrated on past day pairs, month by month,
+after check-then-re-tune of the NDWS model.}
+\label{tab:conformal}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Burning today & Near (2\,km) & Far \\
+\midrule
+NDWS test (home) & 0.912 (0.002) & 0.906 & 0.901 \\
+WSTS 2021 & 0.874 (0.465) & 0.887 & 0.873 \\
+WSTS low elevation & 0.871 (0.414) & 0.905 & 0.925 \\
+WSTS high elevation & 0.909 (0.297) & 0.900 & 0.904 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{fig12-confidence-maps}
+\caption{Confidence maps for three WSTS 2021 tiles. Left: tomorrow's true fire. Middle: the naive
+rule (certain if the model's probability is above 0.9 or below 0.1). Right: conformal sets
+calibrated on past day pairs. Red: fire or sure fire; yellow: unsure; light grey: no fire or sure no
+fire; darker grey: an empty set, where neither answer passed the test (counted as a miss).}
+\label{fig:conformal}
+\end{figure}
+
+Conformal sets keep their promise at home and come close in new domains. On NDWS test the coverage
+is 0.90--0.91 in every group (\cref{tab:conformal}). In new domains it stays close to the target
+(0.87--0.93), although the model was trained elsewhere, and falls slightly short for burning pixels
+on WSTS 2021 and the low-elevation fires. The sets are also informative: they mark 30--47\% of
+burning pixels as \emph{sure fire}, of which 72--74\% do burn, whereas the naive rule marks almost no
+pixel as sure fire and leaves every burning pixel unsure (\cref{fig:conformal}). Near and far pixels
+are almost all \emph{sure no fire}. The darker grey areas in \cref{fig:conformal} are empty sets
+around the fire, where the model's probability lies between the two group limits, and they are the
+main reason coverage falls slightly below 0.90.
+
+Fire maps of past days help, also when the model is moved. Adding the two previous fire maps
+improves every case: AP rises by 0.019--0.033, spread AP the most (0.223 to 0.249 on WSTS 2021), and
+F1 by 0.003--0.010. Four of the five F1 gains are solid, for example $+0.010$ [$+0.005$, $+0.018$] on
+the low-elevation fires; the fifth, the low-elevation model on high-elevation fires, is not. All
+five multi-day models beat persistence solidly, also when moved between elevations ($+0.018$ to
+$+0.038$ F1). Past fire maps therefore help both within a dataset and between environments of the
+same dataset, but they cannot help a model trained on NDWS, which has no past days.

@@ -1,0 +1,385 @@
+\section{Results}\label{sec:results}
+
+\subsection{Threshold rules from NDWS to WSTS}\label{sec:rules}
+
+\begin{table}[!htbp]
+\centering
+\caption{F1 on WSTS random tiles for models trained on NDWS (mean of three seeds). Rules marked *
+use WSTS labels and are shown for reference only.}
+\label{tab:rules}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrr}
+\toprule
+Rule & FireUNet-M & FireUNet-L \\
+\midrule
+NDWS threshold & 0.495 & 0.484 \\
+Area-matched (NDWS growth $r=1.32$) & 0.600 & 0.601 \\
+\textbf{Check, then re-tune (ours)} & \textbf{0.625} & \textbf{0.625} \\
+\midrule
+Best single threshold* & 0.613 & 0.615 \\
+Re-tuning with the true WSTS rates* & 0.627 & 0.627 \\
+\midrule
+Persistence & \multicolumn{2}{c}{0.628} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\Cref{tab:rules} (and \cref{fig:rules} in \cref{app:rules}) compare ways of turning scores into a binary map on WSTS.
+Keeping the NDWS threshold gives F1 0.495. Matching the predicted area to today's fire area times
+the NDWS growth rate, which needs no WSTS labels, raises F1 to 0.600 ($+0.104$ [$+0.099$,
+$+0.109$]), and check-then-re-tune raises it to 0.625 ($+0.129$ [$+0.120$, $+0.139$] over the NDWS
+threshold). The latter exceeds the best single threshold chosen \emph{with} WSTS labels (0.613),
+because re-tuning treats staying and new fire separately, and lies within 0.003 of persistence
+($-0.003$ [$-0.006$, $-0.000$]). Even with the true WSTS rates the NDWS models only tie persistence
+(0.627). On a binary map, then, a model trained on NDWS cannot do better than copying today's fire
+on WSTS; its advantage lies in ranking (\cref{sec:skills}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig8-example-tiles}
+\caption{Three WSTS tiles with FireUNet-M (seed 0) trained on NDWS. The tiles were drawn at random
+(fixed seed) among tiles with at least 40 burning pixels, before any result was inspected. Dark
+orange pixels are fire (left two columns) or predicted fire (right two columns); the number above
+each map is the F1 of that tile. With the NDWS threshold the model draws a wide ring of new fire
+around every burning area, most of which does not appear. After check-then-re-tune the ring is
+gone and the map is close to today's fire, with some burning pixels dropped; in the middle tile
+re-tuning drops too many.}
+\label{fig:examples}
+\end{figure}
+
+\Cref{fig:examples} shows the effect on single tiles. With the NDWS threshold the model expects
+NDWS-like spread and surrounds every burning area with a ring of new fire, most of which never
+appears. Re-tuning removes the ring and keeps mainly the burning pixels that are likely to stay,
+although it can drop too many of them, as in the middle tile.
+
+\subsection{Four transfer settings}\label{sec:directions}
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{FireUNet-M in all transfer settings (mean of three seeds). ``Thr.'' is the threshold
+from the training data's check set; ``area'' is area-matched with the training growth rate;
+``oracle'' uses test labels. Home models are in bold.}
+\label{tab:directions}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrr}
+\toprule
+Test set & Trained on & AP & Stay AP & Spread AP & F1 thr. & F1 area & F1 oracle \\
+\midrule
+\multirow{5}{*}{NDWS test}
+ & \textbf{NDWS} & 0.260 & 0.461 & 0.145 & 0.350 & 0.357 & 0.361 \\
+ & WSTS 2018--2020 & 0.265 & 0.507 & 0.138 & 0.329 & 0.328 & 0.352 \\
+ & WSTS low elev. & 0.261 & 0.503 & 0.135 & 0.324 & 0.328 & 0.350 \\
+ & WSTS high elev. & 0.258 & 0.487 & 0.136 & 0.322 & 0.321 & 0.348 \\
+ & Persistence & 0.107 & & & 0.309 & & \\
+\midrule
+\multirow{3}{*}{WSTS 2021}
+ & \textbf{WSTS 2018--2020} & 0.700 & 0.817 & 0.223 & 0.688 & 0.686 & 0.688 \\
+ & NDWS & 0.637 & 0.757 & 0.188 & 0.526 & 0.638 & 0.648 \\
+ & Persistence & 0.460 & & & 0.674 & & \\
+\midrule
+\multirow{4}{*}{WSTS low elev.}
+ & \textbf{Low elev.} & 0.671 & 0.819 & 0.222 & 0.654 & 0.654 & 0.654 \\
+ & High elev. & 0.646 & 0.794 & 0.197 & 0.642 & 0.641 & 0.642 \\
+ & NDWS & 0.612 & 0.764 & 0.180 & 0.496 & 0.603 & 0.623 \\
+ & Persistence & 0.398 & & & 0.626 & & \\
+\midrule
+\multirow{4}{*}{WSTS high elev.}
+ & \textbf{High elev.} & 0.628 & 0.772 & 0.207 & 0.629 & 0.628 & 0.631 \\
+ & Low elev. & 0.614 & 0.758 & 0.194 & 0.629 & 0.627 & 0.629 \\
+ & NDWS & 0.561 & 0.694 & 0.178 & 0.495 & 0.591 & 0.597 \\
+ & Persistence & 0.384 & & & 0.616 & & \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\Cref{tab:directions} gives the full results behind \cref{fig:drop}, and three points stand out
+beyond those of \cref{sec:drop}. Home models on WSTS already have their threshold in the right
+place, since their F1 equals the oracle F1 to within 0.002. On NDWS, models trained on WSTS rank
+\emph{staying} fire better than the NDWS model (stay AP 0.49--0.51 against 0.46) but \emph{new} fire
+worse (0.135--0.138 against 0.145), so their overall AP is the same. Area matching helps only when
+the transfer runs from NDWS to WSTS ($+0.09$ to $+0.11$ F1) and has no effect elsewhere.
+
+\subsection{Check, then re-tune}\label{sec:gate-results}
+
+\begin{table}[!htbp]
+\centering
+\caption{F1 on the three WSTS test sets with and without re-tuning (FireUNet-M, mean of three
+seeds). ``Running'' uses only tiles up to the current day; ``whole set'' looks at all test tiles
+at once and is shown only for comparison. The seed standard deviation of the running check is at
+most 0.002. FireUNet-L gives the same picture.}
+\label{tab:gate}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrr}
+\toprule
+& & & & \multicolumn{2}{c}{Check, then re-tune} & \\
+\cmidrule(lr){5-6}
+Test set & Trained on & Never & Always & Whole set & \textbf{Running} & Persistence \\
+\midrule
+WSTS 2021 & WSTS 2018--2020 & 0.688 & 0.668 & 0.688 & \textbf{0.682} & 0.674 \\
+WSTS 2021 & NDWS & 0.526 & 0.673 & 0.675 & \textbf{0.673} & 0.674 \\
+WSTS low elev. & Low elev. & 0.654 & 0.619 & 0.654 & \textbf{0.654} & 0.626 \\
+WSTS low elev. & High elev. & 0.642 & 0.616 & 0.642 & \textbf{0.636} & 0.626 \\
+WSTS low elev. & NDWS & 0.496 & 0.622 & 0.624 & \textbf{0.620} & 0.626 \\
+WSTS high elev. & High elev. & 0.629 & 0.614 & 0.629 & \textbf{0.629} & 0.616 \\
+WSTS high elev. & Low elev. & 0.629 & 0.612 & 0.629 & \textbf{0.629} & 0.616 \\
+WSTS high elev. & NDWS & 0.495 & 0.617 & 0.617 & \textbf{0.613} & 0.616 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig6-check-then-retune}
+\caption{Never re-tuning fails for models trained on NDWS; always re-tuning hurts models that need
+no correction. The check (here the whole-test-set version) selects the better option in every
+case; the running check is within 0.006 F1 of it (\cref{tab:gate}).}
+\label{fig:gate}
+\end{figure}
+
+Re-tuning is not free. For models trained on WSTS it lowers F1 by 0.015--0.035 (\cref{tab:gate},
+``Always''), because there is nothing to correct and the label-free threshold of \cref{eq:expf1}
+is less precise than the model's own. The check of \cref{eq:gate} avoids most of this cost. For
+every NDWS-trained model it switches re-tuning on after 11 to 27 test days, and from then on it
+stays on, so 96--99\% of the tiles are re-tuned. For WSTS-trained models it stays off for the
+whole test set in three of the six cases. In the other three (the 2018--2020 models of both sizes
+on 2021, and the high-elevation model on low-elevation fires) the estimates from the early tiles
+cross a limit for a while and 31\% of the tiles are re-tuned, which costs 0.006 F1. Across all 12 cases the
+running check is within 0.007 F1 of the better of the two fixed choices, and within 0.006 of the
+whole-test-set check, so not looking ahead costs little. With the check, NDWS-trained models end
+level with persistence (differences of $-0.001$ to $-0.006$ F1), while WSTS-trained models keep
+their lead (\cref{sec:home}).
+
+The decision for the whole test set is not a close one. For WSTS-trained models the estimated
+rates differ from the training rates by at most 0.03 in stay rate and a factor of 1.17 in new fire;
+for NDWS-trained models the differences are at least 0.21 and a factor of 2.3. Making the decision
+per tile rather than for the domain is worse: single tiles have little history, so 20--40\% of the
+tiles of WSTS-trained models are re-tuned by mistake, lowering F1 by 0.004--0.017.
+
+\Cref{app:check} gives three further checks. Treating each WSTS year as its own domain, the check
+fires in every year, and the re-tuned NDWS model ties persistence in 2018, 2019 and 2021 and is
+0.012 F1 behind in 2020 (\cref{sec:years}). The label-free estimates are not exact, with the stay
+rate 0.02--0.05 too low and new fire 0.04--0.07 too high, but they are far closer to the truth than
+the NDWS rates, which is all the method needs (\cref{sec:estimates}). The prior strength $\kappa$
+matters little between 0 and 400, and with the ratio limit at 1.5 any stay limit from 0.10 to 0.30
+loses at most 0.008 F1 against the better fixed choice (\cref{sec:sensitivity}). Under stricter
+fire labels the NDWS-trained models still end within 0.03 F1 of persistence in seven of eight
+cases, while the WSTS-trained 2018--2020 models are re-tuned by mistake and lose 0.009--0.019 F1.
+
+\subsection{Comparison with other label-free corrections}\label{sec:baselines}
+
+\begin{table}[!htbp]
+\centering
+\caption{F1 of the running check against label-free corrections from the literature
+(FireUNet-M, mean of three seeds). One shift: a single logit shift per tile that matches the
+expected burnt area. EM and BBSE: prior adjustment with the fire rate estimated from the model's
+own outputs. TENT: best of four settings (two learning rates, own or re-picked threshold), chosen
+with test labels, which favours it.}
+\label{tab:baselines}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrr}
+\toprule
+Test set & Trained on & \textbf{Running check} & One shift & EM & BBSE & TENT & Never \\
+\midrule
+WSTS 2021 & WSTS 2018--2020 & \textbf{0.682} & 0.680 & 0.675 & 0.679 & 0.677 & 0.688 \\
+WSTS 2021 & NDWS & \textbf{0.673} & 0.601 & 0.113 & 0.297 & 0.536 & 0.526 \\
+WSTS low elev. & Low elev. & \textbf{0.654} & 0.637 & 0.653 & 0.648 & 0.635 & 0.654 \\
+WSTS low elev. & High elev. & \textbf{0.636} & 0.632 & 0.641 & 0.640 & 0.628 & 0.642 \\
+WSTS low elev. & NDWS & \textbf{0.620} & 0.566 & 0.121 & 0.303 & 0.510 & 0.496 \\
+WSTS high elev. & High elev. & \textbf{0.629} & 0.623 & 0.629 & 0.629 & 0.620 & 0.629 \\
+WSTS high elev. & Low elev. & \textbf{0.629} & 0.623 & 0.625 & 0.621 & 0.610 & 0.629 \\
+WSTS high elev. & NDWS & \textbf{0.613} & 0.558 & 0.091 & 0.331 & 0.486 & 0.495 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+A reader may ask whether a standard correction would do as well. We compare four that, like ours,
+use no target labels (\cref{tab:baselines}). The first applies one logit shift per tile, chosen so
+that the expected burnt area tomorrow matches the estimated stay rate plus new fire; it is our
+method with one group instead of two. EM prior adjustment \citep{saerens2002adjusting} and BBSE
+\citep{lipton2018bbse} estimate the target fire rate from the model's own outputs and shift all
+scores to match it. TENT \citep{wang2021tent} updates the batch-normalisation parameters by
+minimising the entropy of the outputs, online in date order.
+
+Where the models need no correction, all methods stay close to the model's own threshold. Where
+they do, that is for NDWS-trained models, the differences are large. EM and BBSE fail badly (F1
+0.09--0.33): the NDWS-trained model is overconfident on WSTS, so its outputs suggest a fire rate
+far above the true one (0.23--0.35 for EM against a true 0.013--0.017), and matching it floods
+the map. TENT changes F1 by at most 0.014 against the NDWS threshold, which fits the view that
+the problem lies in the calibration of the scores rather than in the features. The single shift gets halfway (0.56--0.60). Only the two-group shift brings
+the models to persistence, which supports the reading of \cref{sec:why}: staying fire and new
+fire must be corrected separately.
+
+\begin{table}[!htbp]
+\centering
+\caption{Running check against each alternative over all 12 cases: number of cases in which the
+running check is better or worse after a Holm correction over all 132 comparisons (bootstrap over
+fires, 1000 draws, $p_{\mathrm{Holm}} < 0.05$), and the range of the F1 difference. NDWS: the six
+cases with NDWS-trained models; WSTS: the six with WSTS-trained models.}
+\label{tab:holm}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Better / worse (of 6)} & \multicolumn{2}{c}{F1 difference} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Running check against & NDWS & WSTS & NDWS & WSTS \\
+\midrule
+Never re-tune & 6 / 0 & 0 / 2 & $+0.118$ to $+0.155$ & $-0.007$ to $0.000$ \\
+Always re-tune (running) & 0 / 0 & 6 / 0 & $-0.004$ to $0.000$ & $+0.014$ to $+0.036$ \\
+Check, whole test set & 0 / 0 & 0 / 2 & $-0.005$ to $-0.002$ & $-0.007$ to $0.000$ \\
+Persistence & 0 / 0 & 4 / 0 & $-0.007$ to $-0.002$ & $+0.007$ to $+0.028$ \\
+One shift & 6 / 0 & 1 / 0 & $+0.046$ to $+0.072$ & $+0.001$ to $+0.017$ \\
+EM prior & 6 / 0 & 1 / 0 & $+0.499$ to $+0.602$ & $-0.005$ to $+0.007$ \\
+BBSE prior & 6 / 0 & 1 / 0 & $+0.280$ to $+0.376$ & $-0.004$ to $+0.008$ \\
+TENT (four settings) & 24 / 0$^\dagger$ & 11 / 0$^\dagger$ & $+0.110$ to $+0.180$ & $+0.005$ to $+0.022$ \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize $^\dagger$ out of 24 comparisons (6 cases $\times$ 4 settings).}
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\Cref{tab:holm} tests these differences over fires, with a Holm correction over all 132
+comparisons. For the NDWS-trained models the running check is better than never re-tuning and
+than every other correction in all six cases, and it is never worse than any of them; it ties
+persistence and the always-on running version. For WSTS-trained models it is better than always
+re-tuning in all six cases and better than persistence in four. Its only solid losses are the two
+cases already noted above, the 2018--2020 models on 2021, where it re-tunes 31\% of the tiles by
+mistake and loses 0.006--0.007 F1 against never re-tuning. Because 1000 bootstrap draws cannot
+give a count-based p-value below 0.002, too coarse for 132 tests, the p-values come from a $z$
+test with the bootstrap standard error.
+
+
+\subsection{Where the errors are}\label{sec:errors}
+
+\begin{table}[!htbp]
+\centering
+\caption{Errors on WSTS 2021 by kind of fire (FireUNet-M, mean of three seeds). Fire size is
+today's burnt area in thirds (cuts at 19 and 72\,km$^2$); fire age counts days since the fire's
+first mapped day; growing and dying compare tomorrow's area with today's (uses labels, for analysis
+only). Home: trained on WSTS 2018--2020. NDWS: trained on NDWS, own threshold. +check: with the
+running check. Area error is predicted minus true area of tomorrow's fire, in km$^2$ per tile.}
+\label{tab:errors}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+& & & \multicolumn{4}{c}{F1} & \multicolumn{3}{c}{Area error (km$^2$)} \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-10}
+Group & Tiles & True area & Persist. & Home & NDWS & +check & Persist. & Home & +check \\
+\midrule
+Small fire  & 889 & 12.7 & 0.404 & 0.411 & 0.312 & 0.401 & $-4.1$ & $-5.5$ & $-4.0$ \\
+Medium fire & 849 & 41.1 & 0.600 & 0.615 & 0.452 & 0.601 & $-0.1$ & $-0.3$ & $+0.3$ \\
+Large fire  & 860 & 157.7 & 0.711 & 0.723 & 0.569 & 0.708 & $+12.3$ & $+17.4$ & $+23.5$ \\
+\midrule
+Day 1--2    & 397 & 34.3 & 0.469 & 0.497 & 0.415 & 0.480 & $-3.4$ & $-4.0$ & $-0.6$ \\
+Day 3--5    & 329 & 44.7 & 0.606 & 0.626 & 0.476 & 0.607 & $+3.0$ & $+3.1$ & $+9.8$ \\
+Day 6--10   & 502 & 65.7 & 0.690 & 0.697 & 0.536 & 0.687 & $-0.7$ & $+1.9$ & $+6.8$ \\
+Day $>$10   & 1370 & 88.0 & 0.700 & 0.713 & 0.543 & 0.698 & $+5.5$ & $+6.8$ & $+7.6$ \\
+\midrule
+Growing     & 1179 & 91.2 & 0.700 & 0.708 & 0.605 & 0.703 & $-22.8$ & $-18.7$ & $-19.7$ \\
+Same size   & 91 & 22.8 & 0.732 & 0.723 & 0.482 & 0.729 & $0.0$ & $+1.3$ & $+1.4$ \\
+Dying       & 1328 & 54.5 & 0.646 & 0.666 & 0.450 & 0.641 & $+25.4$ & $+23.8$ & $+30.0$ \\
+\midrule
+All         & 2598 & 70.0 & 0.674 & 0.688 & 0.526 & 0.673 & $+2.6$ & $+3.8$ & $+6.5$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+For a fire manager, the average F1 matters less than where the maps go wrong. \Cref{tab:errors}
+splits the WSTS 2021 test tiles by fire size, fire age and whether the fire grows or dies down. Three
+points stand out. First, every method, persistence included, is weakest on small fires (F1 about
+0.40) and in the first two days of a fire (0.47--0.50), and best on large and long-lasting fires
+(about 0.70). The home model gains most over persistence on new fires ($+0.028$ F1 in the first two
+days). Second, the uncorrected NDWS model draws far too much fire: on average 96\,km$^2$ too much per
+tile, where the true area is 70\,km$^2$, and almost 200\,km$^2$ too much on large fires. With the check
+the average error drops to $+6.5$\,km$^2$. Third, no method foresees change. On growing fires all of
+them miss about 19--23\,km$^2$ of new burning area, and on dying fires they keep 24--30\,km$^2$ too
+much. The models behave much like persistence here: they mainly say that tomorrow's fire will look
+like today's. Predicting when a fire grows or dies down is therefore the main open problem for
+operational use, more than the choice of network.
+
+
+\subsection{What the models rely on}\label{sec:explain}
+
+To examine why transferred models fail, we inspected FireUNet-M trained on NDWS and FireUNet-M
+trained on WSTS 2018--2020 (three seeds each, no new training) with three tools. \emph{Permutation
+importance} scrambles one input between tiles, for instance giving every tile the vegetation map of
+another tile, and measures the drop in AP; wind direction (sine and cosine) is scrambled as one
+input, and each input is scrambled three times. \emph{Calibration curves} compare, for pixels whose
+predicted fire probability falls in a bin such as 0.3--0.4, the predicted value with the observed
+fire rate on the next day. \emph{Gradient $\times$ input}, applied to the three example tiles of
+\cref{fig:examples}, shows which inputs push up the predicted new fire around today's fire.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig9-input-importance}
+\caption{Drop in AP when one input is scrambled between tiles (FireUNet-M, mean of three seeds).
+Today's fire is omitted because its bar is much longer: 0.22--0.24 on NDWS test and 0.62--0.68 on
+WSTS 2021. Both models use the same inputs in the same order, in both datasets.}
+\label{fig:importance}
+\end{figure}
+
+Both models rely on the same inputs. Today's fire is by far the most important: scrambling it
+lowers AP by 0.22 (NDWS model) and 0.24 (WSTS model) on NDWS test, and by 0.62 and 0.68 on WSTS
+2021, and it carries most of the stay and spread skill. Among the other inputs vegetation matters
+most for both models and in both datasets (AP drop 0.025--0.032), followed by elevation and the
+energy release component (\cref{fig:importance}). Weather on the day (wind, humidity, temperature)
+adds less than 0.006 AP, and the drought index and population add nothing. The one clear
+difference is precipitation, which matters more on WSTS 2021 (0.009 and 0.020 against 0.001 and
+0.004 on NDWS test). The NDWS model therefore does not fail on WSTS because it attends to the wrong
+inputs: a model trained in the target domain relies on the same inputs in almost the same order.
+
+The learned prior of \cref{eq:prior} does not absorb the difference either. Its weights are almost
+identical for the two models, $a = 3.16$ and 3.29, $b = 0.59$ and 0.65, $c = -4.03$ and $-4.11$
+(standard deviation over seeds 0.07 or less), and remain close to their initial values. The
+difference in fire behaviour is stored in the network, not in the prior, and a model cannot be
+transferred by adjusting $a$, $b$ and $c$ alone.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig10-calibration}
+\caption{Predicted probability of fire against the observed fire rate for FireUNet-M trained on
+NDWS (mean of three seeds; bins with at least 50 pixels). WSTS: all random tiles, 2018--2021. A
+well-calibrated model lies on the grey diagonal. Dotted: NDWS test (home); circles: WSTS as
+trained; squares: WSTS after check-then-re-tune. On WSTS the model under-predicts staying fire
+(left) and over-predicts new fire (right); check-then-re-tune moves both curves close to the
+diagonal.}
+\label{fig:calibration}
+\end{figure}
+
+The calibration curves show the cause directly (\cref{fig:calibration}). At home, on NDWS test,
+the predicted probabilities are close to the observed rates. On WSTS the same model is wrong in two
+opposite directions. For burning pixels it is under-confident: where it predicts 0.45, fire stays
+in 66\% of cases. For other pixels it is over-confident: where it predicts 0.24, new fire appears
+in only 14\% of cases. These are precisely the two rates that change between the datasets
+(\cref{tab:behaviour}), and a threshold chosen on NDWS consequently cuts away staying fire and keeps
+false new fire. After check-then-re-tune both curves lie close to the diagonal for almost all
+pixels (0.455 predicted against 0.513 observed for burning pixels, and 0.238 against 0.218 for
+other pixels). The re-tuned model remains over-confident for a small group of non-burning pixels
+with predicted probability above 0.4, about 12{,}000 of 32 million, whose observed rate stays near
+0.28; a single shift per tile cannot correct these pixels.
+
+Gradient $\times$ input on the three example tiles agrees that today's fire comes first (41\% of
+the push on average, then elevation with 15\% and the drought index with 9\%), and shows that the
+push comes from the fire and a band a few kilometres around it, where the false ring of new fire
+appears (\cref{app:heatmaps}).
+
+\subsection{Follow-up tests}\label{sec:further-short}
+
+Four further tests, described in \cref{sec:further}, asked whether the remaining gap to persistence
+can be closed. Re-tuning three groups of pixels (burning, within 2\,km of the fire, and farther)
+instead of two changes F1 by at most 0.005. Fine-tuning the NDWS model month by month on past WSTS
+tiles raises AP on WSTS 2021 from 0.637 to 0.675 but lowers F1 against the simple re-tune
+($-0.016$ on 2021, $-0.066$ on the high-elevation fires), because a few hundred past tiles are too
+few to change a network safely. Conformal confidence maps calibrated on past day pairs keep
+coverage at 0.87--0.93 against a target of 0.90 in new domains and mark 30--47\% of burning
+pixels as sure fire, where the model's own probabilities mark almost none. Adding the fire maps
+of the two previous days raises F1 by 0.003--0.010 for WSTS-trained models, which then beat
+persistence by 0.018--0.038 F1 even when moved between elevations; NDWS has no past days, so this
+cannot help a model trained on it.
+
+

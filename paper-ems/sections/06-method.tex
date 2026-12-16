@@ -1,0 +1,95 @@
+\section{Method: check, then re-tune}\label{sec:method}
+
+\Cref{sec:why} suggests a correction that needs no labels from the new domain. The model's ranking
+is largely sound, but its binary map assumes the training fire behaviour. The new domain's
+\emph{past} fire maps, available in practice, reveal its current behaviour. We use them first to
+decide whether the behaviour differs from training and, if it does, to shift the model's scores to
+match it (\cref{fig:method}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig7-method}
+\caption{Check, then re-tune. Rates estimated from the new domain's past fire maps are compared
+with the training rates, and the scores are re-tuned only when they differ clearly.}
+\label{fig:method}
+\end{figure}
+
+\subsection{Estimating the target domain's fire behaviour}\label{sec:estimate}
+
+For a test tile from day $t$ we take all pairs of consecutive days $(d-1, d)$ with $d \le t$ from
+the fires of the target domain in the same year. Pairs with no burning pixel on day $d-1$, that is
+ignition days, are skipped, because they would add new fire without any burning pixel. Over the
+remaining pairs we sum the burning pixels $B$, the pixels that stayed burning $S$ and the newly
+burning pixels $N$. The estimates are pulled towards the training rates $s_0$ and $n_0$ while little
+history exists:
+\begin{equation}
+  \hat s = \frac{S + \kappa s_0}{B + \kappa}, \qquad
+  \hat n = \frac{N + \kappa n_0}{B + \kappa},
+  \label{eq:estimate}
+\end{equation}
+with $\kappa = 100$ pixels. Only fire maps up to the current day enter the estimate, so neither
+future information nor labels of the test tiles are used.
+
+\subsection{The check}\label{sec:check}
+
+On day $t$, let $\tilde s_t$ and $\tilde n_t$ be the medians of $\hat s$ and $\hat n$ over the target
+domain's tiles from days up to $t$. The tiles of day $t$ are re-tuned only if
+\begin{equation}
+  |\tilde s_t - s_0| > 0.10
+  \quad\text{or}\quad
+  \max\!\left(\tilde n_t / n_0,\; n_0 / \tilde n_t\right) > 1.5 .
+  \label{eq:gate}
+\end{equation}
+Until at least 20 tiles have been seen, the model keeps its own threshold. The check is thus made
+for the domain as a whole, from everything seen so far, rather than for each tile on its own,
+because a single tile has too little history (\cref{sec:gate-results}). Both limits and the
+minimum of 20 tiles were fixed before the experiment; \cref{sec:sensitivity} varies them. A
+simpler version takes the medians over all test tiles at once. It looks at tiles from later days,
+which would not exist yet in practice, so we report it only for comparison (``check, whole test
+set'').
+
+\subsection{Re-tuning}\label{sec:retune}
+
+If the check fires, the logits $z_j$ of each tile are shifted by two constants, $\delta_B$ for
+pixels burning today (set $\mathcal{B}$) and $\delta_O$ for all other valid pixels (set
+$\mathcal{O}$). Both are found by bisection so that the expected numbers of staying and new burning
+pixels match the estimates:
+\begin{equation}
+  \sum_{j\in\mathcal{B}} \sigma(z_j + \delta_B) = \hat s\,|\mathcal{B}|, \qquad
+  \sum_{j\in\mathcal{O}} \sigma(z_j + \delta_O) = \hat n\,|\mathcal{B}| .
+  \label{eq:retune}
+\end{equation}
+The order of pixels within each set is unchanged. This is a form of prior (label-shift)
+adjustment \citep{saerens2002adjusting, lipton2018bbse}, applied separately to staying and new
+fire, with the priors taken from the target domain's own fire history instead of the model's outputs.
+
+With re-tuned probabilities $q_j$, the threshold is chosen to maximise the expected F1, again
+without labels:
+\begin{equation}
+  t^\star = \arg\max_t \frac{2\sum_{j:\,q_j\ge t} q_j}{|\{j: q_j \ge t\}| + \sum_j q_j } .
+  \label{eq:expf1}
+\end{equation}
+The sums run over the re-tuned tiles of days up to the current one, so the threshold, like the
+check, uses no later information. If the check does not fire, the model keeps the threshold it was
+given on its training data.
+
+Re-tuning is intended for the binary map. Because each tile receives its own shift, the ranking
+across tiles changes and AP falls (0.60 to 0.56 on WSTS), so ranking-based products such as risk
+maps should use the raw scores.
+
+\subsection{FireUNet}\label{sec:models}
+
+FireUNet is a small U-Net designed for 1\,km fire maps, in three widths (S, M, L; 0.48, 1.93 and
+7.71\,M parameters), that keeps its output at full resolution. The network output is added to a
+learned persistence score,
+\begin{equation}
+  z = f_\theta(x) + a\,T + b\,\mathrm{maxpool}_{3\times3}(T) + c ,
+  \label{eq:prior}
+\end{equation}
+where $T$ is today's fire mask and $a$, $b$, $c$ are learned, so the network only has to learn the
+change from today. It is trained with flips and rotations, random changes to the weather and land
+inputs, and a moving average of the weights; we call this recipe \emph{all fixes} and apply it to
+Res18-UNet as well. \Cref{app:fireunet} gives the full design and recipe and shows that these
+choices matter much less than the threshold rule: all fixes together add 0.005 AP, and
+FireUNet-M ranks WSTS pixels better than Res18-UNet ($+0.021$ AP) with seven times fewer
+parameters.

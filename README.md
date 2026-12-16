@@ -1,6 +1,6 @@
-# Wildfire spread: cross-region transfer
+# Wildfire spread: transfer across datasets, years and environments
 
-**Title:** Evaluating and Improving the Cross-Region Transferability of Deep Neural Networks for Next-Day Wildfire Spread Prediction
+**Title:** Evaluating and Improving the Transferability of Deep Neural Networks for Next-Day Wildfire Spread Prediction
 
 This repo is private. It holds our code and notes.
 

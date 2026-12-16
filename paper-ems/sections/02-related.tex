@@ -1,0 +1,50 @@
+\section{Related work}\label{sec:related}
+
+\paragraph{Learning wildfire spread.}
+Early deep-learning studies trained convolutional networks on simulated spread
+\citep{hodges2019cnn} or on historical fire perimeters \citep{radke2019firecast};
+\citet{jain2020review} review machine learning in wildfire science more broadly. Public
+remote-sensing benchmarks have since made next-day spread a standard task. NDWS
+\citep{huot2022ndws} provides 1\,km tiles over the United States with MODIS fire masks. WSTS
+\citep{gerard2023wsts} provides daily multi-modal time series for 607 US fires at 375\,m with VIIRS
+fire masks, and WSTS+ \citep{lahrichi2026wstsplus} extends it and reports gains from multi-day
+inputs. Newer datasets cover Canada \citep{dailywildfirecan2026} and several continents
+\citep{afseq2026}; the latter includes a leave-one-region-out test, but reports ranking scores
+only and does not analyse why transfer fails or how to correct it. Most work trains and tests
+within one dataset and reports persistence as a baseline that is often hard to beat on F1. We
+instead move trained models to new data and explain when, and why, persistence wins.
+
+\paragraph{Transfer of environmental and remote-sensing models.}
+Remote-sensing classifiers often lose accuracy when moved to new images, sensors or places, and
+domain adaptation methods for this setting match features, adapt the classifier, or select new
+samples \citep{tuia2016domain}. In environmental mapping, random cross-validation can overstate
+how well a model predicts in new areas: validation by spatial or temporal blocks gives more honest
+errors \citep{roberts2017cv, ploton2020spatial}, and the area of applicability of a model can be
+estimated from the distance of new inputs to the training data \citep{meyer2021aoa}. These methods
+concern the inputs. Our results point to a different failure: the ranking of fire pixels
+transfers well, and what changes is how often fire stays and how much new fire appears.
+
+\paragraph{Dataset shift.}
+A change between training and test data can affect the inputs (covariate shift) or the
+probability of each label (label or prior shift) \citep{quinonero2009shift}. Under label shift,
+classifier outputs can be corrected with the new class priors \citep{saerens2002adjusting}, which
+can themselves be estimated from model predictions on unlabelled data \citep{lipton2018bbse}.
+Test-time adaptation updates a model on unlabelled test data, for example by minimising
+prediction entropy \citep{wang2021tent}, and calibration methods adjust predicted probabilities,
+usually on labelled data from the same distribution \citep{guo2017calibration}. Our re-tuning is
+closest to prior adjustment, with three differences: staying and new fire are adjusted
+separately, because they shift in opposite directions; the priors come from the target domain's own
+past fire maps rather than from the model, whose outputs are biased by the shift; and a check
+leaves models without shift untouched.
+
+\paragraph{Fire sensors.}
+MODIS active-fire products have a nominal 1\,km resolution \citep{giglio2016modis}, whereas the
+VIIRS 375\,m product detects smaller and cooler fires \citep{schroeder2014viirs}. Datasets built
+on the two sensors therefore record the same fire differently, and we measure how much of the
+cross-dataset change this explains (\cref{sec:sensor}).
+
+\paragraph{Segmentation networks.}
+We evaluate U-Net \citep{ronneberger2015unet} and UNet++ \citep{zhou2018unetpp} decoders with
+ResNet \citep{he2016resnet} and EfficientNet \citep{tan2019efficientnet} encoders, DeepLabV3+
+\citep{chen2018deeplabv3plus} and SegFormer \citep{xie2021segformer}, as implemented in
+\texttt{segmentation\_models\_pytorch} \citep{iakubovskii2019smp}.

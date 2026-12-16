@@ -158,7 +158,7 @@ For WSTS-trained models, the estimated rates differ from the training rates by a
 least 0.21 and a factor of 2.3. Any stay limit between 0.03 and 0.21, combined with any ratio
 limit between 1.17 and 2.3, gives the same 12 decisions.
 
-\paragraph{Per region, not per tile.}
+\paragraph{Per domain, not per tile.}
 Making the decision separately for each tile is worse. Single tiles have little history, so
 20--40\% of tiles of WSTS-trained models are re-tuned by mistake, lowering F1 by 0.004--0.017.
 A sweep over 20 pairs of limits shows that the per-tile check is also sensitive to the limits.
@@ -169,7 +169,7 @@ A sweep over 20 pairs of limits shows that the per-tile check is also sensitive 
 \centering
 \small
 \caption{FireUNet-M trained on NDWS, tested on the WSTS random tiles of each year (mean of 3
-seeds). Each year is its own region: the check and the re-tuning use only that year's fires.
+seeds). Each year is its own target domain: the check and the re-tuning use only that year's fires.
 The last column is check-then-re-tune minus persistence, with a 95\% bootstrap interval over
 fires. * uses test labels. FireUNet-L gives the same picture.}
 \label{tab:years}
@@ -203,7 +203,7 @@ which re-tuning stays clearly behind persistence.
 
 \begin{table}[!htbp]
 \centering
-\caption{Label-free estimates of the region's rates (median over tiles) against the true
+\caption{Label-free estimates of the target domain's rates (median over tiles) against the true
 rates of the test tiles.}
 \label{tab:estimates}
 \begin{tabular}{lrrrr}
@@ -276,7 +276,7 @@ really is fire the next day. \emph{Gradient $\times$ input}: for the three examp
 \includegraphics[width=\linewidth]{fig9-input-importance}
 \caption{Drop in AP when one input is scrambled between tiles (FireUNet-M, mean of 3 seeds).
 Today's fire is left out because its bar is much longer: 0.22--0.24 on NDWS test and
-0.62--0.68 on WSTS 2021. Both models use the same inputs in the same order, in both regions.}
+0.62--0.68 on WSTS 2021. Both models use the same inputs in the same order, in both datasets.}
 \label{fig:importance}
 \end{figure}
 
@@ -284,12 +284,12 @@ Today's fire is left out because its bar is much longer: 0.22--0.24 on NDWS test
 Today's fire is by far the most important input. Scrambling it lowers AP by 0.22 (NDWS model)
 and 0.24 (WSTS model) on NDWS test, and by 0.62 and 0.68 on WSTS 2021. It also carries most of
 the stay and spread skill. Of the other inputs, vegetation matters most for both models and in
-both regions (AP drop 0.025--0.032), followed by elevation and fire danger (ERC)
+both datasets (AP drop 0.025--0.032), followed by elevation and fire danger (ERC)
 (\cref{fig:importance}). Weather on the day (wind, humidity, temperature) adds very little,
 under 0.006 AP, and drought index and population add nothing. The one clear difference is rain,
 which matters more on WSTS 2021 (0.009 and 0.020 against 0.001 and 0.004 on NDWS test). So the
 model trained on NDWS does not fail on WSTS because it learned to look at the wrong inputs: a
-model trained in the target region relies on the same inputs, in almost the same order.
+model trained in the target domain relies on the same inputs, in almost the same order.
 
 \paragraph{The built-in prior does not learn the rates.}
 The learned prior weights are almost the same for both models: $a = 3.16$ and $3.29$,
@@ -352,14 +352,14 @@ permutation importance for the ranking of inputs.
 
 We ran four more tests to see whether the remaining gap to persistence can be closed. All use
 the same models, splits, seeds and bootstrap as before. Labels of the test day are never used
-to choose anything; only past day pairs of the same region and year are used.
+to choose anything; only past day pairs of the same domain and year are used.
 
 \begin{enumerate}
   \item \textbf{Re-tuning by distance.} Step 14 re-tunes two groups of pixels: burning today
         and not burning. We split the second group into pixels \emph{near} the fire (within
         2\,km) and \emph{far} from it, and re-tune all three groups.
   \item \textbf{Learning from past days.} Instead of only re-tuning, we fine-tune the NDWS
-        FireUNet-M on the region's past tiles, month by month (200 short steps with a small
+        FireUNet-M on the target domain's past tiles, month by month (200 short steps with a small
         learning rate). Each month uses only tiles whose labels are known before the month
         starts. Months with fewer than 40 past tiles fall back to check-then-re-tune.
   \item \textbf{``How sure are we?'' maps.} With conformal prediction \citep{angelopoulos2023conformal},
@@ -377,7 +377,7 @@ to choose anything; only past day pairs of the same region and year are used.
 \begin{table}[!htbp]
 \centering
 \caption{F1 of the further tests (mean of 3 seeds). Low and high: test fires of the low- and
-high-elevation groups. ``NDWS model'' is FireUNet-M trained on NDWS; ``in region'' is
+high-elevation groups. ``NDWS model'' is FireUNet-M trained on NDWS; ``in domain'' is
 FireUNet-M trained on WSTS 2018--2020 (for WSTS 2021) or on the same elevation group. Bold: best
 of the moved NDWS model.}
 \label{tab:further}
@@ -391,8 +391,8 @@ NDWS model, check-then-re-tune (2 groups) & \textbf{0.675} & 0.614 & \textbf{0.6
 NDWS model, re-tune by distance (3 groups) & \textbf{0.675} & \textbf{0.615} & 0.610 \\
 NDWS model, learn from past days & 0.659 & \textbf{0.617} & 0.546 \\
 \midrule
-In region, one day & 0.688 & 0.654 & 0.629 \\
-In region, multi-day & 0.691 & 0.664 & 0.638 \\
+In domain, one day & 0.688 & 0.654 & 0.629 \\
+In domain, multi-day & 0.691 & 0.664 & 0.638 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -410,8 +410,8 @@ Learning from past days raises AP on WSTS 2021 from 0.637 to 0.675, mostly for s
 (stay AP 0.757 $\to$ 0.798); spread AP does not improve. Its F1, however, is below the
 simple re-tune on WSTS 2021 ($-0.016$ [$-0.034$, $-0.004$]) and on the high-elevation fires
 ($-0.066$ [$-0.166$, $-0.009$]), and equal on the low-elevation fires. It stays below
-persistence and below the in-region model. Most months have only a few hundred past tiles,
-which is too few to change a network safely. When a new region has little past data, the
+persistence and below the in-domain model. Most months have only a few hundred past tiles,
+which is too few to change a network safely. When a new domain has little past data, the
 cheap re-tune is the better choice.
 
 \begin{table}[!htbp]
@@ -444,9 +444,9 @@ the test (counted as a miss).}
 \label{fig:conformal}
 \end{figure}
 
-\paragraph{Honest ``how sure'' maps in a new region.}
+\paragraph{Honest ``how sure'' maps in a new domain.}
 At home the conformal sets keep their promise exactly: coverage 0.90--0.91 in every group
-(\cref{tab:conformal}). In new regions coverage stays close to the target (0.87--0.93), even
+(\cref{tab:conformal}). In new domains coverage stays close to the target (0.87--0.93), even
 though the model was trained elsewhere; it falls a little short for burning pixels on WSTS 2021
 and the low-elevation fires. The sets are also useful: they mark 30--47\% of burning pixels as
 \emph{sure fire}, and 72--74\% of these really burn. The naive rule marks almost no pixel as
