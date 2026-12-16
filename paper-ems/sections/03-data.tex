@@ -71,8 +71,8 @@ Two baselines are always included. \textbf{Persistence} predicts that tomorrow's
 today's fire; its AP is $P\cdot R + \pi(1-R)$, where $P$ and $R$ are its precision and recall and
 $\pi$ is the fire rate. The \textbf{distance baseline} scores each pixel by its distance to
 today's fire. Every model is trained with three seeds and the mean is reported; three seeds is what the free
-GPU budget allowed for all settings, and the spread over seeds is given in the supplementary
-tables. Differences are
+GPU budget allowed for all settings. The spread over seeds is small: for the running check of
+\cref{sec:gate-results} its standard deviation is at most 0.002 F1. Differences are
 tested with a bootstrap of 1{,}000 resamples of whole fires, or of tiles for NDWS, which has no
 fire identifiers, and a difference is called \emph{solid} when its 95\% interval excludes zero.
 
