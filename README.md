@@ -8,6 +8,8 @@ Code and notes for the paper, by Ahnaf Tahmid Tausif and Md. Rafi Uddin Auntik (
 Released under the MIT licence (see `LICENSE`). The version used in the paper is v1.0.0,
 archived on Zenodo at https://doi.org/10.5281/zenodo.25341198.
 
+Preprint of the paper: https://doi.org/10.5281/zenodo.25343591
+
 ## The idea
 
 Fire models are trained on one dataset (NDWS) and then tested on fires from
