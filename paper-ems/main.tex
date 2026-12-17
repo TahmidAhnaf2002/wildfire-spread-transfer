@@ -34,32 +34,26 @@ for next-day wildfire spread prediction}
 \ead{auntikrafi@gmail.com}
 \cortext[cor1]{Corresponding author.}
 \affiliation[bracu]{organization={Department of Computer Science and Engineering, BRAC University},
+            addressline={Kha 224, Bir Uttam Rafiqul Islam Avenue, Merul Badda},
             city={Dhaka},
+            postcode={1212},
             country={Bangladesh}}
 
 \begin{abstract}
-Deep networks for next-day wildfire spread are usually trained and tested on one dataset, so
-it is not known whether their reported gains survive a move to new data. We train four
-widely used segmentation networks and a compact model family of our own, FireUNet, on Next Day
-Wildfire Spread (NDWS) and test them on WildfireSpreadTS (WSTS), converted to the NDWS format,
-together with the reverse direction, a new year and new elevations. Transferred models still
-rank pixels well (average precision 0.60 against 0.40 for persistence), but their binary fire
-maps are worse than copying today's fire (F1 0.44--0.50 against 0.63). We trace the failure to
-a change in recorded fire behaviour: in NDWS about one third of burning pixels keep burning and
-fires grow by 30\% a day, while in WSTS about 60\% keep burning and fires do not grow. The loss
-grows with this change, is largely one-directional, and is partly caused by the fire sensor.
-Models trained in either dataset rely on the same inputs; what breaks is the calibration of
-staying and new fire. We propose a label-free
-\emph{check-then-re-tune} procedure that estimates these two rates from the target domain's past fire
-maps and adjusts the model only when they differ clearly from training. Using only fire maps up
-to the current day, it raises the F1 of NDWS-trained models from 0.48--0.53 to 0.61--0.67, within
-0.006 of persistence, outperforms prior adjustment (EM, BBSE), test-time entropy minimisation
-(TENT) and a single-shift variant, and stays within 0.007 F1 of the better of always or never
-adjusting in all 12 test cases. Conformal confidence maps stay close to their 90\% target in new domains.
+Next-day wildfire spread models are usually trained and tested on one dataset. We train four
+segmentation networks and our own FireUNet family on Next Day Wildfire Spread (NDWS) and test them
+on WildfireSpreadTS (WSTS), and vice versa, across years and elevations.
+Transferred models rank pixels well (average precision 0.60 against 0.40 for persistence),
+but their fire maps are worse than copying today's fire (F1 0.44--0.50 against 0.63). The cause is
+a change in recorded fire behaviour: about one third of burning pixels keep burning in NDWS against
+60\% in WSTS, and NDWS fires grow by 30\% a day. Our label-free check-then-re-tune
+estimates these rates from past fire maps and adjusts the model only when they
+differ clearly from training. It raises the F1 of NDWS-trained models to 0.61--0.67, level with persistence, outperforms four
+label-free alternatives, and costs models that need no correction at most 0.007 F1.
 \end{abstract}
 
 \begin{highlights}
-\item Spread models moved to a new dataset rank fire well but map it worse than persistence.
+\item Spread models moved to new data rank fire well but map it worse than persistence.
 \item The failure follows a change in how often fire stays and how much new fire appears.
 \item The loss is largely one-way and is partly caused by the MODIS-to-VIIRS sensor change.
 \item A label-free check-then-re-tune step lifts F1 from 0.48--0.53 to 0.61--0.67.
