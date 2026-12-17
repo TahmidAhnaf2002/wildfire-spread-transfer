@@ -2,7 +2,11 @@
 
 **Title:** Evaluating and Improving the Transferability of Deep Neural Networks for Next-Day Wildfire Spread Prediction
 
-This repo is private. It holds our code and notes.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25341198.svg)](https://doi.org/10.5281/zenodo.25341198)
+
+Code and notes for the paper, by Ahnaf Tahmid Tausif and Md. Rafi Uddin Auntik (BRAC University).
+Released under the MIT licence (see `LICENSE`). The version used in the paper is v1.0.0,
+archived on Zenodo at https://doi.org/10.5281/zenodo.25341198.
 
 ## The idea
 
