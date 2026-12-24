@@ -94,7 +94,7 @@ writeDocx(out / "cover-letter.docx", [
     ("", False),
     ("All code is public under the MIT licence at "
      "https://github.com/TahmidAhnaf2002/wildfire-spread-transfer, with the version used here "
-     "archived at https://doi.org/10.5281/zenodo.25341198. A preprint is posted at "
+     "archived at https://doi.org/10.5281/zenodo.25610658. A preprint is posted at "
      "https://doi.org/10.5281/zenodo.25343591. The manuscript is not under consideration "
      "elsewhere, and we have had no previous interactions with PLOS about this work.", False),
     ("", False),
