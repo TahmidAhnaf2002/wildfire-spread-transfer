@@ -1,0 +1,181 @@
+case,bin,pixels,mean predicted,real fire rate,seed
+home: NDWS test | burning today,0.0-0.1,305,0.08556145429611206,0.04262295081967213,0
+home: NDWS test | burning today,0.1-0.2,6838,0.1586729884147644,0.11260602515355367,0
+home: NDWS test | burning today,0.2-0.3,10286,0.2527243494987488,0.24295158467820338,0
+home: NDWS test | burning today,0.3-0.4,15144,0.3530181348323822,0.3490491283676704,0
+home: NDWS test | burning today,0.4-0.5,20171,0.44994497299194336,0.4251648406127609,0
+home: NDWS test | burning today,0.5-0.6,10694,0.537981390953064,0.4977557508883486,0
+home: NDWS test | burning today,0.6-0.7,949,0.6238789558410645,0.5553213909378293,0
+home: NDWS test | burning today,0.7-0.8,12,0.7179535031318665,0.75,0
+home: NDWS test | burning today,0.8-0.9,0,,,0
+home: NDWS test | burning today,0.9-1.0,0,,,0
+"WSTS, as trained | burning today",0.0-0.1,5837,0.07589686661958694,0.1403118040089087,0
+"WSTS, as trained | burning today",0.1-0.2,27773,0.15761728584766388,0.25305152486227633,0
+"WSTS, as trained | burning today",0.2-0.3,59871,0.255922794342041,0.44435536403267023,0
+"WSTS, as trained | burning today",0.3-0.4,104695,0.35407984256744385,0.5644204594297721,0
+"WSTS, as trained | burning today",0.4-0.5,153826,0.4515972435474396,0.6649721113465864,0
+"WSTS, as trained | burning today",0.5-0.6,101218,0.5400921702384949,0.7711375447054871,0
+"WSTS, as trained | burning today",0.6-0.7,12698,0.6257266402244568,0.8449362104268389,0
+"WSTS, as trained | burning today",0.7-0.8,335,0.7230201363563538,0.8835820895522388,0
+"WSTS, as trained | burning today",0.8-0.9,5,0.8159525990486145,0.8,0
+"WSTS, as trained | burning today",0.9-1.0,0,,,0
+"WSTS, after check-then-re-tune | burning today",0.0-0.1,72,0.08194591850042343,0.013888888888888888,0
+"WSTS, after check-then-re-tune | burning today",0.1-0.2,2732,0.17078031599521637,0.22620790629575402,0
+"WSTS, after check-then-re-tune | burning today",0.2-0.3,13906,0.2586280405521393,0.32094060117934703,0
+"WSTS, after check-then-re-tune | burning today",0.3-0.4,41363,0.358199805021286,0.42015811232260714,0
+"WSTS, after check-then-re-tune | burning today",0.4-0.5,85238,0.4541950821876526,0.5209648278936625,0
+"WSTS, after check-then-re-tune | burning today",0.5-0.6,130054,0.5530369877815247,0.6108462638596276,0
+"WSTS, after check-then-re-tune | burning today",0.6-0.7,137249,0.6471748352050781,0.7019140394465534,0
+"WSTS, after check-then-re-tune | burning today",0.7-0.8,51936,0.7346835136413574,0.7660582255083179,0
+"WSTS, after check-then-re-tune | burning today",0.8-0.9,3638,0.8254135251045227,0.6687740516767454,0
+"WSTS, after check-then-re-tune | burning today",0.9-1.0,70,0.9183443188667297,0.7,0
+home: NDWS test | not burning today,0.0-0.1,6494305,0.00756576145067811,0.005375324996285207,0
+home: NDWS test | not burning today,0.1-0.2,101147,0.14121274650096893,0.10764530831364252,0
+home: NDWS test | not burning today,0.2-0.3,46171,0.2443847358226776,0.19334647289424098,0
+home: NDWS test | not burning today,0.3-0.4,17935,0.339893639087677,0.28982436576526344,0
+home: NDWS test | not burning today,0.4-0.5,3595,0.4323733150959015,0.3730180806675939,0
+home: NDWS test | not burning today,0.5-0.6,146,0.5267406105995178,0.4452054794520548,0
+home: NDWS test | not burning today,0.6-0.7,1,0.6047335863113403,0.0,0
+home: NDWS test | not burning today,0.7-0.8,0,,,0
+home: NDWS test | not burning today,0.8-0.9,0,,,0
+home: NDWS test | not burning today,0.9-1.0,0,,,0
+"WSTS, as trained | not burning today",0.0-0.1,30972742,0.009855353273451328,0.0015261806655671622,0
+"WSTS, as trained | not burning today",0.1-0.2,657181,0.14171159267425537,0.04881760123923242,0
+"WSTS, as trained | not burning today",0.2-0.3,299573,0.24467144906520844,0.12767839558304653,0
+"WSTS, as trained | not burning today",0.3-0.4,127725,0.3400893211364746,0.23151301624584067,0
+"WSTS, as trained | not burning today",0.4-0.5,25049,0.4329778552055359,0.3371791289073416,0
+"WSTS, as trained | not burning today",0.5-0.6,2249,0.5305442214012146,0.4295242329924411,0
+"WSTS, as trained | not burning today",0.6-0.7,135,0.6240606307983398,0.5111111111111111,0
+"WSTS, as trained | not burning today",0.7-0.8,0,,,0
+"WSTS, as trained | not burning today",0.8-0.9,0,,,0
+"WSTS, as trained | not burning today",0.9-1.0,0,,,0
+"WSTS, after check-then-re-tune | not burning today",0.0-0.1,31650148,0.0035660616122186184,0.0028153738807161345,0
+"WSTS, after check-then-re-tune | not burning today",0.1-0.2,304885,0.13950692117214203,0.1233415878117979,0
+"WSTS, after check-then-re-tune | not burning today",0.2-0.3,88540,0.24004265666007996,0.21008583690987123,0
+"WSTS, after check-then-re-tune | not burning today",0.3-0.4,25842,0.3399188816547394,0.2656528132497485,0
+"WSTS, after check-then-re-tune | not burning today",0.4-0.5,8360,0.44162556529045105,0.28098086124401916,0
+"WSTS, after check-then-re-tune | not burning today",0.5-0.6,3643,0.5451031923294067,0.2972824595113917,0
+"WSTS, after check-then-re-tune | not burning today",0.6-0.7,1901,0.6455922722816467,0.3003682272488164,0
+"WSTS, after check-then-re-tune | not burning today",0.7-0.8,994,0.7435351014137268,0.3420523138832998,0
+"WSTS, after check-then-re-tune | not burning today",0.8-0.9,325,0.8394179940223694,0.38461538461538464,0
+"WSTS, after check-then-re-tune | not burning today",0.9-1.0,16,0.9124830961227417,0.375,0
+home: NDWS test | burning today,0.0-0.1,203,0.08858554065227509,0.09359605911330049,1
+home: NDWS test | burning today,0.1-0.2,6785,0.15865713357925415,0.10523212969786293,1
+home: NDWS test | burning today,0.2-0.3,10285,0.2547226548194885,0.25892075838599904,1
+home: NDWS test | burning today,0.3-0.4,16912,0.3539229929447174,0.36394276253547775,1
+home: NDWS test | burning today,0.4-0.5,22384,0.4472155272960663,0.4225339528234453,1
+home: NDWS test | burning today,0.5-0.6,7407,0.5347828269004822,0.5088429863642501,1
+home: NDWS test | burning today,0.6-0.7,423,0.6188608407974243,0.5319148936170213,1
+home: NDWS test | burning today,0.7-0.8,0,,,1
+home: NDWS test | burning today,0.8-0.9,0,,,1
+home: NDWS test | burning today,0.9-1.0,0,,,1
+"WSTS, as trained | burning today",0.0-0.1,1673,0.08954980969429016,0.14943215780035865,1
+"WSTS, as trained | burning today",0.1-0.2,26144,0.1571289598941803,0.21913249694002448,1
+"WSTS, as trained | burning today",0.2-0.3,52889,0.25710615515708923,0.412259638110004,1
+"WSTS, as trained | burning today",0.3-0.4,114019,0.35545843839645386,0.5576965242634999,1
+"WSTS, as trained | burning today",0.4-0.5,177763,0.45051315426826477,0.6687105865675084,1
+"WSTS, as trained | burning today",0.5-0.6,86070,0.5375410318374634,0.790589055420007,1
+"WSTS, as trained | burning today",0.6-0.7,7650,0.6209754347801208,0.8610457516339869,1
+"WSTS, as trained | burning today",0.7-0.8,50,0.7172213196754456,0.78,1
+"WSTS, as trained | burning today",0.8-0.9,0,,,1
+"WSTS, as trained | burning today",0.9-1.0,0,,,1
+"WSTS, after check-then-re-tune | burning today",0.0-0.1,10,0.09106960892677307,0.0,1
+"WSTS, after check-then-re-tune | burning today",0.1-0.2,1614,0.17791369557380676,0.2174721189591078,1
+"WSTS, after check-then-re-tune | burning today",0.2-0.3,10758,0.25907444953918457,0.31790295593976575,1
+"WSTS, after check-then-re-tune | burning today",0.3-0.4,38058,0.35975396633148193,0.4057228440800883,1
+"WSTS, after check-then-re-tune | burning today",0.4-0.5,84916,0.4547329843044281,0.5123416081774931,1
+"WSTS, after check-then-re-tune | burning today",0.5-0.6,143503,0.5538914203643799,0.6102311449934844,1
+"WSTS, after check-then-re-tune | burning today",0.6-0.7,145846,0.6457580924034119,0.705696419510991,1
+"WSTS, after check-then-re-tune | burning today",0.7-0.8,39941,0.7311061024665833,0.7650284169149496,1
+"WSTS, after check-then-re-tune | burning today",0.8-0.9,1610,0.8212754726409912,0.7118012422360248,1
+"WSTS, after check-then-re-tune | burning today",0.9-1.0,2,0.907204270362854,1.0,1
+home: NDWS test | not burning today,0.0-0.1,6520915,0.008909284137189388,0.005692606022314353,1
+home: NDWS test | not burning today,0.1-0.2,92378,0.1425977349281311,0.12793089263677498,1
+home: NDWS test | not burning today,0.2-0.3,40356,0.24187502264976501,0.2256913470115968,1
+home: NDWS test | not burning today,0.3-0.4,9002,0.3338296413421631,0.33703621417462787,1
+home: NDWS test | not burning today,0.4-0.5,649,0.4229135811328888,0.38058551617873654,1
+home: NDWS test | not burning today,0.5-0.6,0,,,1
+home: NDWS test | not burning today,0.6-0.7,0,,,1
+home: NDWS test | not burning today,0.7-0.8,0,,,1
+home: NDWS test | not burning today,0.8-0.9,0,,,1
+home: NDWS test | not burning today,0.9-1.0,0,,,1
+"WSTS, as trained | not burning today",0.0-0.1,31110467,0.011170949786901474,0.0016172691975340646,1
+"WSTS, as trained | not burning today",0.1-0.2,627416,0.1423008292913437,0.0627016206153493,1
+"WSTS, as trained | not burning today",0.2-0.3,270980,0.24261339008808136,0.1634068934976751,1
+"WSTS, as trained | not burning today",0.3-0.4,69874,0.3342604637145996,0.28877694135157567,1
+"WSTS, as trained | not burning today",0.4-0.5,5768,0.42668992280960083,0.4263176144244105,1
+"WSTS, as trained | not burning today",0.5-0.6,149,0.5189924836158752,0.5436241610738255,1
+"WSTS, as trained | not burning today",0.6-0.7,0,,,1
+"WSTS, as trained | not burning today",0.7-0.8,0,,,1
+"WSTS, as trained | not burning today",0.8-0.9,0,,,1
+"WSTS, as trained | not burning today",0.9-1.0,0,,,1
+"WSTS, after check-then-re-tune | not burning today",0.0-0.1,31694581,0.003920495044440031,0.0029647339398492126,1
+"WSTS, after check-then-re-tune | not burning today",0.1-0.2,288471,0.13903097808361053,0.13441559116860968,1
+"WSTS, after check-then-re-tune | not burning today",0.2-0.3,73186,0.23838786780834198,0.22080725821878502,1
+"WSTS, after check-then-re-tune | not burning today",0.3-0.4,17778,0.3395116329193115,0.2647654404319946,1
+"WSTS, after check-then-re-tune | not burning today",0.4-0.5,5807,0.44340503215789795,0.28293438952987776,1
+"WSTS, after check-then-re-tune | not burning today",0.5-0.6,2628,0.5445258021354675,0.2834855403348554,1
+"WSTS, after check-then-re-tune | not burning today",0.6-0.7,1397,0.6452603340148926,0.2655690765926986,1
+"WSTS, after check-then-re-tune | not burning today",0.7-0.8,613,0.7399143576622009,0.3442088091353997,1
+"WSTS, after check-then-re-tune | not burning today",0.8-0.9,193,0.8331310153007507,0.38341968911917096,1
+"WSTS, after check-then-re-tune | not burning today",0.9-1.0,0,,,1
+home: NDWS test | burning today,0.0-0.1,14,0.09627006947994232,0.0,2
+home: NDWS test | burning today,0.1-0.2,3186,0.16970735788345337,0.07156308851224105,2
+home: NDWS test | burning today,0.2-0.3,7427,0.2518000602722168,0.14797360980207352,2
+home: NDWS test | burning today,0.3-0.4,17525,0.3589378595352173,0.33723252496433664,2
+home: NDWS test | burning today,0.4-0.5,28370,0.4476622939109802,0.41639055340148046,2
+home: NDWS test | burning today,0.5-0.6,7616,0.5310655236244202,0.501313025210084,2
+home: NDWS test | burning today,0.6-0.7,261,0.6207338571548462,0.5172413793103449,2
+home: NDWS test | burning today,0.7-0.8,0,,,2
+home: NDWS test | burning today,0.8-0.9,0,,,2
+home: NDWS test | burning today,0.9-1.0,0,,,2
+"WSTS, as trained | burning today",0.0-0.1,310,0.0916341096162796,0.17096774193548386,2
+"WSTS, as trained | burning today",0.1-0.2,11191,0.16278450191020966,0.17469395049593422,2
+"WSTS, as trained | burning today",0.2-0.3,34741,0.2574355900287628,0.29886877176822774,2
+"WSTS, as trained | burning today",0.3-0.4,106732,0.3596784174442291,0.5156372971554922,2
+"WSTS, as trained | burning today",0.4-0.5,226847,0.45089730620384216,0.6569538058691541,2
+"WSTS, as trained | burning today",0.5-0.6,81395,0.5328091979026794,0.7887339517169359,2
+"WSTS, as trained | burning today",0.6-0.7,5022,0.6214268803596497,0.8450816407805655,2
+"WSTS, as trained | burning today",0.7-0.8,20,0.7146773934364319,0.9,2
+"WSTS, as trained | burning today",0.8-0.9,0,,,2
+"WSTS, as trained | burning today",0.9-1.0,0,,,2
+"WSTS, after check-then-re-tune | burning today",0.0-0.1,11,0.08992458879947662,0.0,2
+"WSTS, after check-then-re-tune | burning today",0.1-0.2,1227,0.17691105604171753,0.2396088019559902,2
+"WSTS, after check-then-re-tune | burning today",0.2-0.3,7706,0.2590441405773163,0.3036594861147158,2
+"WSTS, after check-then-re-tune | burning today",0.3-0.4,32270,0.36112532019615173,0.3920359466997211,2
+"WSTS, after check-then-re-tune | burning today",0.4-0.5,84309,0.45600706338882446,0.5048571326904601,2
+"WSTS, after check-then-re-tune | burning today",0.5-0.6,162348,0.5544912815093994,0.6133244634981644,2
+"WSTS, after check-then-re-tune | burning today",0.6-0.7,150091,0.6437109112739563,0.7055919408891939,2
+"WSTS, after check-then-re-tune | burning today",0.7-0.8,27728,0.7269675135612488,0.7630914598961339,2
+"WSTS, after check-then-re-tune | burning today",0.8-0.9,566,0.8199836015701294,0.7597173144876325,2
+"WSTS, after check-then-re-tune | burning today",0.9-1.0,2,0.9072012901306152,1.0,2
+home: NDWS test | not burning today,0.0-0.1,6459600,0.009580123238265514,0.004998297108180073,2
+home: NDWS test | not burning today,0.1-0.2,122674,0.14056693017482758,0.09572525555537441,2
+home: NDWS test | not burning today,0.2-0.3,57922,0.24545645713806152,0.18057042229204792,2
+home: NDWS test | not burning today,0.3-0.4,21113,0.3365161418914795,0.2938947567849192,2
+home: NDWS test | not burning today,0.4-0.5,1973,0.42408111691474915,0.31677648251393814,2
+home: NDWS test | not burning today,0.5-0.6,18,0.5145390629768372,0.5,2
+home: NDWS test | not burning today,0.6-0.7,0,,,2
+home: NDWS test | not burning today,0.7-0.8,0,,,2
+home: NDWS test | not burning today,0.8-0.9,0,,,2
+home: NDWS test | not burning today,0.9-1.0,0,,,2
+"WSTS, as trained | not burning today",0.0-0.1,30747470,0.013138012029230595,0.0013146772726341388,2
+"WSTS, as trained | not burning today",0.1-0.2,800298,0.1416751593351364,0.037774678932097794,2
+"WSTS, as trained | not burning today",0.2-0.3,373650,0.24591682851314545,0.120165930683795,2
+"WSTS, as trained | not burning today",0.3-0.4,150652,0.3362715542316437,0.2395919071768048,2
+"WSTS, as trained | not burning today",0.4-0.5,12452,0.4243786036968231,0.3960809508512689,2
+"WSTS, as trained | not burning today",0.5-0.6,132,0.5149328708648682,0.5378787878787878,2
+"WSTS, as trained | not burning today",0.6-0.7,0,,,2
+"WSTS, as trained | not burning today",0.7-0.8,0,,,2
+"WSTS, as trained | not burning today",0.8-0.9,0,,,2
+"WSTS, as trained | not burning today",0.9-1.0,0,,,2
+"WSTS, after check-then-re-tune | not burning today",0.0-0.1,31695705,0.004011073615401983,0.0030004065219562085,2
+"WSTS, after check-then-re-tune | not burning today",0.1-0.2,302797,0.1383255273103714,0.13707533429987748,2
+"WSTS, after check-then-re-tune | not burning today",0.2-0.3,63450,0.23661519587039948,0.2228053585500394,2
+"WSTS, after check-then-re-tune | not burning today",0.3-0.4,13671,0.33923304080963135,0.25140809011776755,2
+"WSTS, after check-then-re-tune | not burning today",0.4-0.5,4749,0.44315287470817566,0.27416298168035375,2
+"WSTS, after check-then-re-tune | not burning today",0.5-0.6,2368,0.5441879034042358,0.2592905405405405,2
+"WSTS, after check-then-re-tune | not burning today",0.6-0.7,1293,0.6436123847961426,0.2791956689868523,2
+"WSTS, after check-then-re-tune | not burning today",0.7-0.8,471,0.745369017124176,0.28662420382165604,2
+"WSTS, after check-then-re-tune | not burning today",0.8-0.9,150,0.8218385577201843,0.4,2
+"WSTS, after check-then-re-tune | not burning today",0.9-1.0,0,,,2

@@ -1,0 +1,11 @@
+comparison,difference,95% low,95% high,share of repeats <= 0,solid?
+All fixes vs base (FireUNet-M): AP,0.005,0.0022,0.0083,0.001,yes
+All fixes vs base (FireUNet-M): spread AP,0.0099,0.0064,0.0134,0.0,yes
+FireUNet-M all fixes vs distance baseline: spread AP,0.0488,0.0434,0.0546,0.0,yes
+FireUNet-L all fixes vs FireUNet-M all fixes: AP,0.0036,0.002,0.005,0.0,yes
+FireUNet-M all fixes vs Res18-UNet all fixes: AP,0.0208,0.0181,0.024,0.0,yes
+Area-matched vs NDWS threshold (FireUNet-M all fixes): F1,0.1042,0.0988,0.1093,0.0,yes
+"FireUNet-M all fixes, area-matched vs persistence: F1",-0.0281,-0.0331,-0.0228,1.0,yes
+"FireUNet-M all fixes, hybrid NDWS vs persistence: F1",-0.1569,-0.1658,-0.1474,1.0,yes
+"FireUNet-M all fixes, hybrid area vs persistence: F1",-0.0945,-0.1021,-0.0866,1.0,yes
+"Distance baseline, hybrid NDWS vs persistence: F1",-0.1232,-0.1299,-0.1157,1.0,yes

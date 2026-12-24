@@ -1,0 +1,5 @@
+fire rule,stay rate,new per burning pixel,tomorrow / today area,fire pixels today
+any VIIRS pixel (as before),0.611,0.336,0.947,466258.0
+more than 25%,0.537,0.41,0.947,294533.0
+more than 50%,0.463,0.481,0.944,200538.0
+NDWS train (MODIS),0.346,0.972,1.318,

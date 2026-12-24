@@ -1,0 +1,10 @@
+fire rule,model,AP,stay AP,spread AP,F1 (NDWS threshold),F1 (area-matched),F1 (region re-tuning),"F1 (check, then re-tune)","F1 (oracle, uses labels)",check fired
+any VIIRS pixel (as before),Persistence,,,,0.628,,,,,
+any VIIRS pixel (as before),FireUNet-M (NDWS),0.597,0.746,0.174,0.495,0.6,0.625,0.625,0.613,0.3333333333333333
+any VIIRS pixel (as before),FireUNet-L (NDWS),0.6,0.75,0.172,0.484,0.601,0.625,0.625,0.615,0.3333333333333333
+more than 25%,Persistence,,,,0.551,,,,,
+more than 25%,FireUNet-M (NDWS),0.5,0.667,0.162,0.416,0.538,0.549,0.549,0.546,0.3333333333333333
+more than 25%,FireUNet-L (NDWS),0.502,0.671,0.16,0.4,0.538,0.549,0.549,0.545,0.3333333333333333
+more than 50%,Persistence,,,,0.476,,,,,
+more than 50%,FireUNet-M (NDWS),0.4,0.568,0.144,0.361,0.476,0.475,0.475,0.479,0.3333333333333333
+more than 50%,FireUNet-L (NDWS),0.4,0.571,0.142,0.345,0.475,0.475,0.475,0.477,0.3333333333333333

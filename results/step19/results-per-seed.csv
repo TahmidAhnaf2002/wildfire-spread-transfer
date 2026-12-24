@@ -1,0 +1,40 @@
+target,method,seed,F1,tiles fine-tuned
+WSTS 2021,Persistence,0,0.6744773396941209,
+WSTS 2021,Trained in the region (reference),0,0.6885277121807358,
+WSTS 2021,Trained in the region (reference),1,0.686517222813169,
+WSTS 2021,Trained in the region (reference),2,0.6892004449436029,
+WSTS 2021,NDWS model as trained,0,0.5032211804838832,0.9819091608929946
+WSTS 2021,Check-then-re-tune (Step 14),0,0.6749482290869591,0.9819091608929946
+WSTS 2021,Learn from past days,0,0.6645596843266696,0.9819091608929946
+WSTS 2021,NDWS model as trained,1,0.5320127331750248,0.9819091608929946
+WSTS 2021,Check-then-re-tune (Step 14),1,0.6750637317318072,0.9819091608929946
+WSTS 2021,Learn from past days,1,0.6469703725980235,0.9819091608929946
+WSTS 2021,NDWS model as trained,2,0.5433379574524443,0.9819091608929946
+WSTS 2021,Check-then-re-tune (Step 14),2,0.6751129120649207,0.9819091608929946
+WSTS 2021,Learn from past days,2,0.6655195361279838,0.9819091608929946
+WSTS low elevation (test fires),Persistence,0,0.6260472495791652,
+WSTS low elevation (test fires),Trained in the region (reference),0,0.655758979375886,
+WSTS low elevation (test fires),Trained in the region (reference),1,0.6526548895263979,
+WSTS low elevation (test fires),Trained in the region (reference),2,0.6540531724025445,
+WSTS low elevation (test fires),NDWS model as trained,0,0.4716221893033231,0.7168458781362007
+WSTS low elevation (test fires),Check-then-re-tune (Step 14),0,0.6076025353554971,0.7168458781362007
+WSTS low elevation (test fires),Learn from past days,0,0.6072797465665494,0.7168458781362007
+WSTS low elevation (test fires),NDWS model as trained,1,0.49774381024381026,0.7168458781362007
+WSTS low elevation (test fires),Check-then-re-tune (Step 14),1,0.6156387565237122,0.7168458781362007
+WSTS low elevation (test fires),Learn from past days,1,0.6235393118748446,0.7168458781362007
+WSTS low elevation (test fires),NDWS model as trained,2,0.5173251295336787,0.7168458781362007
+WSTS low elevation (test fires),Check-then-re-tune (Step 14),2,0.6183832241827484,0.7168458781362007
+WSTS low elevation (test fires),Learn from past days,2,0.6213078449606457,0.7168458781362007
+WSTS high elevation (test fires),Persistence,0,0.6157496440970054,
+WSTS high elevation (test fires),Trained in the region (reference),0,0.6255582543289195,
+WSTS high elevation (test fires),Trained in the region (reference),1,0.6312214951417807,
+WSTS high elevation (test fires),Trained in the region (reference),2,0.6313496409881952,
+WSTS high elevation (test fires),NDWS model as trained,0,0.4704963041182682,0.8698539176626826
+WSTS high elevation (test fires),Check-then-re-tune (Step 14),0,0.6115338882282997,0.8698539176626826
+WSTS high elevation (test fires),Learn from past days,0,0.5484433652893485,0.8698539176626826
+WSTS high elevation (test fires),NDWS model as trained,1,0.5052146907495249,0.8698539176626826
+WSTS high elevation (test fires),Check-then-re-tune (Step 14),1,0.6122439199712472,0.8698539176626826
+WSTS high elevation (test fires),Learn from past days,1,0.5447041090873234,0.8698539176626826
+WSTS high elevation (test fires),NDWS model as trained,2,0.5093653987117703,0.8698539176626826
+WSTS high elevation (test fires),Check-then-re-tune (Step 14),2,0.6121745834788999,0.8698539176626826
+WSTS high elevation (test fires),Learn from past days,2,0.5460622519323167,0.8698539176626826

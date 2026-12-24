@@ -1,0 +1,133 @@
+target,model,running check vs,F1 difference,95% low,95% high,bootstrap sd,p,p (count of draws),p (Holm),solid after Holm?
+WSTS 2021,FireUNet-M (WSTS 2018-2020),never re-tune,-0.0059,-0.0094,-0.0023,0.0018,0.000811,0.002,0.047,yes
+WSTS 2021,FireUNet-M (WSTS 2018-2020),Persistence,0.0077,0.0035,0.0119,0.0021,0.000311,0.002,0.0193,yes
+WSTS 2021,FireUNet-M (WSTS 2018-2020),"check, whole test set",-0.0059,-0.0094,-0.0023,0.0018,0.000811,0.002,0.047,yes
+WSTS 2021,FireUNet-M (WSTS 2018-2020),"always re-tune, running",0.014,0.0104,0.0174,0.0018,2.04e-14,0.002,1.86e-12,yes
+WSTS 2021,FireUNet-M (WSTS 2018-2020),one global shift,0.0023,-0.0014,0.0058,0.0019,0.228,0.252,1.0,no
+WSTS 2021,FireUNet-M (WSTS 2018-2020),EM prior,0.0073,0.0032,0.0106,0.0019,0.000114,0.00599,0.00778,yes
+WSTS 2021,FireUNet-M (WSTS 2018-2020),BBSE prior,0.003,-0.0007,0.006,0.0017,0.084,0.104,1.0,no
+WSTS 2021,FireUNet-M (WSTS 2018-2020),TENT lr 0.001,0.0049,0.0005,0.0106,0.0026,0.0561,0.038,1.0,no
+WSTS 2021,FireUNet-M (WSTS 2018-2020),TENT lr 0.0001,0.0063,0.0018,0.0116,0.0025,0.0132,0.012,0.648,no
+WSTS 2021,FireUNet-M (WSTS 2018-2020),"TENT lr 0.001, re-picked threshold",0.0086,0.0043,0.0139,0.0025,0.000635,0.002,0.0374,yes
+WSTS 2021,FireUNet-M (WSTS 2018-2020),"TENT lr 0.0001, re-picked threshold",0.0099,0.0058,0.0152,0.0024,4.63e-05,0.002,0.00329,yes
+WSTS 2021,FireUNet-L (WSTS 2018-2020),never re-tune,-0.0068,-0.0103,-0.0037,0.0017,4.41e-05,0.002,0.00322,yes
+WSTS 2021,FireUNet-L (WSTS 2018-2020),Persistence,0.0072,0.0029,0.0114,0.0022,0.00102,0.002,0.0571,no
+WSTS 2021,FireUNet-L (WSTS 2018-2020),"check, whole test set",-0.0068,-0.0103,-0.0037,0.0017,4.41e-05,0.002,0.00322,yes
+WSTS 2021,FireUNet-L (WSTS 2018-2020),"always re-tune, running",0.0151,0.0113,0.0185,0.0019,2.61e-15,0.002,2.4e-13,yes
+WSTS 2021,FireUNet-L (WSTS 2018-2020),one global shift,0.0006,-0.0031,0.0041,0.0019,0.757,0.815,1.0,no
+WSTS 2021,FireUNet-L (WSTS 2018-2020),EM prior,0.0005,-0.0032,0.0033,0.0016,0.767,0.805,1.0,no
+WSTS 2021,FireUNet-L (WSTS 2018-2020),BBSE prior,0.0017,-0.0022,0.0048,0.0017,0.321,0.304,1.0,no
+WSTS 2021,FireUNet-L (WSTS 2018-2020),TENT lr 0.001,0.0046,-0.0006,0.0108,0.0028,0.102,0.0719,1.0,no
+WSTS 2021,FireUNet-L (WSTS 2018-2020),TENT lr 0.0001,0.0064,0.0014,0.0122,0.0028,0.0206,0.024,0.979,no
+WSTS 2021,FireUNet-L (WSTS 2018-2020),"TENT lr 0.001, re-picked threshold",0.008,0.0033,0.0137,0.0027,0.0028,0.00599,0.146,no
+WSTS 2021,FireUNet-L (WSTS 2018-2020),"TENT lr 0.0001, re-picked threshold",0.0097,0.0052,0.0152,0.0025,0.000136,0.002,0.0091,yes
+WSTS 2021,FireUNet-M (NDWS),never re-tune,0.1467,0.1363,0.1569,0.0055,2.37e-158,0.002,2.91e-156,yes
+WSTS 2021,FireUNet-M (NDWS),Persistence,-0.0016,-0.003,-0.0,0.0007,0.0326,0.048,1.0,no
+WSTS 2021,FireUNet-M (NDWS),"check, whole test set",-0.0023,-0.0038,-0.0008,0.0007,0.00159,0.002,0.0873,no
+WSTS 2021,FireUNet-M (NDWS),"always re-tune, running",-0.0002,-0.0005,0.0001,0.0002,0.274,0.194,1.0,no
+WSTS 2021,FireUNet-M (NDWS),one global shift,0.0719,0.0602,0.081,0.0055,7.4e-39,0.002,8.07e-37,yes
+WSTS 2021,FireUNet-M (NDWS),EM prior,0.5603,0.5448,0.5725,0.0071,0.0,0.002,0.0,yes
+WSTS 2021,FireUNet-M (NDWS),BBSE prior,0.3758,0.3618,0.3883,0.0067,0.0,0.002,0.0,yes
+WSTS 2021,FireUNet-M (NDWS),TENT lr 0.001,0.1519,0.1397,0.1618,0.0057,1.1e-157,0.002,1.35e-155,yes
+WSTS 2021,FireUNet-M (NDWS),TENT lr 0.0001,0.1651,0.1517,0.1758,0.0063,4.2e-150,0.002,5.04e-148,yes
+WSTS 2021,FireUNet-M (NDWS),"TENT lr 0.001, re-picked threshold",0.1368,0.126,0.1469,0.0053,9.58e-147,0.002,1.12e-144,yes
+WSTS 2021,FireUNet-M (NDWS),"TENT lr 0.0001, re-picked threshold",0.1457,0.1338,0.1557,0.0056,1.74e-148,0.002,2.06e-146,yes
+WSTS 2021,FireUNet-L (NDWS),never re-tune,0.1553,0.1446,0.1656,0.0056,1.31e-170,0.002,1.66e-168,yes
+WSTS 2021,FireUNet-L (NDWS),Persistence,-0.0015,-0.0028,-0.0002,0.0007,0.0305,0.034,1.0,no
+WSTS 2021,FireUNet-L (NDWS),"check, whole test set",-0.002,-0.0034,-0.0006,0.0007,0.0051,0.00799,0.26,no
+WSTS 2021,FireUNet-L (NDWS),"always re-tune, running",-0.0002,-0.0005,0.0001,0.0002,0.323,0.326,1.0,no
+WSTS 2021,FireUNet-L (NDWS),one global shift,0.0673,0.0572,0.0752,0.0048,6.34e-45,0.002,6.98e-43,yes
+WSTS 2021,FireUNet-L (NDWS),EM prior,0.6021,0.584,0.6156,0.0082,0.0,0.002,0.0,yes
+WSTS 2021,FireUNet-L (NDWS),BBSE prior,0.3738,0.3601,0.3865,0.0069,0.0,0.002,0.0,yes
+WSTS 2021,FireUNet-L (NDWS),TENT lr 0.001,0.1631,0.151,0.174,0.0059,5.32e-170,0.002,6.7e-168,yes
+WSTS 2021,FireUNet-L (NDWS),TENT lr 0.0001,0.1802,0.1661,0.1917,0.0065,7.2e-167,0.002,9e-165,yes
+WSTS 2021,FireUNet-L (NDWS),"TENT lr 0.001, re-picked threshold",0.1315,0.1215,0.1413,0.0051,5.4e-149,0.002,6.43e-147,yes
+WSTS 2021,FireUNet-L (NDWS),"TENT lr 0.0001, re-picked threshold",0.1426,0.1315,0.1527,0.0054,1.39e-153,0.002,1.68e-151,yes
+WSTS low elevation (test fires),FireUNet-M (WSTS low elevation),never re-tune,0.0,0.0,0.0,0.0,1.0,1.0,1.0,no
+WSTS low elevation (test fires),FireUNet-M (WSTS low elevation),Persistence,0.0281,0.0165,0.0424,0.0065,1.35e-05,0.002,0.00105,yes
+WSTS low elevation (test fires),FireUNet-M (WSTS low elevation),"check, whole test set",0.0,0.0,0.0,0.0,1.0,1.0,1.0,no
+WSTS low elevation (test fires),FireUNet-M (WSTS low elevation),"always re-tune, running",0.0356,0.0226,0.0475,0.0061,4.39e-09,0.002,3.77e-07,yes
+WSTS low elevation (test fires),FireUNet-M (WSTS low elevation),one global shift,0.0173,0.0088,0.0245,0.0038,6.36e-06,0.002,0.000509,yes
+WSTS low elevation (test fires),FireUNet-M (WSTS low elevation),EM prior,0.0011,-0.0012,0.0065,0.002,0.568,0.436,1.0,no
+WSTS low elevation (test fires),FireUNet-M (WSTS low elevation),BBSE prior,0.0066,0.0009,0.0197,0.0046,0.157,0.012,1.0,no
+WSTS low elevation (test fires),FireUNet-M (WSTS low elevation),TENT lr 0.001,0.0191,0.0058,0.0266,0.0053,0.000275,0.016,0.0173,yes
+WSTS low elevation (test fires),FireUNet-M (WSTS low elevation),TENT lr 0.0001,0.0192,0.0064,0.0267,0.0051,0.000187,0.016,0.0122,yes
+WSTS low elevation (test fires),FireUNet-M (WSTS low elevation),"TENT lr 0.001, re-picked threshold",0.0218,0.0089,0.0298,0.0053,3.85e-05,0.00799,0.00285,yes
+WSTS low elevation (test fires),FireUNet-M (WSTS low elevation),"TENT lr 0.0001, re-picked threshold",0.0223,0.0099,0.0305,0.0052,1.54e-05,0.00599,0.00117,yes
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation),never re-tune,-0.0056,-0.0116,-0.0007,0.0028,0.0472,0.028,1.0,no
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation),Persistence,0.0101,0.0,0.0184,0.0046,0.029,0.0519,1.0,no
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation),"check, whole test set",-0.0056,-0.0116,-0.0007,0.0028,0.0472,0.028,1.0,no
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation),"always re-tune, running",0.0201,0.0075,0.0277,0.0051,8.52e-05,0.012,0.00588,yes
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation),one global shift,0.0039,-0.0066,0.0115,0.0048,0.409,0.45,1.0,no
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation),EM prior,-0.0049,-0.0111,-0.0003,0.0028,0.0804,0.038,1.0,no
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation),BBSE prior,-0.004,-0.0111,0.0013,0.0032,0.219,0.154,1.0,no
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation),TENT lr 0.001,0.0093,-0.0029,0.0184,0.0054,0.0819,0.14,1.0,no
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation),TENT lr 0.0001,0.0096,-0.0027,0.0187,0.0054,0.076,0.134,1.0,no
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation),"TENT lr 0.001, re-picked threshold",0.0085,-0.004,0.0179,0.0055,0.124,0.176,1.0,no
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation),"TENT lr 0.0001, re-picked threshold",0.009,-0.0035,0.0183,0.0056,0.105,0.162,1.0,no
+WSTS low elevation (test fires),FireUNet-M (NDWS),never re-tune,0.1244,0.0898,0.1497,0.0156,1.63e-15,0.002,1.52e-13,yes
+WSTS low elevation (test fires),FireUNet-M (NDWS),Persistence,-0.0061,-0.0152,0.0041,0.0049,0.212,0.21,1.0,no
+WSTS low elevation (test fires),FireUNet-M (NDWS),"check, whole test set",-0.0043,-0.0079,-0.0016,0.0016,0.00617,0.002,0.308,no
+WSTS low elevation (test fires),FireUNet-M (NDWS),"always re-tune, running",-0.002,-0.0058,-0.0001,0.0014,0.147,0.00799,1.0,no
+WSTS low elevation (test fires),FireUNet-M (NDWS),one global shift,0.0535,0.0316,0.0731,0.0114,2.64e-06,0.002,0.000214,yes
+WSTS low elevation (test fires),FireUNet-M (NDWS),EM prior,0.4987,0.4379,0.5323,0.0244,1.72e-92,0.002,2e-90,yes
+WSTS low elevation (test fires),FireUNet-M (NDWS),BBSE prior,0.3171,0.2724,0.3452,0.0187,3.27e-64,0.002,3.63e-62,yes
+WSTS low elevation (test fires),FireUNet-M (NDWS),TENT lr 0.001,0.1314,0.0943,0.1579,0.0157,5.63e-17,0.002,5.29e-15,yes
+WSTS low elevation (test fires),FireUNet-M (NDWS),TENT lr 0.0001,0.1353,0.0976,0.1618,0.0159,2.11e-17,0.002,2e-15,yes
+WSTS low elevation (test fires),FireUNet-M (NDWS),"TENT lr 0.001, re-picked threshold",0.1099,0.0756,0.1351,0.0149,1.35e-13,0.002,1.19e-11,yes
+WSTS low elevation (test fires),FireUNet-M (NDWS),"TENT lr 0.0001, re-picked threshold",0.1129,0.0777,0.138,0.015,5.47e-14,0.002,4.92e-12,yes
+WSTS low elevation (test fires),FireUNet-L (NDWS),never re-tune,0.1366,0.1043,0.1613,0.0145,5.28e-21,0.002,5.17e-19,yes
+WSTS low elevation (test fires),FireUNet-L (NDWS),Persistence,-0.0065,-0.0165,0.0038,0.0051,0.197,0.19,1.0,no
+WSTS low elevation (test fires),FireUNet-L (NDWS),"check, whole test set",-0.0046,-0.0096,-0.0013,0.0021,0.0248,0.00999,1.0,no
+WSTS low elevation (test fires),FireUNet-L (NDWS),"always re-tune, running",-0.0027,-0.0077,-0.0001,0.0018,0.138,0.00799,1.0,no
+WSTS low elevation (test fires),FireUNet-L (NDWS),one global shift,0.0459,0.0252,0.0643,0.0106,1.45e-05,0.002,0.00112,yes
+WSTS low elevation (test fires),FireUNet-L (NDWS),EM prior,0.5346,0.468,0.5719,0.0273,1.97e-85,0.002,2.26e-83,yes
+WSTS low elevation (test fires),FireUNet-L (NDWS),BBSE prior,0.3171,0.2747,0.342,0.0177,1.53e-71,0.002,1.71e-69,yes
+WSTS low elevation (test fires),FireUNet-L (NDWS),TENT lr 0.001,0.1515,0.1136,0.179,0.0165,4.91e-20,0.002,4.71e-18,yes
+WSTS low elevation (test fires),FireUNet-L (NDWS),TENT lr 0.0001,0.1564,0.1174,0.1838,0.0167,9.07e-21,0.002,8.8e-19,yes
+WSTS low elevation (test fires),FireUNet-L (NDWS),"TENT lr 0.001, re-picked threshold",0.1119,0.0752,0.1363,0.0154,3.58e-13,0.002,3.11e-11,yes
+WSTS low elevation (test fires),FireUNet-L (NDWS),"TENT lr 0.0001, re-picked threshold",0.1155,0.0789,0.14,0.0154,5.69e-14,0.002,5.06e-12,yes
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation),never re-tune,0.0,0.0,0.0,0.0,1.0,1.0,1.0,no
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation),Persistence,0.0131,0.0074,0.0213,0.0036,0.000241,0.002,0.0154,yes
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation),"check, whole test set",0.0,0.0,0.0,0.0,1.0,1.0,1.0,no
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation),"always re-tune, running",0.0172,0.0104,0.0257,0.0039,9.85e-06,0.002,0.000778,yes
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation),one global shift,0.0057,0.0001,0.0134,0.0034,0.0956,0.042,1.0,no
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation),EM prior,0.0034,-0.0001,0.006,0.0016,0.0318,0.0619,1.0,no
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation),BBSE prior,0.0077,0.0024,0.0111,0.0022,0.00062,0.00599,0.0372,yes
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation),TENT lr 0.001,0.0188,0.0074,0.0261,0.0046,5.24e-05,0.004,0.00367,yes
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation),TENT lr 0.0001,0.019,0.0079,0.0262,0.0046,3.38e-05,0.004,0.00254,yes
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation),"TENT lr 0.001, re-picked threshold",0.0213,0.0109,0.0288,0.0044,1.63e-06,0.002,0.000134,yes
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation),"TENT lr 0.0001, re-picked threshold",0.0216,0.0113,0.0289,0.0044,7.62e-07,0.002,6.33e-05,yes
+WSTS high elevation (test fires),FireUNet-M (WSTS high elevation),never re-tune,0.0,0.0,0.0,0.0,1.0,1.0,1.0,no
+WSTS high elevation (test fires),FireUNet-M (WSTS high elevation),Persistence,0.0136,0.0071,0.0225,0.004,0.00058,0.002,0.0354,yes
+WSTS high elevation (test fires),FireUNet-M (WSTS high elevation),"check, whole test set",0.0,0.0,0.0,0.0,1.0,1.0,1.0,no
+WSTS high elevation (test fires),FireUNet-M (WSTS high elevation),"always re-tune, running",0.0157,0.0082,0.0247,0.0042,0.000176,0.004,0.0116,yes
+WSTS high elevation (test fires),FireUNet-M (WSTS high elevation),one global shift,0.0065,-0.0011,0.0164,0.0045,0.152,0.0919,1.0,no
+WSTS high elevation (test fires),FireUNet-M (WSTS high elevation),EM prior,0.0007,-0.0004,0.0023,0.0007,0.298,0.236,1.0,no
+WSTS high elevation (test fires),FireUNet-M (WSTS high elevation),BBSE prior,-0.0001,-0.0008,0.0009,0.0005,0.866,0.885,1.0,no
+WSTS high elevation (test fires),FireUNet-M (WSTS high elevation),TENT lr 0.001,0.0114,0.0045,0.0191,0.0036,0.00164,0.004,0.0887,no
+WSTS high elevation (test fires),FireUNet-M (WSTS high elevation),TENT lr 0.0001,0.0115,0.0044,0.0194,0.0037,0.00185,0.004,0.098,no
+WSTS high elevation (test fires),FireUNet-M (WSTS high elevation),"TENT lr 0.001, re-picked threshold",0.0089,0.0019,0.0174,0.0038,0.0205,0.00799,0.979,no
+WSTS high elevation (test fires),FireUNet-M (WSTS high elevation),"TENT lr 0.0001, re-picked threshold",0.0091,0.0018,0.0178,0.0039,0.0204,0.00799,0.979,no
+WSTS high elevation (test fires),FireUNet-M (NDWS),never re-tune,0.1178,0.0921,0.1398,0.0121,1.93e-22,0.002,1.92e-20,yes
+WSTS high elevation (test fires),FireUNet-M (NDWS),Persistence,-0.003,-0.0143,0.0041,0.0045,0.504,0.436,1.0,no
+WSTS high elevation (test fires),FireUNet-M (NDWS),"check, whole test set",-0.0041,-0.0122,0.0,0.0034,0.226,0.0539,1.0,no
+WSTS high elevation (test fires),FireUNet-M (NDWS),"always re-tune, running",-0.0042,-0.0127,0.0,0.0035,0.233,0.0699,1.0,no
+WSTS high elevation (test fires),FireUNet-M (NDWS),one global shift,0.0553,0.0341,0.0725,0.0101,4.63e-08,0.002,3.89e-06,yes
+WSTS high elevation (test fires),FireUNet-M (NDWS),EM prior,0.5218,0.4771,0.5509,0.0186,1.47e-173,0.002,1.88e-171,yes
+WSTS high elevation (test fires),FireUNet-M (NDWS),BBSE prior,0.2816,0.2468,0.3094,0.0156,8.38e-73,0.002,9.47e-71,yes
+WSTS high elevation (test fires),FireUNet-M (NDWS),TENT lr 0.001,0.152,0.1233,0.1774,0.014,1.74e-27,0.002,1.81e-25,yes
+WSTS high elevation (test fires),FireUNet-M (NDWS),TENT lr 0.0001,0.155,0.1267,0.1801,0.014,1.46e-28,0.002,1.57e-26,yes
+WSTS high elevation (test fires),FireUNet-M (NDWS),"TENT lr 0.001, re-picked threshold",0.1268,0.1016,0.1498,0.0124,1.41e-24,0.002,1.41e-22,yes
+WSTS high elevation (test fires),FireUNet-M (NDWS),"TENT lr 0.0001, re-picked threshold",0.1296,0.104,0.1521,0.0124,1.7e-25,0.002,1.73e-23,yes
+WSTS high elevation (test fires),FireUNet-L (NDWS),never re-tune,0.1296,0.1022,0.1528,0.0126,1.15e-24,0.002,1.16e-22,yes
+WSTS high elevation (test fires),FireUNet-L (NDWS),Persistence,-0.0031,-0.0132,0.0032,0.0041,0.447,0.384,1.0,no
+WSTS high elevation (test fires),FireUNet-L (NDWS),"check, whole test set",-0.0038,-0.0116,0.0001,0.0033,0.244,0.0839,1.0,no
+WSTS high elevation (test fires),FireUNet-L (NDWS),"always re-tune, running",-0.0041,-0.0122,0.0,0.0034,0.226,0.0699,1.0,no
+WSTS high elevation (test fires),FireUNet-L (NDWS),one global shift,0.0523,0.0325,0.0681,0.0093,2.03e-08,0.002,1.72e-06,yes
+WSTS high elevation (test fires),FireUNet-L (NDWS),EM prior,0.5546,0.5047,0.5857,0.0206,1.93e-159,0.002,2.4e-157,yes
+WSTS high elevation (test fires),FireUNet-L (NDWS),BBSE prior,0.2801,0.2474,0.306,0.0148,4.73e-80,0.002,5.4e-78,yes
+WSTS high elevation (test fires),FireUNet-L (NDWS),TENT lr 0.001,0.1722,0.1399,0.2003,0.0157,3.64e-28,0.002,3.86e-26,yes
+WSTS high elevation (test fires),FireUNet-L (NDWS),TENT lr 0.0001,0.1763,0.1434,0.2047,0.0157,4.02e-29,0.002,4.34e-27,yes
+WSTS high elevation (test fires),FireUNet-L (NDWS),"TENT lr 0.001, re-picked threshold",0.1306,0.1047,0.1529,0.0121,4.92e-27,0.002,5.07e-25,yes
+WSTS high elevation (test fires),FireUNet-L (NDWS),"TENT lr 0.0001, re-picked threshold",0.1339,0.1083,0.1565,0.0123,1.16e-27,0.002,1.22e-25,yes

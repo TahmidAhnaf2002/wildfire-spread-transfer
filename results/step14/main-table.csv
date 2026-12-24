@@ -1,0 +1,16 @@
+target,model,F1 (never re-tune),F1 (always re-tune),"F1 (gated, per tile)","F1 (gated, per region)",tiles re-tuned,region re-tuned
+WSTS 2021,Persistence,0.674,,,,,
+WSTS 2021,FireUNet-M (WSTS 2018-2020),0.688,0.673,0.684,0.688,0.201,0.0
+WSTS 2021,FireUNet-L (WSTS 2018-2020),0.688,0.671,0.684,0.688,0.201,0.0
+WSTS 2021,FireUNet-M (NDWS),0.526,0.675,0.675,0.675,0.995,1.0
+WSTS 2021,FireUNet-L (NDWS),0.518,0.675,0.675,0.675,0.995,1.0
+WSTS low elevation (test fires),Persistence,0.626,,,,,
+WSTS low elevation (test fires),FireUNet-M (WSTS low elevation),0.654,0.62,0.637,0.654,0.315,0.0
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation),0.642,0.618,0.632,0.642,0.415,0.0
+WSTS low elevation (test fires),FireUNet-M (NDWS),0.496,0.624,0.614,0.624,0.901,1.0
+WSTS low elevation (test fires),FireUNet-L (NDWS),0.483,0.624,0.61,0.624,0.901,1.0
+WSTS high elevation (test fires),Persistence,0.616,,,,,
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation),0.629,0.611,0.624,0.629,0.278,0.0
+WSTS high elevation (test fires),FireUNet-M (WSTS high elevation),0.629,0.614,0.624,0.629,0.321,0.0
+WSTS high elevation (test fires),FireUNet-M (NDWS),0.495,0.617,0.612,0.617,0.927,1.0
+WSTS high elevation (test fires),FireUNet-L (NDWS),0.483,0.616,0.61,0.616,0.927,1.0

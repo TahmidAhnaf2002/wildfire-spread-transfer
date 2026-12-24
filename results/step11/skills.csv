@@ -1,0 +1,13 @@
+data,method,AP all,stay AP,spread AP
+NDWS test,Persistence,0.107,0.357,0.009
+WSTS,Persistence,0.399,0.611,0.005
+NDWS test,Distance baseline,0.205,0.357,0.104
+WSTS,Distance baseline,0.498,0.611,0.123
+NDWS test,FireUNet-M base,0.259,0.46,0.142
+WSTS,FireUNet-M base,0.591,0.743,0.163
+NDWS test,FireUNet-M all fixes,0.26,0.461,0.145
+WSTS,FireUNet-M all fixes,0.597,0.746,0.174
+NDWS test,FireUNet-L all fixes,0.266,0.47,0.15
+WSTS,FireUNet-L all fixes,0.6,0.75,0.172
+NDWS test,Res18-UNet all fixes,0.263,0.473,0.141
+WSTS,Res18-UNet all fixes,0.576,0.728,0.156

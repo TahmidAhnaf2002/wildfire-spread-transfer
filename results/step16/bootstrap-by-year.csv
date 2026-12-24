@@ -1,0 +1,11 @@
+year,comparison,F1 difference,95% low,95% high,solid?
+2018,NDWS threshold vs persistence,-0.1348,-0.1555,-0.1143,yes
+2018,"check, then re-tune vs persistence",0.0035,0.0001,0.007,yes
+2019,NDWS threshold vs persistence,-0.1312,-0.1624,-0.1002,yes
+2019,"check, then re-tune vs persistence",0.0044,-0.0015,0.0108,no
+2020,NDWS threshold vs persistence,-0.1088,-0.122,-0.0946,yes
+2020,"check, then re-tune vs persistence",-0.0118,-0.0178,-0.005,yes
+2021,NDWS threshold vs persistence,-0.1483,-0.1587,-0.1355,yes
+2021,"check, then re-tune vs persistence",0.0007,-0.0007,0.0022,no
+all years,NDWS threshold vs persistence,-0.1323,-0.1404,-0.1234,yes
+all years,"check, then re-tune vs persistence",-0.0029,-0.006,-0.0002,yes

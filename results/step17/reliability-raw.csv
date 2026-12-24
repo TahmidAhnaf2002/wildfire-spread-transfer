@@ -1,0 +1,61 @@
+case,bin,pixels,mean predicted,real fire rate
+home: NDWS test | burning today,0.0-0.1,174.0,0.09,0.045
+home: NDWS test | burning today,0.1-0.2,5603.0,0.162,0.096
+home: NDWS test | burning today,0.2-0.3,9332.667,0.253,0.217
+home: NDWS test | burning today,0.3-0.4,16527.0,0.355,0.35
+home: NDWS test | burning today,0.4-0.5,23641.667,0.448,0.421
+home: NDWS test | burning today,0.5-0.6,8572.333,0.535,0.503
+home: NDWS test | burning today,0.6-0.7,544.333,0.621,0.535
+home: NDWS test | burning today,0.7-0.8,4.0,0.718,0.75
+home: NDWS test | burning today,0.8-0.9,0.0,,
+home: NDWS test | burning today,0.9-1.0,0.0,,
+"WSTS, as trained | burning today",0.0-0.1,2606.667,0.086,0.154
+"WSTS, as trained | burning today",0.1-0.2,21702.667,0.159,0.216
+"WSTS, as trained | burning today",0.2-0.3,49167.0,0.257,0.385
+"WSTS, as trained | burning today",0.3-0.4,108482.0,0.356,0.546
+"WSTS, as trained | burning today",0.4-0.5,186145.333,0.451,0.664
+"WSTS, as trained | burning today",0.5-0.6,89561.0,0.537,0.783
+"WSTS, as trained | burning today",0.6-0.7,8456.667,0.623,0.85
+"WSTS, as trained | burning today",0.7-0.8,135.0,0.718,0.855
+"WSTS, as trained | burning today",0.8-0.9,1.667,0.816,0.8
+"WSTS, as trained | burning today",0.9-1.0,0.0,,
+"WSTS, after check-then-re-tune | burning today",0.0-0.1,31.0,0.088,0.005
+"WSTS, after check-then-re-tune | burning today",0.1-0.2,1857.667,0.175,0.228
+"WSTS, after check-then-re-tune | burning today",0.2-0.3,10790.0,0.259,0.314
+"WSTS, after check-then-re-tune | burning today",0.3-0.4,37230.333,0.36,0.406
+"WSTS, after check-then-re-tune | burning today",0.4-0.5,84821.0,0.455,0.513
+"WSTS, after check-then-re-tune | burning today",0.5-0.6,145301.667,0.554,0.611
+"WSTS, after check-then-re-tune | burning today",0.6-0.7,144395.333,0.646,0.704
+"WSTS, after check-then-re-tune | burning today",0.7-0.8,39868.333,0.731,0.765
+"WSTS, after check-then-re-tune | burning today",0.8-0.9,1938.0,0.822,0.713
+"WSTS, after check-then-re-tune | burning today",0.9-1.0,24.667,0.911,0.9
+home: NDWS test | not burning today,0.0-0.1,6491606.667,0.009,0.005
+home: NDWS test | not burning today,0.1-0.2,105399.667,0.141,0.11
+home: NDWS test | not burning today,0.2-0.3,48149.667,0.244,0.2
+home: NDWS test | not burning today,0.3-0.4,16016.667,0.337,0.307
+home: NDWS test | not burning today,0.4-0.5,2072.333,0.426,0.357
+home: NDWS test | not burning today,0.5-0.6,54.667,0.521,0.473
+home: NDWS test | not burning today,0.6-0.7,0.333,0.605,0.0
+home: NDWS test | not burning today,0.7-0.8,0.0,,
+home: NDWS test | not burning today,0.8-0.9,0.0,,
+home: NDWS test | not burning today,0.9-1.0,0.0,,
+"WSTS, as trained | not burning today",0.0-0.1,30943559.667,0.011,0.001
+"WSTS, as trained | not burning today",0.1-0.2,694965.0,0.142,0.05
+"WSTS, as trained | not burning today",0.2-0.3,314734.333,0.244,0.137
+"WSTS, as trained | not burning today",0.3-0.4,116083.667,0.337,0.253
+"WSTS, as trained | not burning today",0.4-0.5,14423.0,0.428,0.387
+"WSTS, as trained | not burning today",0.5-0.6,843.333,0.521,0.504
+"WSTS, as trained | not burning today",0.6-0.7,45.0,0.624,0.511
+"WSTS, as trained | not burning today",0.7-0.8,0.0,,
+"WSTS, as trained | not burning today",0.8-0.9,0.0,,
+"WSTS, as trained | not burning today",0.9-1.0,0.0,,
+"WSTS, after check-then-re-tune | not burning today",0.0-0.1,31680144.667,0.004,0.003
+"WSTS, after check-then-re-tune | not burning today",0.1-0.2,298717.667,0.139,0.132
+"WSTS, after check-then-re-tune | not burning today",0.2-0.3,75058.667,0.238,0.218
+"WSTS, after check-then-re-tune | not burning today",0.3-0.4,19097.0,0.34,0.261
+"WSTS, after check-then-re-tune | not burning today",0.4-0.5,6305.333,0.443,0.279
+"WSTS, after check-then-re-tune | not burning today",0.5-0.6,2879.667,0.545,0.28
+"WSTS, after check-then-re-tune | not burning today",0.6-0.7,1530.333,0.645,0.282
+"WSTS, after check-then-re-tune | not burning today",0.7-0.8,692.667,0.743,0.324
+"WSTS, after check-then-re-tune | not burning today",0.8-0.9,222.667,0.831,0.389
+"WSTS, after check-then-re-tune | not burning today",0.9-1.0,5.333,0.912,0.375

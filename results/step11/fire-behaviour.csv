@@ -1,0 +1,4 @@
+data,fire rate tomorrow,stay rate,new share,new next to fire,new far away,tomorrow / today area
+NDWS train,0.011,0.3462,0.7374,0.1937,0.0058,1.3183
+NDWS test,0.0125,0.3572,0.7272,0.1783,0.0068,1.3095
+WSTS,0.0136,0.6111,0.3548,0.1501,0.0024,0.947

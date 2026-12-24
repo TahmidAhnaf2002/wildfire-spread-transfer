@@ -1,0 +1,21 @@
+{
+ "gateStay": 0.1,
+ "gateRatio": 1.5,
+ "minHistory": 20,
+ "kappaList": [
+  0,
+  25,
+  100,
+  400,
+  1600
+ ],
+ "tentRates": [
+  0.001,
+  0.0001
+ ],
+ "models": 18,
+ "comparisons": 132,
+ "agreeLabel": 1.0,
+ "agreeToday": 1.0,
+ "hours": 0.2671576003895866
+}

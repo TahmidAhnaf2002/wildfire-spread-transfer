@@ -1,0 +1,9 @@
+target,trained on,training stay,estimated stay,true stay,training new,estimated new,true new
+WSTS 2021,WSTS 2018-2020,0.577,0.61,0.662,0.357,0.356,0.301
+WSTS 2021,NDWS,0.346,0.61,0.662,0.972,0.357,0.301
+WSTS low elevation (test fires),WSTS low elevation,0.598,0.587,0.606,0.346,0.388,0.33
+WSTS low elevation (test fires),WSTS high elevation,0.615,0.591,0.606,0.332,0.388,0.33
+WSTS low elevation (test fires),NDWS,0.346,0.553,0.606,0.972,0.397,0.33
+WSTS high elevation (test fires),WSTS low elevation,0.598,0.583,0.602,0.346,0.39,0.352
+WSTS high elevation (test fires),WSTS high elevation,0.615,0.584,0.602,0.332,0.389,0.352
+WSTS high elevation (test fires),NDWS,0.346,0.575,0.602,0.972,0.423,0.352

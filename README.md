@@ -26,7 +26,8 @@ another source (WSTS, 2018–2021). We check how well they still work.
 | `builders/` | Python scripts that write the notebooks |
 | `tests/` | Scripts that run a notebook on tiny fake data on a laptop |
 | `paper/` | Paper draft (LaTeX), figures and the script that draws them, outline |
-| `results/` | Small result files (data files such as `.npz` stay out of git) |
+| `paper-plos/` | PLOS ONE version of the paper, its supplement and figure scripts |
+| `results/` | Result files behind the tables and figures, one folder per step (see `results/README.md`) |
 
 Steps 1–6 were made by hand on Kaggle and are not in this repo yet.
 

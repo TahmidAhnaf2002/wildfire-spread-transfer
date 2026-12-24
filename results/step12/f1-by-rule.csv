@@ -1,0 +1,6 @@
+method,NDWS threshold,area-matched (NDWS r),area-matched (history r),oracle threshold (uses labels),history re-tuning,region re-tuning,true-rate re-tuning (uses labels),-
+FireUNet-M base,0.51,0.599,0.603,0.612,0.601,0.616,0.627,
+FireUNet-M all fixes,0.495,0.6,0.603,0.613,0.602,0.62,0.627,
+FireUNet-L all fixes,0.483,0.601,0.604,0.615,0.604,0.62,0.627,
+Res18-UNet all fixes,0.478,0.584,0.587,0.594,0.601,0.618,0.627,
+Persistence,,,,,,,,0.628

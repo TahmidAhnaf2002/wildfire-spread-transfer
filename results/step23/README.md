@@ -5,8 +5,9 @@ Kaggle notebooks `wildfire-step-23-checking-the-check` (version 1) and `wildfire
 draws, which cannot go below about 0.002 with 1000 draws). Both give the same main table. GPU T4 x2, 0.28 h.
 Rebuild agreement of the WSTS tiles: 1.000 (labels and today's fire).
 
-`main-table.csv` is copied from the Kaggle output (mean of 3 seeds; seed sd of the running check at most 0.002).
-The other files (per-seed results, kappa and gate sweeps, borderline cases, Holm table) stay in the Kaggle output;
+`main-table.csv` is copied from the Kaggle output (mean of 3 seeds; seed sd of the running check at most 0.003, see `main-table-sd.csv`).
+`results-per-seed.csv`, `kappa-sweep.csv`, `gate-sweep*.csv`, `borderline*.csv`, `running-check-switch-on.csv`,
+`prior-estimates.csv` and `bootstrap-holm.csv` (all 132 comparisons with raw and Holm-adjusted p-values) are from the same run;
 the numbers used in the paper are in paper-ems/sections/07-results.tex (tables tab:gate, tab:baselines, tab:holm,
 tab:years and section sec:sensitivity).
 

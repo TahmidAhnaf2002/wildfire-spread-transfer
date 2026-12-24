@@ -1,0 +1,5 @@
+method,history re-tuning,region re-tuning,true-rate re-tuning (uses labels),raw
+FireUNet-M base,0.495,0.557,0.556,0.591
+FireUNet-M all fixes,0.498,0.564,0.563,0.597
+FireUNet-L all fixes,0.5,0.565,0.565,0.6
+Res18-UNet all fixes,0.494,0.557,0.553,0.576

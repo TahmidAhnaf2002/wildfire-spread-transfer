@@ -1,0 +1,9 @@
+comparison,F1 difference,95% low,95% high,solid?
+FireUNet-M all fixes: history re-tuning vs persistence,-0.0253,-0.0344,-0.0162,yes
+FireUNet-M all fixes: region re-tuning vs persistence,-0.008,-0.0124,-0.0037,yes
+FireUNet-M all fixes: history re-tuning vs area-matched (NDWS r),0.0027,-0.0094,0.0141,no
+FireUNet-M all fixes: area-matched history r vs NDWS r,0.0036,0.0031,0.0042,yes
+FireUNet-M all fixes: history re-tuning vs NDWS threshold,0.107,0.0914,0.1211,yes
+FireUNet-L all fixes: history re-tuning vs persistence,-0.0237,-0.0329,-0.0149,yes
+FireUNet-M base: history re-tuning vs persistence,-0.0272,-0.0358,-0.0185,yes
+Res18-UNet all fixes: history re-tuning vs persistence,-0.0263,-0.0354,-0.0172,yes

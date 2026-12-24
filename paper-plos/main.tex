@@ -383,8 +383,9 @@ calculated in advance: we use every tile of the public datasets that fits the ru
 
 \subsection*{Software and code}\label{sec:software}
 
-The analysis is written in Python with PyTorch, segmentation-models-pytorch \cite{iakubovskii2019smp},
-scikit-learn \cite{pedregosa2011sklearn}, NumPy and pandas. The code, including the conversion of WSTS, is
+The analysis is written in Python 3.13 with PyTorch 2.11.0, segmentation-models-pytorch 0.6.0 \cite{iakubovskii2019smp},
+scikit-learn \cite{pedregosa2011sklearn}, NumPy 2.1.3 and pandas 2.3.3, and was run on Kaggle (GPU image v174, two NVIDIA T4 GPUs).
+The code, including the conversion of WSTS, and the result files behind the tables and figures, with the values of every seed, are
 available at \url{https://github.com/TahmidAhnaf2002/wildfire-spread-transfer} and archived at
 \url{https://doi.org/10.5281/zenodo.25341198}.
 
@@ -550,7 +551,7 @@ FireUNet-M, mean of three seeds. Own: the model's own
 threshold, never re-tuned. Always: re-tuned without the check. One shift: one logit shift per tile
 instead of two. EM and BBSE: prior adjustment from the model's own outputs. TENT: best of four settings chosen with test
 labels, which favours it. Pers.: persistence. Bold marks our method, not the best value. The seed standard deviation of our method is
-at most 0.002. FireUNet-L gives the same picture.
+at most 0.003. FireUNet-L gives the same picture.
 \end{flushleft}
 \end{table}
 
@@ -565,17 +566,18 @@ pixels are also dropped and F1 falls.}
 
 \textbf{When none is needed.} Re-tuning everything would cost models trained on WSTS 0.015--0.035 F1.
 The check avoids most of this. In three of six cases it never fires; in the other three, early
-estimates cross a limit for a while, 31\% of the tiles are re-tuned, and 0.006 F1 is lost. Across all 12
+estimates cross a limit for a while, 31\% of the tiles are re-tuned, and 0.006--0.007 F1 is lost. Across all 12
 cases (six per training dataset, two model sizes) the result is within 0.007 F1 of the better of the
 two fixed choices. A version of the check that looks at the whole test set at once, which is not
-possible in practice, is at most 0.006 better.
+possible in practice, is at most 0.007 better.
 
 \textbf{Against other corrections.} EM and BBSE fail on moved models: overconfident outputs suggest
 a fire rate of 0.23--0.35 (EM) where the truth is 0.013--0.017, and matching it floods the map. TENT
 changes little, and a single shift gets halfway. Only separate shifts for staying and new fire reach
 persistence, and one shift, which has the same fire history, shows that this gain does not come from the history alone. For NDWS-trained models our method is better than its four
-rivals and than no correction in all six cases (all Holm-adjusted $p<0.05$; \nameref{S1_File}, Section S5). For WSTS-trained models it is
-better than persistence in four of six cases; it is worse than no correction in two, by 0.006--0.007 F1.
+rivals and than no correction in all six cases (the largest Holm-adjusted $p$ is 0.0011; \nameref{S1_File}, Section S5). For WSTS-trained models it is
+better than persistence in four of six cases (Holm-adjusted $p$ = 0.0011, 0.015, 0.019 and 0.035); it is worse than no
+correction in two, by 0.006--0.007 F1 ($p$ = 0.047 and 0.0032).
 
 The check works for each WSTS year taken alone, and the results change little with $\kappa$ between 0 and 400
 and with stay limits between 0.10 and 0.30. The ratio limit matters more: values other than 1.5 lose

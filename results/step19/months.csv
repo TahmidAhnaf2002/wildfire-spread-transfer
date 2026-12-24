@@ -1,0 +1,65 @@
+target,year,month,test tiles,past tiles,fine-tuned
+WSTS 2021,2021,2021-01,2,0,False
+WSTS 2021,2021,2021-02,45,4,False
+WSTS 2021,2021,2021-03,13,94,True
+WSTS 2021,2021,2021-04,37,112,True
+WSTS 2021,2021,2021-05,49,190,True
+WSTS 2021,2021,2021-06,186,292,True
+WSTS 2021,2021,2021-07,711,648,True
+WSTS 2021,2021,2021-08,1000,2020,True
+WSTS 2021,2021,2021-09,492,4032,True
+WSTS 2021,2021,2021-10,62,5056,True
+WSTS 2021,2021,2021-11,1,5192,True
+WSTS low elevation (test fires),2018,2018-03,3,0,False
+WSTS low elevation (test fires),2018,2018-05,2,6,False
+WSTS low elevation (test fires),2018,2018-07,30,10,False
+WSTS low elevation (test fires),2018,2018-08,57,66,True
+WSTS low elevation (test fires),2018,2018-09,47,180,True
+WSTS low elevation (test fires),2018,2018-10,4,278,True
+WSTS low elevation (test fires),2018,2018-11,17,286,True
+WSTS low elevation (test fires),2019,2019-06,27,0,False
+WSTS low elevation (test fires),2019,2019-07,36,52,True
+WSTS low elevation (test fires),2019,2019-08,5,122,True
+WSTS low elevation (test fires),2019,2019-09,19,136,True
+WSTS low elevation (test fires),2019,2019-10,13,174,True
+WSTS low elevation (test fires),2019,2019-11,4,198,True
+WSTS low elevation (test fires),2020,2020-05,1,0,False
+WSTS low elevation (test fires),2020,2020-06,15,0,False
+WSTS low elevation (test fires),2020,2020-07,16,30,False
+WSTS low elevation (test fires),2020,2020-08,87,62,True
+WSTS low elevation (test fires),2020,2020-09,96,232,True
+WSTS low elevation (test fires),2020,2020-10,10,424,True
+WSTS low elevation (test fires),2020,2020-11,14,450,True
+WSTS low elevation (test fires),2021,2021-06,12,0,False
+WSTS low elevation (test fires),2021,2021-07,131,22,False
+WSTS low elevation (test fires),2021,2021-08,153,268,True
+WSTS low elevation (test fires),2021,2021-09,38,588,True
+WSTS high elevation (test fires),2018,2018-01,10,0,False
+WSTS high elevation (test fires),2018,2018-02,2,16,False
+WSTS high elevation (test fires),2018,2018-04,20,24,False
+WSTS high elevation (test fires),2018,2018-06,50,64,True
+WSTS high elevation (test fires),2018,2018-07,64,158,True
+WSTS high elevation (test fires),2018,2018-08,57,286,True
+WSTS high elevation (test fires),2018,2018-09,10,404,True
+WSTS high elevation (test fires),2018,2018-10,1,426,True
+WSTS high elevation (test fires),2019,2019-05,1,0,False
+WSTS high elevation (test fires),2019,2019-06,17,0,False
+WSTS high elevation (test fires),2019,2019-07,5,36,False
+WSTS high elevation (test fires),2019,2019-08,14,46,True
+WSTS high elevation (test fires),2019,2019-09,22,72,True
+WSTS high elevation (test fires),2020,2020-02,7,0,False
+WSTS high elevation (test fires),2020,2020-03,4,14,False
+WSTS high elevation (test fires),2020,2020-06,6,22,False
+WSTS high elevation (test fires),2020,2020-07,6,32,False
+WSTS high elevation (test fires),2020,2020-08,54,44,True
+WSTS high elevation (test fires),2020,2020-09,92,150,True
+WSTS high elevation (test fires),2020,2020-10,39,330,True
+WSTS high elevation (test fires),2020,2020-11,2,416,True
+WSTS high elevation (test fires),2021,2021-04,1,0,False
+WSTS high elevation (test fires),2021,2021-05,19,2,False
+WSTS high elevation (test fires),2021,2021-06,26,40,True
+WSTS high elevation (test fires),2021,2021-07,112,92,True
+WSTS high elevation (test fires),2021,2021-08,46,308,True
+WSTS high elevation (test fires),2021,2021-09,55,404,True
+WSTS high elevation (test fires),2021,2021-10,10,516,True
+WSTS high elevation (test fires),2021,2021-11,1,536,True

@@ -1,0 +1,31 @@
+target,comparison,F1 difference,95% low,95% high,solid?
+NDWS test,home model vs persistence,0.0403,0.0319,0.0489,yes
+NDWS test,home vs FireUNet-M (WSTS 2018-2020): source threshold,0.0205,0.0115,0.0298,yes
+NDWS test,FireUNet-M (WSTS 2018-2020): area-matched vs source threshold,-0.0009,-0.0012,-0.0006,yes
+NDWS test,home vs FireUNet-M (WSTS low elevation): source threshold,0.0257,0.0163,0.0353,yes
+NDWS test,FireUNet-M (WSTS low elevation): area-matched vs source threshold,0.0039,0.0032,0.0046,yes
+NDWS test,home vs FireUNet-M (WSTS high elevation): source threshold,0.0275,0.0187,0.0364,yes
+NDWS test,FireUNet-M (WSTS high elevation): area-matched vs source threshold,-0.0015,-0.0021,-0.0009,yes
+WSTS 2021,home model vs persistence,0.0136,0.0092,0.0186,yes
+WSTS 2021,home vs FireUNet-M (NDWS): source threshold,0.1619,0.1498,0.1729,yes
+WSTS 2021,FireUNet-M (NDWS): area-matched vs source threshold,0.1122,0.1037,0.12,yes
+WSTS 2021,FireUNet-M (NDWS): region re-tuning vs persistence,0.0007,-0.0008,0.0023,no
+WSTS 2021,FireUNet-M (NDWS): region re-tuning vs source threshold,0.149,0.138,0.1593,yes
+WSTS low elevation (test fires),home model vs persistence,0.0281,0.018,0.0422,yes
+WSTS low elevation (test fires),home vs FireUNet-M (NDWS): source threshold,0.1586,0.1257,0.182,yes
+WSTS low elevation (test fires),FireUNet-M (NDWS): area-matched vs source threshold,0.1071,0.0919,0.1163,yes
+WSTS low elevation (test fires),FireUNet-M (NDWS): region re-tuning vs persistence,-0.0018,-0.0089,0.0069,no
+WSTS low elevation (test fires),FireUNet-M (NDWS): region re-tuning vs source threshold,0.1287,0.0935,0.1553,yes
+WSTS low elevation (test fires),home vs FireUNet-M (WSTS high elevation): source threshold,0.0124,0.0052,0.0243,yes
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation): area-matched vs source threshold,-0.0009,-0.0025,0.0006,no
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation): region re-tuning vs persistence,-0.008,-0.0172,0.0032,no
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation): region re-tuning vs source threshold,-0.0237,-0.0324,-0.0114,yes
+WSTS high elevation (test fires),home model vs persistence,0.0136,0.007,0.0221,yes
+WSTS high elevation (test fires),home vs FireUNet-M (NDWS): source threshold,0.1344,0.105,0.157,yes
+WSTS high elevation (test fires),FireUNet-M (NDWS): area-matched vs source threshold,0.0963,0.0759,0.111,yes
+WSTS high elevation (test fires),FireUNet-M (NDWS): region re-tuning vs persistence,0.0012,-0.0034,0.0061,no
+WSTS high elevation (test fires),FireUNet-M (NDWS): region re-tuning vs source threshold,0.1219,0.0972,0.1431,yes
+WSTS high elevation (test fires),home vs FireUNet-M (WSTS low elevation): source threshold,0.0006,-0.0015,0.0028,no
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation): area-matched vs source threshold,-0.0016,-0.0036,0.0006,no
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation): region re-tuning vs persistence,-0.0043,-0.0095,0.0026,no
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation): region re-tuning vs source threshold,-0.0174,-0.0249,-0.0096,yes

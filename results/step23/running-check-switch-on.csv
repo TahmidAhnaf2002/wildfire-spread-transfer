@@ -1,0 +1,37 @@
+target,model,seed,test days,first day,check first fires,days before it fires,tiles before it fires,fires on whole set
+WSTS 2021,FireUNet-M (WSTS 2018-2020),0,217,2021-01-29,2021-02-07,8.0,0.6851424172440339,False
+WSTS 2021,FireUNet-M (WSTS 2018-2020),1,217,2021-01-29,2021-02-07,8.0,0.6851424172440339,False
+WSTS 2021,FireUNet-M (WSTS 2018-2020),2,217,2021-01-29,2021-02-07,8.0,0.6851424172440339,False
+WSTS 2021,FireUNet-L (WSTS 2018-2020),0,217,2021-01-29,2021-02-07,8.0,0.6851424172440339,False
+WSTS 2021,FireUNet-L (WSTS 2018-2020),1,217,2021-01-29,2021-02-07,8.0,0.6851424172440339,False
+WSTS 2021,FireUNet-L (WSTS 2018-2020),2,217,2021-01-29,2021-02-07,8.0,0.6851424172440339,False
+WSTS 2021,FireUNet-M (NDWS),0,217,2021-01-29,2021-02-10,11.0,0.008852963818321785,True
+WSTS 2021,FireUNet-M (NDWS),1,217,2021-01-29,2021-02-10,11.0,0.008852963818321785,True
+WSTS 2021,FireUNet-M (NDWS),2,217,2021-01-29,2021-02-10,11.0,0.008852963818321785,True
+WSTS 2021,FireUNet-L (NDWS),0,217,2021-01-29,2021-02-10,11.0,0.008852963818321785,True
+WSTS 2021,FireUNet-L (NDWS),1,217,2021-01-29,2021-02-10,11.0,0.008852963818321785,True
+WSTS 2021,FireUNet-L (NDWS),2,217,2021-01-29,2021-02-10,11.0,0.008852963818321785,True
+WSTS low elevation (test fires),FireUNet-M (WSTS low elevation),0,387,2018-03-01,,,1.0,False
+WSTS low elevation (test fires),FireUNet-M (WSTS low elevation),1,387,2018-03-01,,,1.0,False
+WSTS low elevation (test fires),FireUNet-M (WSTS low elevation),2,387,2018-03-01,,,1.0,False
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation),0,387,2018-03-01,2020-08-23,235.0,0.6929510155316607,False
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation),1,387,2018-03-01,2020-08-23,235.0,0.6929510155316607,False
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation),2,387,2018-03-01,2020-08-23,235.0,0.6929510155316607,False
+WSTS low elevation (test fires),FireUNet-M (NDWS),0,387,2018-03-01,2018-07-24,14.0,0.022700119474313024,True
+WSTS low elevation (test fires),FireUNet-M (NDWS),1,387,2018-03-01,2018-07-24,14.0,0.022700119474313024,True
+WSTS low elevation (test fires),FireUNet-M (NDWS),2,387,2018-03-01,2018-07-24,14.0,0.022700119474313024,True
+WSTS low elevation (test fires),FireUNet-L (NDWS),0,387,2018-03-01,2018-07-24,14.0,0.022700119474313024,True
+WSTS low elevation (test fires),FireUNet-L (NDWS),1,387,2018-03-01,2018-07-24,14.0,0.022700119474313024,True
+WSTS low elevation (test fires),FireUNet-L (NDWS),2,387,2018-03-01,2018-07-24,14.0,0.022700119474313024,True
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation),0,413,2018-01-24,,,1.0,False
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation),1,413,2018-01-24,,,1.0,False
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation),2,413,2018-01-24,,,1.0,False
+WSTS high elevation (test fires),FireUNet-M (WSTS high elevation),0,413,2018-01-24,,,1.0,False
+WSTS high elevation (test fires),FireUNet-M (WSTS high elevation),1,413,2018-01-24,,,1.0,False
+WSTS high elevation (test fires),FireUNet-M (WSTS high elevation),2,413,2018-01-24,,,1.0,False
+WSTS high elevation (test fires),FireUNet-M (NDWS),0,413,2018-01-24,2018-06-01,27.0,0.04249667994687915,True
+WSTS high elevation (test fires),FireUNet-M (NDWS),1,413,2018-01-24,2018-06-01,27.0,0.04249667994687915,True
+WSTS high elevation (test fires),FireUNet-M (NDWS),2,413,2018-01-24,2018-06-01,27.0,0.04249667994687915,True
+WSTS high elevation (test fires),FireUNet-L (NDWS),0,413,2018-01-24,2018-06-01,27.0,0.04249667994687915,True
+WSTS high elevation (test fires),FireUNet-L (NDWS),1,413,2018-01-24,2018-06-01,27.0,0.04249667994687915,True
+WSTS high elevation (test fires),FireUNet-L (NDWS),2,413,2018-01-24,2018-06-01,27.0,0.04249667994687915,True

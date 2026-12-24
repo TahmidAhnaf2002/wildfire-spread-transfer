@@ -411,7 +411,7 @@ of cases within 0.005 to 5.
 burns. We rebuilt the WSTS tiles with two stricter rules, more than 25\% and more than 50\% of the
 cell burning, which lower the stay rate and bring WSTS somewhat closer to NDWS, and scored every
 year separately. For NDWS-trained models the check still fires in every year and rule (59--97\% of
-the tiles re-tuned) and raises F1 by 0.03--0.16. In seven of the eight year-and-rule cases they
+the tiles re-tuned) and raises F1 by 0.03--0.17. In seven of the eight year-and-rule cases they
 end within 0.03 F1 of persistence (from $-0.028$ to $+0.005$ for FireUNet-M). The exception is the
 strictest rule in 2019, the year with the fewest fires: there the check switches on late, only
 59\% of the tiles are re-tuned, and the model stays 0.07 behind persistence, although re-tuning
@@ -459,7 +459,8 @@ re-tuning in all six cases and better than persistence in four. Its only solid l
 cases of the 2018--2020 models on 2021, where it re-tunes 31\% of the tiles by
 mistake and loses 0.006--0.007 F1 against never re-tuning. Because 1000 bootstrap draws cannot
 give a count-based p-value below 0.002, too coarse for 132 tests, the p-values come from a $z$
-test with the bootstrap standard error.
+test with the bootstrap standard error. The exact p-value of every comparison is in the file
+\texttt{results/step23/bootstrap-holm.csv} of the code archive.
 
 The F1 differences are rounded from unrounded scores, so they can differ by 0.001 from the
 differences of the rounded values in Table~4 of the main text.

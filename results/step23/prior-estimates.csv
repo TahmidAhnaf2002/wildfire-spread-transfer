@@ -1,0 +1,13 @@
+target,model,training fire rate,EM fire rate,BBSE fire rate,true fire rate,check fired (whole set),tiles re-tuned (running)
+WSTS 2021,FireUNet-M (WSTS 2018-2020),0.0125,0.023,0.0218,0.0171,0.0,0.3149
+WSTS 2021,FireUNet-L (WSTS 2018-2020),0.0125,0.0211,0.0223,0.0171,0.0,0.3149
+WSTS 2021,FireUNet-M (NDWS),0.011,0.2732,0.0675,0.0171,1.0,0.9911
+WSTS 2021,FireUNet-L (NDWS),0.011,0.3459,0.0648,0.0171,1.0,0.9911
+WSTS low elevation (test fires),FireUNet-M (WSTS low elevation),0.0152,0.0132,0.0096,0.0146,0.0,0.0
+WSTS low elevation (test fires),FireUNet-M (WSTS high elevation),0.0122,0.0148,0.0181,0.0146,0.0,0.307
+WSTS low elevation (test fires),FireUNet-M (NDWS),0.011,0.2331,0.053,0.0146,1.0,0.9773
+WSTS low elevation (test fires),FireUNet-L (NDWS),0.011,0.2561,0.0523,0.0146,1.0,0.9773
+WSTS high elevation (test fires),FireUNet-M (WSTS low elevation),0.0152,0.0108,0.0079,0.0127,0.0,0.0
+WSTS high elevation (test fires),FireUNet-M (WSTS high elevation),0.0122,0.0117,0.0156,0.0127,0.0,0.0
+WSTS high elevation (test fires),FireUNet-M (NDWS),0.011,0.2331,0.0407,0.0127,1.0,0.9575
+WSTS high elevation (test fires),FireUNet-L (NDWS),0.011,0.2943,0.0394,0.0127,1.0,0.9575
