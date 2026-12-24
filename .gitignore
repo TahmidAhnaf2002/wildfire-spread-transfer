@@ -31,3 +31,5 @@ submission/rsase/
 submission/arxiv-source.zip
 submission/arxiv-preview.pdf
 submission/arxiv-form.txt
+submission/plos/
+*.xdv
