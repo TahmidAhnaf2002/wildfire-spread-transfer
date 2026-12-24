@@ -1,0 +1,85 @@
+%% Version for Remote Sensing Applications: Society and Environment (Elsevier), elsarticle class.
+%% Shorter than ../paper-ems: the journal asks for about 6000 words. The full detail is in
+%% supplement.tex. Every number is the same as in ../paper-ems.
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{adjustbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise]{cleveref}
+\usepackage[section]{placeins}
+\usepackage{lineno}
+% Figures: this folder, then the shared ones in ../paper/figures; figures/ inside the ZIP.
+\graphicspath{{figures/}{../paper/figures/}}
+
+% The short name keeps the first-page footer on one line.
+\journal{Remote Sens. Appl.: Soc. Environ.}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Evaluating and improving the transferability of deep neural networks
+for next-day wildfire spread prediction}
+
+\author[bracu]{Ahnaf Tahmid Tausif\corref{cor1}}
+\ead{ahnaftahmidtausif@gmail.com}
+\author[bracu]{Md. Rafi Uddin Auntik}
+\ead{auntikrafi@gmail.com}
+\cortext[cor1]{Corresponding author.}
+\affiliation[bracu]{organization={Department of Computer Science and Engineering, BRAC University},
+            addressline={Kha 224, Bir Uttam Rafiqul Islam Avenue, Merul Badda},
+            city={Dhaka},
+            postcode={1212},
+            country={Bangladesh}}
+
+\begin{abstract}
+Deep networks trained on satellite fire maps can predict where a wildfire will burn the next day,
+but they are usually trained and tested on one dataset, while their users may have another
+sensor, year or landscape. We trained four established networks, two pixel models and
+our own compact FireUNet on Next Day Wildfire Spread (NDWS, MODIS fire maps) and tested them on
+WildfireSpreadTS (WSTS, VIIRS fire maps), both from the United States. We also tested the reverse
+direction, a new year and new elevations. The moved models ranked pixels better than persistence,
+which copies today's fire (average precision 0.45--0.60 against 0.40), but their fire maps were
+worse (F1 0.44--0.53 against 0.63). On 2021 fires the FireUNet map showed 96\,km$^2$ too much fire
+per tile, where 70\,km$^2$ burned. The cause is a change in recorded fire behaviour, partly due to the
+sensor: about one third of burning pixels keep burning the next day in NDWS against 60\% in WSTS. Our check-then-re-tune method estimates this behaviour from past fire maps of the new
+data, needs no further labels, and corrects a model only when the behaviour differs clearly from
+training. It raised the F1 of FireUNet from 0.48--0.53 to 0.61--0.67, level with persistence, cut the area error to 6.5\,km$^2$, outperformed four label-free alternatives, and cost models that needed
+no correction at most 0.007 F1. Before a fire model is moved to a new sensor or dataset, the fire
+behaviour recorded there should be compared with the training data.
+\end{abstract}
+
+\begin{highlights}
+\item Fire spread models moved from MODIS to VIIRS data rank fire well but map it poorly.
+\item The cause is a change in how often fire stays and how much new fire appears.
+\item Uncorrected maps of 2021 fires show 96 km$^2$ too much fire per tile on average.
+\item A check based on past fire maps lifts F1 from 0.48--0.53 to 0.61--0.67.
+\item Models that need no correction lose at most 0.007 F1 from the check.
+\end{highlights}
+
+\begin{keyword}
+wildfire spread \sep deep learning \sep active fire \sep MODIS \sep VIIRS \sep
+model transfer \sep dataset shift
+\end{keyword}
+
+\end{frontmatter}
+
+\linenumbers
+
+\input{sections/01-intro}
+\input{sections/02-data}
+\input{sections/03-method}
+\input{sections/04-results}
+\input{sections/05-discussion}
+\input{sections/06-statements}
+
+\FloatBarrier
+\bibliographystyle{elsarticle-harv}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,73 @@
+\section{Data and evaluation}\label{sec:data}
+
+\subsection{Datasets}
+
+\textbf{NDWS} \citep{huot2022ndws} contains tiles of $64\times64$ pixels at 1\,km over the contiguous
+United States. Each has 12 input channels (weather, drought, vegetation, terrain, population), the
+MODIS fire mask of the current day, and as target the mask of the next day. We use the published
+split of 14{,}979 training, 1{,}877 evaluation and 1{,}689 test tiles. The tiles carry no fire
+identifier, so the split is not made by fire, and home scores on NDWS may be optimistic.
+
+\textbf{WSTS} \citep{gerard2023wsts} provides daily image stacks at 375\,m for 607 US fires from 2018
+to 2021, with VIIRS fire masks. We convert it to the NDWS format so that NDWS models can be applied
+unchanged: inputs are averaged to 1\,km and scaled with the NDWS training statistics, population,
+which WSTS lacks, is set to its NDWS mean, and a 1\,km cell counts as burning if any of its VIIRS pixels burns. For each pair of
+consecutive days with fire on the first, we cut one $64\times64$ tile at a random offset from a
+burning pixel, which gives 7{,}947 tiles. Our scores are therefore \emph{not} comparable with the
+original WSTS benchmark, which uses 375\,m inputs and several input days (Section S1).
+
+Each pixel is labelled 1 (fire), 0 (no fire) or $-1$ (no data); pixels marked $-1$ are left out of
+every loss and score.
+
+\subsection{Transfer settings}
+
+\Cref{tab:splits} lists the four settings. All splits within WSTS are made by whole fires. For the
+environment setting the fires are cut at the median of their mean elevation, and each half is divided
+70/10/20 into training, model-selection and test fires.
+
+\begin{table}[!htbp]
+\centering
+\caption{Transfer settings. Each moved model is compared, on the same test tiles, with a ``home''
+model trained on the same kind of data as the test set.}
+\label{tab:splits}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llll}
+\toprule
+Setting & Trained on & Tested on & What changes \\
+\midrule
+Dataset & NDWS train & WSTS (all years) & dataset, sensor \\
+Reverse & WSTS 2018--2020 & NDWS test & dataset, sensor \\
+New year & WSTS 2018--2020 & WSTS 2021 & time only \\
+New environment & WSTS low (high) elev. & WSTS high (low) elev. & landscape, climate \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Models}\label{sec:models}
+
+The established networks are U-Net \citep{ronneberger2015unet} with a ResNet-18 encoder
+\citep{he2016resnet}, UNet++ \citep{zhou2018unetpp} with EfficientNet-B0 \citep{tan2019efficientnet},
+DeepLabV3+ \citep{chen2018deeplabv3plus} with ResNet-34, and SegFormer \citep{xie2021segformer} with
+MiT-B0 \citep{iakubovskii2019smp}. To see whether deep networks are needed at all, we add logistic
+regression and gradient-boosted trees \citep{pedregosa2011sklearn} on single pixels, with the
+distance to today's fire and the number of burning neighbours as extra inputs.
+
+Our own FireUNet is a small U-Net for 1\,km fire maps in two main widths (M and L; 1.93 and 7.71\,M
+parameters) that keeps its output at full resolution. The network output is added to a learned
+persistence score, so the network only has to learn the change from today. Training takes minutes on
+one free-tier NVIDIA T4 GPU. Section S2 gives the design, the training recipe and an ablation.
+
+\subsection{Scores and tests}
+
+Fire pixels are rare, so accuracy is not reported. Ranking is measured by \textbf{AP}, the area under
+the precision--recall curve, and by two parts of it: \textbf{stay AP}, over pixels burning today,
+asks which of them keep burning, and \textbf{spread AP}, over all other pixels, asks where new
+fire appears. The binary map is measured by \textbf{F1} and by the predicted against the true fire area,
+at a threshold chosen \emph{without test labels}. Two baselines are always present:
+\textbf{persistence}, and for spread AP the distance to today's fire.
+
+Every model is trained with three seeds and the mean is reported. Differences are tested with a
+bootstrap of 1{,}000 resamples of whole fires (of tiles for NDWS), and a difference is called
+\emph{solid} when its 95\% interval, given in brackets, excludes zero.

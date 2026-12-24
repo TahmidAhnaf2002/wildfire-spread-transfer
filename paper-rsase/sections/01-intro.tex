@@ -1,0 +1,54 @@
+\section{Introduction}\label{sec:intro}
+
+Knowing where an active wildfire will burn tomorrow helps fire managers position crews, plan
+evacuations and share resources between fires. Satellites map active fires every day over large and
+remote areas, and these maps can be used to restart and adjust fire simulators
+\citep{beyki2025reinit}. They have also made next-day spread a machine-learning task: given today's
+fire map together with weather, vegetation and terrain, a network predicts tomorrow's fire map.
+Public datasets such as Next Day Wildfire Spread (NDWS) \citep{huot2022ndws} and WildfireSpreadTS
+(WSTS) \citep{gerard2023wsts} support this work, and recent networks report clear gains on them
+\citep{zakari2025apaunet, lahrichi2026wstsplus}.
+
+Almost all of these results come from training and testing within one dataset. In practice a model
+is trained once and then used where training data are scarce: in another year, in another landscape,
+or with fire maps from another satellite. The sensor matters in particular. NDWS uses fire maps from
+MODIS, whose active-fire product has a nominal resolution of 1\,km \citep{giglio2016modis}, whereas
+newer data such as WSTS use VIIRS, which continues the MODIS record but reports more fire
+detections \citep{csiszar2014viirs} and, at 375\,m, smaller and cooler fires
+\citep{schroeder2014viirs}. A model built on one record may therefore meet a different picture of
+fire in the other. A community that receives a fire map tomorrow does not see this change; it sees
+only a map that is too large or too small.
+
+Work on transfer gives reasons for concern. Remote-sensing classifiers often lose accuracy on new
+images, sensors or places \citep{tuia2016domain}, as shown recently for wheat maps moved
+from the United States to Armenia \citep{tiwari2026wheat}, and random cross-validation can hide the
+loss in environmental mapping \citep{roberts2017cv, ploton2020spatial}. The usual remedies compare
+or match the \emph{inputs} \citep{tuia2016domain, meyer2021aoa}. A second family corrects the
+\emph{outputs} for a new class frequency, estimated from the model's own predictions
+\citep{saerens2002adjusting, lipton2018bbse}, or updates the network on unlabelled data
+\citep{wang2021tent}. For wildfire spread, new datasets for Canada \citep{dailywildfirecan2026} and
+several continents \citep{afseq2026} name geographic generalisation as an open problem; the latter
+tests transfer to unseen regions, but with ranking scores only and without explaining or
+correcting the failures.
+
+Two habits of evaluation make the problem hard to see. Results are often given as one score, F1 at
+one threshold, which mixes two abilities: ranking pixels by their chance of fire, and drawing a
+binary fire map. And persistence, the baseline that predicts tomorrow's fire to be today's, is often
+hard to beat on F1, yet the reason has rarely been examined.
+
+We therefore ask three questions. (1) How well do next-day spread models transfer to a new dataset
+and sensor, a new year and new elevations? (2) When they fail, why? (3) Can the failure be detected
+and corrected without labels for the days to be predicted? Our contributions are:
+\begin{itemize}
+  \item a transfer evaluation of four established networks, two pixel models and our own FireUNet
+        between NDWS and WSTS, which reports ranking and mapping skill separately, always against
+        persistence;
+  \item a diagnosis: ranking transfers, but the binary map fails because the recorded fire behaviour
+        changes, partly through the sensor;
+  \item check-then-re-tune, which uses only past fire maps to decide whether a moved model needs
+        correction and then corrects staying and new fire separately; and
+  \item an account of where the maps are wrong in km$^2$, by fire size, age and growth, for those who
+        would use them.
+\end{itemize}
+All data come from the United States, so we do not test transfer between countries; we return to
+this limit in \cref{sec:limits}. A supplement (Sections S1--S7) holds further results and details.

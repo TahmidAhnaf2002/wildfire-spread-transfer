@@ -1,0 +1,60 @@
+\section{Method: check, then re-tune}\label{sec:method}
+
+A model trained on one dataset learns how fire behaves there. Two rates describe this behaviour:
+the \textbf{stay rate} $s$, the share of today's burning pixels that still burn tomorrow, and
+\textbf{new fire} $n$, tomorrow's newly burning pixels per pixel burning today. The \emph{past} fire
+maps of a new domain, which exist wherever a fire is being mapped, reveal both. We use them first to
+decide whether the behaviour differs from training and, only if it does, to shift the model's scores
+to match it (\cref{fig:method}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig7-method}
+\caption{Check, then re-tune. Rates estimated from the new domain's past fire maps are compared
+with the training rates, and the scores are re-tuned only when they differ clearly.}
+\label{fig:method}
+\end{figure}
+
+\paragraph{Estimate} For a tile of day $t$ we take all pairs of consecutive days up to and including
+$t$ from the fires of the new domain in the same year, leaving out ignition days. Over these pairs
+we sum the burning pixels $B$, those that stayed burning $S$, and the newly burning pixels $N$. While
+little history exists, the estimates are pulled towards the training rates $s_0$ and $n_0$:
+\begin{equation}
+  \hat s = \frac{S + \kappa s_0}{B + \kappa}, \qquad
+  \hat n = \frac{N + \kappa n_0}{B + \kappa}, \qquad \kappa = 100 \text{ pixels}.
+  \label{eq:estimate}
+\end{equation}
+
+\paragraph{Check} Let $\tilde s_t$ and $\tilde n_t$ be the medians of $\hat s$ and $\hat n$ over all
+tiles of the domain up to day $t$. The tiles of day $t$ are re-tuned only if
+\begin{equation}
+  |\tilde s_t - s_0| > 0.10
+  \quad\text{or}\quad
+  \max\!\left(\tilde n_t / n_0,\; n_0 / \tilde n_t\right) > 1.5 .
+  \label{eq:gate}
+\end{equation}
+The decision is made for the whole domain, because a single tile has too little history. Until 20
+tiles have been seen, the model keeps its own threshold. All limits were fixed before the runs.
+
+\paragraph{Re-tune} If the check fires, the logits $z_j$ of each tile are shifted by two constants,
+$\delta_B$ for the pixels burning today (set $\mathcal{B}$) and $\delta_O$ for all other valid pixels
+(set $\mathcal{O}$), found by bisection so that the expected staying and new fire match the
+estimates:
+\begin{equation}
+  \sum_{j\in\mathcal{B}} \sigma(z_j + \delta_B) = \hat s\,|\mathcal{B}|, \qquad
+  \sum_{j\in\mathcal{O}} \sigma(z_j + \delta_O) = \hat n\,|\mathcal{B}| .
+  \label{eq:retune}
+\end{equation}
+With the re-tuned probabilities $q_j$ of all tiles up to the current day, the threshold is the one
+that maximises the expected F1:
+\begin{equation}
+  t^\star = \arg\max_t \frac{2\sum_{j:\,q_j\ge t} q_j}{|\{j: q_j \ge t\}| + \sum_j q_j } .
+  \label{eq:expf1}
+\end{equation}
+
+No step uses a later fire map or a label of the day to be predicted. The method is a form of prior
+adjustment \citep{saerens2002adjusting, lipton2018bbse} with three differences: staying and new fire
+are corrected separately, the target rates come from past fire maps rather than from the model's own
+outputs, and a check protects models that need no correction. Re-tuning is meant for the binary map.
+Because each tile receives its own shift, the ranking across tiles suffers (AP falls from 0.60 to
+0.56 on WSTS), so risk maps should use the raw scores.

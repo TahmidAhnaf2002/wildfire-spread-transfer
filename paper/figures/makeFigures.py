@@ -117,14 +117,14 @@ for ax, k, lab in [(axs[0], 2, "AP drop vs home model"), (axs[1], 3, "F1 drop vs
             ax.annotate(p[0], (p[1], p[k]), xytext=(6, 2), textcoords="offset points", fontsize=7, color=ink)
     top = max(p[k] for p in pairs)
     ax.text(-0.285, top * 0.80, "NDWS → WSTS\n(3 test sets)", ha="center", va="top", fontsize=7, color=ink)
-    ax.text(0.37, top * (0.18 if k == 2 else 0.30), "WSTS → NDWS\n(3 training sets)", ha="right", va="bottom", fontsize=7, color=ink)
+    ax.text(0.37, top * (0.60 if k == 2 else 0.30), "WSTS → NDWS\n(3 training sets)", ha="right", va="bottom", fontsize=7, color=ink)
     ax.axhline(0, color="#9a9a9a", lw=0.8)
     ax.axvline(0, color="#9a9a9a", lw=0.8)
     ax.set_xlim(-0.4, 0.38)
-    ax.set_xlabel("Stay rate of training data − stay rate of test data")
+    ax.set_xlabel("Stay rate: training data − test data")
     ax.set_ylabel(lab)
 axs[0].set_title("(a) Ranking loss", fontsize=9, loc="left")
-axs[1].set_title("(b) Yes/no map loss", fontsize=9, loc="left")
+axs[1].set_title("(b) Binary-map loss", fontsize=9, loc="left")
 for c, n in [(orange, "NDWS → WSTS"), (blue, "WSTS → NDWS"), (darkGray, "within WSTS")]:
     axs[1].scatter([], [], color=c, label=n)
 axs[1].legend(loc="upper right", fontsize=7)
@@ -180,22 +180,22 @@ def box(x, y, w, h, text, fill="#eef4fc", edge=blue):
     ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=7, color=ink)
 
 
-def arrow(x1, y1, x2, y2, text=None):
+def arrow(x1, y1, x2, y2, text=None, dx=0, dy=1.2):
     ax.annotate("", (x2, y2), (x1, y1), arrowprops=dict(arrowstyle="-|>", color=darkGray, lw=1))
     if text:
-        ax.text((x1 + x2) / 2, (y1 + y2) / 2 + 1.2, text, ha="center", fontsize=7, color=ink2)
+        ax.text((x1 + x2) / 2 + dx, (y1 + y2) / 2 + dy, text, ha="center", fontsize=7, color=ink2)
 
 
 box(1, 22, 18, 9, "Trained model\n(any source data)", "#f3f3f3", darkGray)
-box(1, 4, 18, 10, "New region:\npast fire maps\n(no labels)", "#f3f3f3", darkGray)
+box(1, 4, 18, 10, "New domain:\npast fire maps\n(no labels)", "#f3f3f3", darkGray)
 box(25, 4, 18, 10, "Estimate stay rate\nand new fire per\nburning pixel")
 box(49, 4, 16, 10, "Far from the\ntraining rates?", "#fff3ec", orange)
-box(71, 17, 28, 11, "Yes: re-tune each tile\nto the region's rates;\nthreshold by expected F1")
+box(71, 17, 28, 11, "Yes: re-tune each tile\nto the new rates;\nthreshold by expected F1")
 box(71, 1, 28, 9, "No: keep the model's\nown threshold")
 arrow(19.5, 9, 24.5, 9)
 arrow(43.5, 9, 48.5, 9)
-arrow(19.5, 26.5, 57, 14.5, "training rates")
-arrow(65.5, 11, 70.5, 21, "yes")
+arrow(19.5, 26.5, 57, 14.5, "training rates", 8, 1)
+arrow(65.5, 11, 70.5, 21, "yes", -2, 1)
 arrow(65.5, 7, 70.5, 5.5, "no")
 save(fig, "fig7-method")
 print("figures written to", here)

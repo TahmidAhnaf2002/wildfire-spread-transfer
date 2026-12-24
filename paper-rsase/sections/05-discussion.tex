@@ -1,0 +1,65 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What transfers and what does not}
+
+The ranking of pixels survives a change of dataset and sensor; the binary map does not, because its
+threshold carries the training data's assumptions about how fire behaves. Studies that report only
+F1 at a fixed threshold therefore mix two problems, a model that ranks badly and a model whose
+threshold is misplaced. The second is much cheaper to repair. It also differs from the input shift
+that most transfer work in remote sensing addresses \citep{tuia2016domain, meyer2021aoa}: models from
+both datasets use the same inputs, and what changes is what the same inputs mean for tomorrow's
+fire.
+
+The correction brings a model moved from NDWS to WSTS level with persistence, not above it. Closing the
+last gap needs better ranking of staying fire in the new domain, and our tests suggest that more
+fire history helps more than a finer threshold. This agrees with gains from multi-day inputs within
+one dataset \citep{lahrichi2026wstsplus}.
+
+\subsection{What this means for fire management}
+
+Our results are a benchmark study and not a trial with a fire service, but they carry four practical
+messages.
+
+\textbf{Do not trust a home score after a change of satellite record.} A network trained on MODIS
+fire maps and applied to VIIRS maps drew more than twice the area that burned. Used as it is, such a
+map could send crews or warnings to places that do not burn, and repeated false alarms may cost the trust of those who receive them.
+
+\textbf{Check the behaviour first.} The stay rate and the new-fire rate can be counted from a few weeks of
+past fire maps, without a network or a GPU. If they differ from the training data, as in our limits of 0.10
+and a factor of 1.5, the map needs correction. This matters most where no agency can collect a
+training set of its own.
+
+\textbf{Compare with persistence, and choose the product.} For a binary map of tomorrow's fire,
+copying today's map is as good as any model we moved from NDWS. The networks add value as a ranking:
+which burning areas are likely to go on, and where around the fire new fire is most likely. We
+therefore suggest a ranked or confidence map for deciding where to look first, rather than a single
+outline.
+
+\textbf{Know the blind spots.} All methods are weakest on small and new fires and do not foresee
+growth or decline. They should not be used alone to judge whether a fire will escape or to end an
+evacuation.
+
+\subsection{Limitations}\label{sec:limits}
+
+All data come from the United States. Other countries, fuels and fire regimes may bring larger input
+shifts that our method does not address; new datasets for Canada and other continents
+\citep{dailywildfirecan2026, afseq2026} make this test possible, and it is the most important next
+step. The change from NDWS to WSTS mixes sensor, years and fire selection, and our stricter fire rules
+separate them only roughly; maps of the same fires from both sensors would do so properly. The NDWS split is not
+made by fire, so the drop from NDWS to WSTS may look larger than it is; the settings within WSTS do not have this
+problem. The method needs recent fire maps, so at the start of a season a model keeps its own
+threshold. Finally, the check has fixed limits that may need
+adjusting elsewhere, and it reacts to any change in what counts as fire: under stricter WSTS labels
+it re-tuned models that did not need it and cost them up to 0.019 F1.
+
+\section{Conclusion}\label{sec:conclusion}
+
+Next-day wildfire spread models that move from MODIS-based to VIIRS-based data keep their ability to
+rank pixels but draw fire maps that are worse than copying today's fire. The cause is a change in recorded
+fire behaviour, partly due to the sensor: how often fire stays, and how much new fire appears. Both
+rates can be read from past fire maps. Check-then-re-tune uses them to decide whether a model needs
+correction and to correct it, which restores the map to the level of persistence and leaves models
+that need no correction nearly untouched. We recommend that studies of wildfire spread report ranking
+and mapping skill separately, always include persistence, and state how the threshold was chosen, and
+that users compare the recorded fire behaviour of their area with the training data before they trust
+a model made elsewhere.

@@ -27,6 +27,7 @@ kaggle.json
 *.out
 *.synctex.gz
 submission/ems/
+submission/rsase/
 submission/arxiv-source.zip
 submission/arxiv-preview.pdf
 submission/arxiv-form.txt
